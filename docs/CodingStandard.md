@@ -2,7 +2,9 @@
 
 ## Branch Names
 All branches for developer tasks should have the feature number followed by ticket number and a short description of the ticket
+```
 F1-123_create_question_object
+```
 
 ## Class and Variable Naming
 All inner class variable names (not shared) shall be camel case.
