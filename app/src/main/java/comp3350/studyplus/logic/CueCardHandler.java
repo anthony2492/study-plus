@@ -15,12 +15,8 @@ public class CueCardHandler {
         questions = null;
     }
 
-    public List<Question> getQuestions() {
+    public List<Question> getQuestionList() {
         questions = questionHandler.getQuestionList();
         return questions;
-    }
-
-    public Question insertQuestion(Question inputQuestion) {
-        return questionHandler.insertQuestion(inputQuestion);
     }
 }
