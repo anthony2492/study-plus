@@ -2,27 +2,25 @@ package comp3350.studyplus.logic;
 
 import java.util.*;
 
-import comp3350.studyplus.application.Services;
-import comp3350.studyplus.data.QuestionPersistence;
+import comp3350.studyplus.logic.QuestionHandler;
 import comp3350.studyplus.objects.Question;
 
 public class CueCardHandler {
-    private QuestionPersistence questionPersistence;
 
+    private QuestionHandler questionHandler;
     private List<Question> questions;
 
     public CueCardHandler() {
-        questionPersistence = Services.getQuestionPersistence();
+        questionPersistence = new QuestionHandler();
         questions = null;
-
     }
 
     public List<Question> getQuestions() {
-        questions = questionPersistence.getQuestionList();
+        questions = questionHandler.getQuestionList();
         return questions;
     }
 
     public Question insertQuestion(Question inputQuestion) {
-        return questionPersistence.insertQuestion(inputQuestion);
+        return questionHandler.insertQuestion(inputQuestion);
     }
 }
