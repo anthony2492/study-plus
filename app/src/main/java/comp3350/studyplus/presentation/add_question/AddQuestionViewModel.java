@@ -1,16 +1,16 @@
-package comp3350.studyplus.presentation.slideshow;
+package comp3350.studyplus.presentation.add_question;
 
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
-public class SlideshowViewModel extends ViewModel {
+public class AddQuestionViewModel extends ViewModel {
 
     private final MutableLiveData<String> mText;
 
-    public SlideshowViewModel() {
+    public AddQuestionViewModel() {
         mText = new MutableLiveData<>();
-        mText.setValue("This is slideshow fragment");
+        mText.setValue("QUESTION");
     }
 
     public LiveData<String> getText() {

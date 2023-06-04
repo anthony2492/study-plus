@@ -1,4 +1,4 @@
-package comp3350.studyplus.presentation.gallery;
+package comp3350.studyplus.presentation.add_question;
 
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -10,24 +10,24 @@ import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
-import comp3350.studyplus.databinding.FragmentGalleryBinding;
+import comp3350.studyplus.databinding.FragmentAddQuestionBinding;
 
-public class GalleryFragment extends Fragment {
-
-    private FragmentGalleryBinding binding;
+public class AddQuestionFragment extends Fragment {
+    private FragmentAddQuestionBinding binding;
 
     public View onCreateView(@NonNull LayoutInflater inflater,
                              ViewGroup container, Bundle savedInstanceState) {
-        GalleryViewModel galleryViewModel =
-                new ViewModelProvider(this).get(GalleryViewModel.class);
+        AddQuestionViewModel addQuestionViewModel =
+                new ViewModelProvider(this).get(AddQuestionViewModel.class);
 
-        binding = FragmentGalleryBinding.inflate(inflater, container, false);
+        binding = FragmentAddQuestionBinding.inflate(inflater, container, false);
         View root = binding.getRoot();
 
-        final TextView textView = binding.textGallery;
-        galleryViewModel.getText().observe(getViewLifecycleOwner(), textView::setText);
+        final TextView textView = binding.textAddQuestion;
+        addQuestionViewModel.getText().observe(getViewLifecycleOwner(), textView::setText);
         return root;
     }
+
 
     @Override
     public void onDestroyView() {
