@@ -1,16 +1,20 @@
 package comp3350.studyplus.objects;
-public abstract class Question {
+public class Question {
     private String question;
-    private int QID;
+    private String answer;
+    private int questionID;
 
-    public Question(int newQID, String newQuestion) {
-        
-        this.QID = newQID;
+    public Question(int questionId, String newQuestion, String newAns) {
+        this.questionID = questionId;
         this.question = newQuestion;
-    } 
-
+        this.answer = newAns;
+    }
     public int getQuestionID() {
-        return this.QID;
+        return this.questionID;
+    }
+
+    public String getAnswer() {
+        return this.answer;
     }
 
     public String getQuestion() {
