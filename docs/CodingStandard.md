@@ -1,9 +1,9 @@
 # Standards
 
 ## Branch Names
-All branches for developer tasks should have the feature number followed by ticket number and a short description of the ticket
+All branches for developer tasks should have the feature number followed by ticket number and a short description of the ticket.
 ```
-F1-123_create_question_object
+F1/123/create_question_object
 ```
 
 ## Class and Variable Naming
@@ -12,9 +12,9 @@ All inner class variable names (not shared) shall be camel case.
 questionId
 ```
 
-All Interface classes shall be prefixed with 'i'.
+All Test classes shall be have the suffix Test.
 ```java
-iDatabase
+QuestionHandlerTest
 ```
 
 ## Format
@@ -32,6 +32,11 @@ if(condition) {
 }
 ```
 
+All test methods with have the suffix test.
+```java
+public void testSomeMethod() {
+```
+
 All classes shall be setup as follows:
 ```java
 class Order {
@@ -45,6 +50,7 @@ class Order {
     //methods
 }
 ```
+
 
 ## Documentation
 As a rule of thumb, code should be self-explanatory 99% of the time. If you feel the need to comment, there's a good chance you can write it in a simpler, better way.
