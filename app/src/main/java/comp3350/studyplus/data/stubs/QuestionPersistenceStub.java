@@ -89,4 +89,9 @@ public class QuestionPersistenceStub implements QuestionPersistence {
             }
         }
     }
+
+    @Override
+    public int getListSize() {
+        return questionList.size();
+    }
 }

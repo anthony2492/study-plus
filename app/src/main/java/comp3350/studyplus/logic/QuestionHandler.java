@@ -11,7 +11,7 @@ public class QuestionHandler {
     private List<Question> questions;
 
     public QuestionHandler() {
-        questionPersistence =Services.getQuestionPersistence();
+        questionPersistence = Services.getQuestionPersistence();
         questions = null;
     }
 
@@ -22,6 +22,10 @@ public class QuestionHandler {
 
     public Question addQuestion(Question inputQuestion) {
         return questionPersistence.addQuestion(inputQuestion);
+    }
+
+    public int getListSize() {
+        return questionPersistence.getListSize();
     }
 
 }

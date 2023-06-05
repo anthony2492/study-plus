@@ -10,7 +10,7 @@ public class AddQuestionViewModel extends ViewModel {
 
     public AddQuestionViewModel() {
         mText = new MutableLiveData<>();
-        mText.setValue("QUESTION");
+        mText.setValue("ADD QUESTION");
     }
 
     public LiveData<String> getText() {
