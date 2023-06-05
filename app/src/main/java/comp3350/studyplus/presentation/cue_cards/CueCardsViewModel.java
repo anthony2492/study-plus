@@ -19,7 +19,7 @@ public class CueCardsViewModel extends ViewModel {
 
     public CueCardsViewModel() {
         questionHandler = new QuestionHandler();
-        questionList = questionHandler.getQuestionList();
+        questionList = questionHandler.getQuestions();
 
         mText = new MutableLiveData<>();
         mText.setValue("This is cue cards fragment");

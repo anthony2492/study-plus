@@ -7,6 +7,7 @@ import comp3350.studyplus.objects.Question;
 
 public class CueCardHandler {
 
+    private QuestionHandler questionPersistence;
     private QuestionHandler questionHandler;
     private List<Question> questions;
 
@@ -16,7 +17,7 @@ public class CueCardHandler {
     }
 
     public List<Question> getQuestionList() {
-        questions = questionHandler.getQuestionList();
+        questions = questionHandler.getQuestions();
         return questions;
     }
 }
