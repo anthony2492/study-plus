@@ -1,6 +1,5 @@
 package comp3350.studyplus.presentation.cue_cards;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
