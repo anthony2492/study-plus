@@ -18,5 +18,6 @@
     <string name="button_submit">Submit</string>
 
     <string name="button_flip_card">Flip Card</string>
+    <string name="cue_card_text" >Cue Card Text</string>
 
 </resources>
