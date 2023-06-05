@@ -22,7 +22,12 @@ public class CueCardsViewModel extends ViewModel {
         questionList = questionHandler.getQuestions();
 
         mText = new MutableLiveData<>();
-        mText.setValue("This is cue cards fragment");
+        if(questionList.size() == 0) {
+            mText.setValue("Please add question!");
+        }
+        else {
+            mText.setValue(questionList.get(0).getQuestion());
+        }
     }
 
     public LiveData<String> getText() {
