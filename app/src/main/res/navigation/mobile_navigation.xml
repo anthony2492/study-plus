@@ -13,7 +13,7 @@
 
     <fragment
         android:id="@+id/nav_cue_cards"
-        android:name="comp3350.studyplus.presentation.cue_cards.CueCardsFragment"
+        android:name="comp3350.studyplus.presentation.cue_cards.CueCardFragment"
         android:label="@string/menu_cue_cards"
         tools:layout="@layout/fragment_cue_card" />
 
