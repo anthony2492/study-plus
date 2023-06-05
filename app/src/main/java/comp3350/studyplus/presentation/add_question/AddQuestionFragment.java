@@ -7,12 +7,10 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
-import androidx.lifecycle.ViewModelProvider;
 
 import comp3350.studyplus.R;
 import comp3350.studyplus.application.MainActivity;
@@ -25,24 +23,17 @@ public class AddQuestionFragment extends Fragment {
 
     public View onCreateView(@NonNull LayoutInflater inflater,
                              ViewGroup container, Bundle savedInstanceState) {
-        AddQuestionViewModel addQuestionViewModel =
-                new ViewModelProvider(this).get(AddQuestionViewModel.class);
+        binding = FragmentAddQuestionBinding.inflate(inflater, container, false);
+        View root = binding.getRoot();
 
         // Connects to the logic layer and get the next available question id number
         QuestionHandler questionHandler = new QuestionHandler();
         int nextQuestionId = questionHandler.getListSize()+1;
 
-        binding = FragmentAddQuestionBinding.inflate(inflater, container, false);
-        View root = binding.getRoot();
-
         // get the fields and button ready
         EditText inputQuestion = root.findViewById(R.id.add_question_field);
         EditText inputAnswer = root.findViewById(R.id.add_answer_field);
         Button createQuestionButton = root.findViewById(R.id.button_question_submit);
-
-        // shows the add question text
-        final TextView textView = binding.textAddQuestion;
-        addQuestionViewModel.getText().observe(getViewLifecycleOwner(), textView::setText);
 
         // when user clicks submit
         createQuestionButton.setOnClickListener(new View.OnClickListener() {
