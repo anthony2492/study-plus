@@ -1,4 +1,4 @@
-package comp3350.studyplus.presentation.slideshow;
+package comp3350.studyplus.presentation.cue_cards;
 
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -10,22 +10,22 @@ import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
-import comp3350.studyplus.databinding.FragmentSlideshowBinding;
+import comp3350.studyplus.databinding.FragmentCueCardsBinding;
 
-public class SlideshowFragment extends Fragment {
+public class CueCardsFragment extends Fragment {
 
-    private FragmentSlideshowBinding binding;
+    private FragmentCueCardsBinding binding;
 
     public View onCreateView(@NonNull LayoutInflater inflater,
                              ViewGroup container, Bundle savedInstanceState) {
-        SlideshowViewModel slideshowViewModel =
-                new ViewModelProvider(this).get(SlideshowViewModel.class);
+        CueCardsViewModel cueCardsViewModel =
+                new ViewModelProvider(this).get(CueCardsViewModel.class);
 
-        binding = FragmentSlideshowBinding.inflate(inflater, container, false);
+        binding = FragmentCueCardsBinding.inflate(inflater, container, false);
         View root = binding.getRoot();
 
-        final TextView textView = binding.textSlideshow;
-        slideshowViewModel.getText().observe(getViewLifecycleOwner(), textView::setText);
+        final TextView textView = binding.textCueCards;
+        cueCardsViewModel.getText().observe(getViewLifecycleOwner(), textView::setText);
         return root;
     }
 
