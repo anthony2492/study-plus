@@ -7,12 +7,11 @@ import comp3350.studyplus.objects.Question;
 
 public class CueCardHandler {
 
-    private QuestionHandler questionPersistence;
     private QuestionHandler questionHandler;
     private List<Question> questions;
 
     public CueCardHandler() {
-        questionPersistence = new QuestionHandler();
+        questionHandler = new QuestionHandler();
         questions = null;
     }
 
