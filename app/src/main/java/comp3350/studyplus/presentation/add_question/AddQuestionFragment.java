@@ -42,6 +42,9 @@ public class AddQuestionFragment extends Fragment {
                 boolean validatedInputs = validateInput(inputQuestion, inputAnswer);
 
                 if (validatedInputs) {
+                    Question q = new Question(inputQuestion.getText().toString(), inputAnswer.getText().toString());
+                    questionHandler.addQuestion(q);
+
                     Intent intent = new Intent(getContext(), MainActivity.class);
                     startActivity(intent);
                     Toast.makeText(getContext(), "New question added", Toast.LENGTH_SHORT).show();
@@ -58,8 +61,7 @@ public class AddQuestionFragment extends Fragment {
         String newAnswer = iAnswer.getText().toString();
 
         if (!newQuestion.equals("") && !newAnswer.equals("")){
-            Question q = new Question(newQuestion, newAnswer);
-            questionHandler.addQuestion(q);
+
             return true;
         } else {
             return false;
