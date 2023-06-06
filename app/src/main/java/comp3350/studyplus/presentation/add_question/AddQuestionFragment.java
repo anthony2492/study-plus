@@ -20,6 +20,7 @@ import comp3350.studyplus.objects.Question;
 
 public class AddQuestionFragment extends Fragment {
     private FragmentAddQuestionBinding binding;
+    private QuestionHandler questionHandler;
 
     public View onCreateView(@NonNull LayoutInflater inflater,
                              ViewGroup container, Bundle savedInstanceState) {
@@ -27,7 +28,7 @@ public class AddQuestionFragment extends Fragment {
         View root = binding.getRoot();
 
         // Connects to the logic layer and get the next available question id number
-        QuestionHandler questionHandler = new QuestionHandler();
+        questionHandler = new QuestionHandler();
 
         // get the fields and button ready
         EditText inputQuestion = root.findViewById(R.id.add_question_field);
@@ -38,12 +39,10 @@ public class AddQuestionFragment extends Fragment {
         createQuestionButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                String newQuestion = inputQuestion.getText().toString();
-                String newAnswer = inputAnswer.getText().toString();
+                boolean validatedInputs = validateInput(inputQuestion, inputAnswer);
 
-                if (!newQuestion.equals("")) {
-                    Question q = new Question(newQuestion, newAnswer);
-                    questionHandler.addQuestion(q);
+                if (validatedInputs) {
+                    addQuestion(inputQuestion, inputAnswer);
 
                     Intent intent = new Intent(getContext(), MainActivity.class);
                     startActivity(intent);
@@ -55,6 +54,23 @@ public class AddQuestionFragment extends Fragment {
         });
         return root;
     }
+
+    private boolean validateInput(EditText iQuestion, EditText iAnswer) {
+        String newQuestion = iQuestion.getText().toString();
+        String newAnswer = iAnswer.getText().toString();
+
+        if (!newQuestion.equals("") && !newAnswer.equals("")){
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    private void addQuestion(EditText iQuestion, EditText iAnswer) {
+        Question q = new Question(iQuestion.getText().toString(), iAnswer.getText().toString());
+        questionHandler.addQuestion(q);
+    }
+
 
     @Override
     public void onDestroyView() {
