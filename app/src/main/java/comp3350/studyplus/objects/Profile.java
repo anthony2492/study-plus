@@ -26,4 +26,5 @@ public class Profile {
     public void setLastName(String newLastName) {
         this.lastName = newLastName;
     }
+
 }

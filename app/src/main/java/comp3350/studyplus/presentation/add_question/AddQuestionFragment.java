@@ -77,4 +77,5 @@ public class AddQuestionFragment extends Fragment {
         super.onDestroyView();
         binding = null;
     }
+
 }
