@@ -53,7 +53,7 @@ public class AddQuestionFragment extends Fragment {
         return root;
     }
 
-    public boolean validateInput(EditText iQuestion, EditText iAnswer) {
+    private boolean validateInput(EditText iQuestion, EditText iAnswer) {
         String newQuestion = iQuestion.getText().toString();
         String newAnswer = iAnswer.getText().toString();
 
