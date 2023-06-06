@@ -69,4 +69,5 @@ public class CueCardFragment extends Fragment {
         super.onDestroyView();
         binding = null;
     }
+
 }

@@ -1,10 +1,9 @@
 package comp3350.studyplus.objects;
 public class Question {
+    public static int questionIDTracker = 1000;
     private String question;
     private String answer;
     private int questionID;
-
-    public static int questionIDTracker = 1000;
 
     public Question(String newQuestion, String newAns) {
         this.questionIDTracker++;
@@ -23,4 +22,5 @@ public class Question {
     public String getQuestion() {
         return this.question;
     }
+
 }
