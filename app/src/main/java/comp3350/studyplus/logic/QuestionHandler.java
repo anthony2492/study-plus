@@ -24,4 +24,13 @@ public class QuestionHandler {
         return questionPersistence.addQuestion(inputQuestion);
     }
 
+    public boolean deleteQuestion(int currIndex, int size) {
+
+        if(size > 0) {
+            questionPersistence.deleteQuestionById(questions.get(currIndex).getQuestionID());
+            return true;
+        }
+        return false;
+    }
+
 }

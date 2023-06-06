@@ -74,4 +74,8 @@ public class CueCardViewModel extends ViewModel {
         setText(true);
         displayQuestion = true;
     }
+
+    public boolean deleteCurrentQuestion() {
+        return questionHandler.deleteQuestion(currIndex, questionList.size());
+    }
 }
