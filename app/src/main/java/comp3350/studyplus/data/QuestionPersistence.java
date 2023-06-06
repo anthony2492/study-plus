@@ -16,4 +16,5 @@ public interface QuestionPersistence {
     void deleteQuestion(Question question);
 
     void deleteQuestionById(int questionId);
+
 }

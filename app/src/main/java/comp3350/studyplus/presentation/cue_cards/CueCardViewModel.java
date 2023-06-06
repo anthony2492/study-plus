@@ -12,11 +12,9 @@ import comp3350.studyplus.logic.QuestionHandler;
 public class CueCardViewModel extends ViewModel {
 
     private final MutableLiveData<String> mText;
-
     private List<Question> questionList;
     private int currIndex;
     private boolean displayQuestion;
-
     private QuestionHandler questionHandler;
 
     public CueCardViewModel() {
@@ -38,10 +36,10 @@ public class CueCardViewModel extends ViewModel {
     }
 
     private void setText(boolean displayQuestion) {
-        if(questionList.size() == 0) {
+        if (questionList.size() == 0) {
             mText.setValue("Please add questions!");
         }
-        else if(displayQuestion) {
+        else if (displayQuestion) {
             mText.setValue(questionList.get(currIndex).getQuestion());
         }
         else {
@@ -52,7 +50,7 @@ public class CueCardViewModel extends ViewModel {
     public List<Question> getQuestionList() { return questionList; }
 
     public void getNextQuestion() {
-        if(currIndex < questionList.size()-1) {
+        if (currIndex < questionList.size()-1) {
             currIndex++;
         }
         else {
@@ -63,12 +61,10 @@ public class CueCardViewModel extends ViewModel {
     }
 
     public void getPrevQuestion() {
-
-        if(currIndex == 0)
-        {
+        if (currIndex == 0) {
             currIndex = questionList.size()-1;
         }
-        else{
+        else {
             currIndex--;
         }
         setText(true);
