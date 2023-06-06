@@ -27,7 +27,7 @@ public class QuestionTest {
      * Test the creation of Question
      */
     @Test
-    public void testCreateQuestion() {
+    public void testInstantiateQuestion() {
         UUID questionOneId = UUID.randomUUID();
         Question questionOne = new Question(questionOneId, "What is the powerhouse " +
                 "of the cell?", "Mitochondria");
@@ -47,6 +47,7 @@ public class QuestionTest {
         assertEquals("", questionTwo.getQuestion());
         assertEquals("", questionTwo.getAnswer());
 
+        System.out.println("Finished testing for instantiating Question Object");
     }
 
     /**
