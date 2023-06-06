@@ -6,7 +6,7 @@ import comp3350.studyplus.data.ProfilePersistence;
 import comp3350.studyplus.objects.Profile;
 
 public class ProfilePersistenceStub implements ProfilePersistence {
-        private List<Profile> profileList;
+    private List<Profile> profileList;
 
     public ProfilePersistenceStub() {
         this.profileList = new ArrayList<>();
@@ -24,20 +24,24 @@ public class ProfilePersistenceStub implements ProfilePersistence {
                 return profileList.get(i);
             }
         }
+
         return null;
     }
 
     public boolean deleteProfileByID(int PID) {
+
         for(int i = 0; i < profileList.size(); i++) {
             if(profileList.get(i).getPID() == PID) {
                 profileList.remove(i);
                 return true;
             }
         }
+
         return false;
     }
 
     public Profile addProfile(Profile newProfile) {
+
         int prevSize = profileList.size();
         profileList.add(newProfile);
 
@@ -56,6 +60,7 @@ public class ProfilePersistenceStub implements ProfilePersistence {
                 return true;
             }
         }
+
         return false;
     }
 
@@ -67,7 +72,7 @@ public class ProfilePersistenceStub implements ProfilePersistence {
                 return true;
             }
         }
+
         return false;
     }
-
 }
