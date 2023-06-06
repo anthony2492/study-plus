@@ -3,18 +3,18 @@ import java.util.*;
 
 import comp3350.studyplus.objects.*;
 
-public interface QuestionPersistence {
+public interface IQuestionPersistence {
 
     List<Question> getQuestionList();
 
-    Question getQuestionById(int questionId);
+    Question getQuestionById(UUID questionId);
 
     Question addQuestion(Question question);
 
-    Question updateQuestion(int questionId, Question newQuestion);
+    Question updateQuestion(UUID questionId, Question newQuestion);
 
     void deleteQuestion(Question question);
 
-    void deleteQuestionById(int questionId);
+    void deleteQuestionById(UUID questionId);
 
 }

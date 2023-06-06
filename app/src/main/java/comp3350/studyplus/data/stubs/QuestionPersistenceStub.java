@@ -3,22 +3,20 @@ package comp3350.studyplus.data.stubs;
 import java.util.*;
 
 import comp3350.studyplus.objects.Question;
-import comp3350.studyplus.data.QuestionPersistence;
+import comp3350.studyplus.data.IQuestionPersistence;
 
-public class QuestionPersistenceStub implements QuestionPersistence {
-
+public class QuestionPersistenceStub implements IQuestionPersistence {
     private List<Question> questionList;
 
     public QuestionPersistenceStub() {
         this.questionList = new ArrayList<>();
 
         Question shortAnsQuestion1 = new Question("What does DNA stand for?", "Deoxyribonucleic Acid");
-        Question tFQuestion = new Question( "2 is the only even prime number", "true");
+        this.addQuestion(shortAnsQuestion1);
+        Question tFQuestion = new Question("2 is the only even prime number", "true");
+        this.addQuestion(tFQuestion);
         Question shortAnsQuestion2 = new Question("How many bones are in the human body?", "206");
-
-        questionList.add(shortAnsQuestion1);
-        questionList.add(tFQuestion);
-        questionList.add(shortAnsQuestion2);
+        this.addQuestion(shortAnsQuestion2);
     }
 
     @Override
@@ -27,14 +25,11 @@ public class QuestionPersistenceStub implements QuestionPersistence {
     }
 
     @Override
-    public Question getQuestionById(int questionId) {
-
-        for(int i = 0; i < questionList.size(); i++){
-            if(questionList.get(i).getQuestionID() == questionId)
-            {
+    public Question getQuestionById(UUID questionId) {
+        for (int i = 0; i < questionList.size(); i++) {
+            if (questionList.get(i).getQuestionID().equals(questionId)) {
                 return questionList.get(i);
             }
-
         }
 
         return null;
@@ -45,7 +40,7 @@ public class QuestionPersistenceStub implements QuestionPersistence {
         int prevSize = questionList.size();
         questionList.add(question);
 
-        if(prevSize >= questionList.size()){
+        if (prevSize >= questionList.size()) {
             return null;
         }
 
@@ -53,17 +48,15 @@ public class QuestionPersistenceStub implements QuestionPersistence {
     }
 
     @Override
-    public Question updateQuestion(int questionId, Question newQuestion) {
-
-        for(int i = 0; i < questionList.size(); i++) {
-            if(questionList.get(i).getQuestionID() == questionId) {
+    public Question updateQuestion(UUID questionId, Question newQuestion) {
+        for (int i = 0; i < questionList.size(); i++) {
+            if (questionList.get(i).getQuestionID().equals(questionId)) {
                 questionList.set(i, newQuestion);
                 return newQuestion;
             }
         }
 
         return null;
-
     }
 
     @Override
@@ -71,7 +64,7 @@ public class QuestionPersistenceStub implements QuestionPersistence {
         int index;
         index = questionList.indexOf(question);
 
-        if(index < 0){
+        if (index < 0) {
             return;
         }
 
@@ -79,9 +72,9 @@ public class QuestionPersistenceStub implements QuestionPersistence {
     }
 
     @Override
-    public void deleteQuestionById(int questionId) {
-        for(int i = 0; i < questionList.size(); i ++) {
-            if(questionList.get(i).getQuestionID() == questionId) {
+    public void deleteQuestionById(UUID questionId) {
+        for (int i = 0; i < questionList.size(); i ++) {
+            if (questionList.get(i).getQuestionID().equals(questionId)) {
                 questionList.remove(i);
                 return;
             }
