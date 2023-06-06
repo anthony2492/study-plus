@@ -47,7 +47,7 @@ public class QuestionTest {
         assertEquals("", questionTwo.getQuestion());
         assertEquals("", questionTwo.getAnswer());
 
-        System.out.println("Finished testing for instantiating Question Object");
+        System.out.println("Finished testing for instantiating Question");
     }
 
     /**
