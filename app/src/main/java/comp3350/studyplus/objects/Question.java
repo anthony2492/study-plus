@@ -4,8 +4,11 @@ public class Question {
     private String answer;
     private int questionID;
 
-    public Question(int questionId, String newQuestion, String newAns) {
-        this.questionID = questionId;
+    public static int questionIDTracker = 1000;
+
+    public Question(String newQuestion, String newAns) {
+        this.questionIDTracker++;
+        this.questionID = this.questionIDTracker;
         this.question = newQuestion;
         this.answer = newAns;
     }

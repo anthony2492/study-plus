@@ -13,6 +13,7 @@ import comp3350.studyplus.objects.Question;
 public class QuestionTest {
 
     private static Question questionOne, questionTwo;
+    private static int questionOneID, questionTwoID;
 
     /**
      * Inform that the unit test suite is starting
@@ -20,9 +21,12 @@ public class QuestionTest {
     @BeforeClass
     public static void setup() {
         System.out.println("\nStarting tests for Question Object");
-        questionOne = new Question(1, "What is the powerhouse " +
+        questionOne = new Question("What is the powerhouse " +
                 "of the cell?", "Mitochondria");
-        questionTwo = new Question(-17, "", "");
+        questionTwo = new Question("", "");
+
+        questionOneID = questionOne.getQuestionID();
+        questionTwoID = questionTwo.getQuestionID();
 
         //assertions - regular case
         assertNotNull(questionOne);
@@ -38,9 +42,9 @@ public class QuestionTest {
     public void testGetQuestionID() {
         System.out.println("Testing getQuestionID");
         //assertions - regular case
-        assertEquals(1, questionOne.getQuestionID());
+        assertEquals(questionOneID, questionOne.getQuestionID());
         //assertions - edge case
-        assertEquals(-17, questionTwo.getQuestionID());
+        assertEquals(questionTwoID, questionTwo.getQuestionID());
         System.out.println("Finished testing getQuestionID");
     }
 
