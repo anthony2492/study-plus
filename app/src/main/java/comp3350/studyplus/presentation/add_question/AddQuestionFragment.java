@@ -28,7 +28,6 @@ public class AddQuestionFragment extends Fragment {
 
         // Connects to the logic layer and get the next available question id number
         QuestionHandler questionHandler = new QuestionHandler();
-        int nextQuestionId = questionHandler.getListSize()+1;
 
         // get the fields and button ready
         EditText inputQuestion = root.findViewById(R.id.add_question_field);
@@ -43,7 +42,7 @@ public class AddQuestionFragment extends Fragment {
                 String newAnswer = inputAnswer.getText().toString();
 
                 if (!newQuestion.equals("")) {
-                    Question q = new Question(nextQuestionId, newQuestion, newAnswer);
+                    Question q = new Question(newQuestion, newAnswer);
                     questionHandler.addQuestion(q);
 
                     Intent intent = new Intent(getContext(), MainActivity.class);

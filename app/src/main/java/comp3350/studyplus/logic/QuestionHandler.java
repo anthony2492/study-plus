@@ -24,8 +24,4 @@ public class QuestionHandler {
         return questionPersistence.addQuestion(inputQuestion);
     }
 
-    public int getListSize() {
-        return questionPersistence.getListSize();
-    }
-
 }

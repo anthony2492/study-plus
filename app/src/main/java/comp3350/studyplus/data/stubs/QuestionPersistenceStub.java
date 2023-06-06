@@ -13,9 +13,7 @@ public class QuestionPersistenceStub implements QuestionPersistence {
         this.questionList = new ArrayList<>();
 
         Question shortAnsQuestion1 = new Question("What does DNA stand for?", "Deoxyribonucleic Acid");
-
-        Question tFQuestion = new Question("2 is the only even prime number", "true");
-
+        Question tFQuestion = new Question( "2 is the only even prime number", "true");
         Question shortAnsQuestion2 = new Question("How many bones are in the human body?", "206");
 
         questionList.add(shortAnsQuestion1);
@@ -88,10 +86,5 @@ public class QuestionPersistenceStub implements QuestionPersistence {
                 return;
             }
         }
-    }
-
-    @Override
-    public int getListSize() {
-        return questionList.size();
     }
 }

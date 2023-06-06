@@ -17,5 +17,4 @@ public interface QuestionPersistence {
 
     void deleteQuestionById(int questionId);
 
-    int getListSize();
 }
