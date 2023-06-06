@@ -17,7 +17,7 @@
 [HomeFragment]
 - This file is the landing screen when the app is loaded. It will hold the profile for the user.
 
-[CueCardsFragment]
+[CueCardFragment]
 - This file is the view for viewing cue cards.
 
 [AddQuestionFragment]
