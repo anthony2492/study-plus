@@ -1,13 +1,13 @@
 package comp3350.studyplus.logic;
 
 import comp3350.studyplus.application.Services;
-import comp3350.studyplus.data.QuestionPersistence;
+import comp3350.studyplus.data.IQuestionPersistence;
 import comp3350.studyplus.objects.Question;
 
 import java.util.*;
 
 public class QuestionHandler {
-    private QuestionPersistence questionPersistence;
+    private IQuestionPersistence questionPersistence;
     private List<Question> questions;
 
     public QuestionHandler() {

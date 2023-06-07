@@ -1,17 +1,24 @@
 package comp3350.studyplus.objects;
+
+import java.util.*;
 public class Question {
-    public static int questionIDTracker = 1000;
     private String question;
     private String answer;
-    private int questionID;
+    private UUID questionID;
 
-    public Question(String newQuestion, String newAns) {
-        this.questionIDTracker++;
-        this.questionID = this.questionIDTracker;
+    public Question(UUID questionId, String newQuestion, String newAns) {
+        this.questionID = questionId;
         this.question = newQuestion;
         this.answer = newAns;
     }
-    public int getQuestionID() {
+
+    public Question(String newQuestion, String newAns) {
+        this.questionID = UUID.randomUUID();
+        this.question = newQuestion;
+        this.answer = newAns;
+    }
+
+    public UUID getQuestionId() {
         return this.questionID;
     }
 
