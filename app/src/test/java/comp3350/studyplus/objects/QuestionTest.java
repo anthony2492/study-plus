@@ -36,14 +36,14 @@ public class QuestionTest {
 
         //assertions - regular case
         assertNotNull(questionOne);
-        assertEquals(questionOneId, questionOne.getQuestionID());
+        assertEquals(questionOneId, questionOne.getQuestionId());
         assertEquals("What is the powerhouse of the cell?",
                 questionOne.getQuestion());
         assertEquals("Mitochondria", questionOne.getAnswer());
 
         //assertions - edge case
         assertNotNull(questionTwo);
-        assertEquals(questionTwoId, questionTwo.getQuestionID());
+        assertEquals(questionTwoId, questionTwo.getQuestionId());
         assertEquals("", questionTwo.getQuestion());
         assertEquals("", questionTwo.getAnswer());
 

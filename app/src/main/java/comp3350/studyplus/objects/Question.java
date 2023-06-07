@@ -18,7 +18,7 @@ public class Question {
         this.answer = newAns;
     }
 
-    public UUID getQuestionID() {
+    public UUID getQuestionId() {
         return this.questionID;
     }
 
