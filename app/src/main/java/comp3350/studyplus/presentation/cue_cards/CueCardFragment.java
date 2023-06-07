@@ -73,7 +73,7 @@ public class CueCardFragment extends Fragment {
             @Override
             public void onClick(View v) {
                 AlertDialog.Builder deleteConfirmation = new AlertDialog.Builder(getActivity());
-                deleteConfirmation.setMessage("Are You Sure You Want to Delete This Que Card?");
+                deleteConfirmation.setMessage("Are you sure you want to delete this cue card?");
                 deleteConfirmation.setNegativeButton("No", new DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(DialogInterface dialog, int which) {
@@ -85,7 +85,7 @@ public class CueCardFragment extends Fragment {
                     @Override
                     public void onClick(DialogInterface dialog, int which) {
                         if(!cueCardViewModel.deleteCurrentQuestion()) {
-                            Toast.makeText(getActivity(), "No Que Cards to Delete!", Toast.LENGTH_LONG).show();
+                            Toast.makeText(getActivity(), "No Cue Cards to Delete!", Toast.LENGTH_LONG).show();
                         }
                         cueCardViewModel.getPrevQuestion();
                     }
