@@ -2,10 +2,10 @@ package comp3350.studyplus.data.stubs;
 
 import java.util.*;
 
-import comp3350.studyplus.data.ProfilePersistence;
+import comp3350.studyplus.data.IProfilePersistence;
 import comp3350.studyplus.objects.Profile;
 
-public class ProfilePersistenceStub implements ProfilePersistence {
+public class ProfilePersistenceStub implements IProfilePersistence {
     private List<Profile> profileList;
 
     public ProfilePersistenceStub() {
