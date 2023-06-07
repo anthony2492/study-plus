@@ -8,7 +8,6 @@ import org.junit.Test;
 import static org.junit.Assert.*;
 
 import java.util.List;
-//import comp3350.studyplus.logic.QuestionHandler;
 import comp3350.studyplus.objects.Question;
 
 /**
