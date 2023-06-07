@@ -11,7 +11,7 @@
 - The main file to load the navigation for the application.
 
 [Services]
-- Main class that deals with the persistence layers.
+- Centralize class that connects the logic layer to the persistence layers.
 
 ## Presentation (UI) Layer
 [HomeFragment]
@@ -46,7 +46,7 @@
 
 ## Objects (Domain Specific Objects)
 [Questions]
-- The question object. Contains an question and answer.
+- The object that contains a question and an answer.
 
 [Profile]
 - The object that contains details about the user.
