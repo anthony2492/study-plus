@@ -16,7 +16,6 @@ import comp3350.studyplus.R;
 import comp3350.studyplus.application.MainActivity;
 import comp3350.studyplus.databinding.FragmentAddQuestionBinding;
 import comp3350.studyplus.logic.QuestionHandler;
-import comp3350.studyplus.objects.Question;
 
 public class AddQuestionFragment extends Fragment {
     private FragmentAddQuestionBinding binding;
@@ -39,11 +38,13 @@ public class AddQuestionFragment extends Fragment {
         createQuestionButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                boolean validatedInputs = validateInput(inputQuestion, inputAnswer);
+                String question = inputQuestion.getText().toString();
+                String answer = inputAnswer.getText().toString();
 
-                if (validatedInputs) {
-                    addQuestion(inputQuestion, inputAnswer);
+                // true if question created and added to db
+                boolean questionSuccess = questionHandler.createQuestion(question, answer);
 
+                if (questionSuccess) {
                     Intent intent = new Intent(getContext(), MainActivity.class);
                     startActivity(intent);
                     Toast.makeText(getContext(), "New question added", Toast.LENGTH_SHORT).show();
@@ -53,22 +54,6 @@ public class AddQuestionFragment extends Fragment {
             }
         });
         return root;
-    }
-
-    private boolean validateInput(EditText iQuestion, EditText iAnswer) {
-        String newQuestion = iQuestion.getText().toString();
-        String newAnswer = iAnswer.getText().toString();
-
-        if (!newQuestion.equals("") && !newAnswer.equals("")){
-            return true;
-        } else {
-            return false;
-        }
-    }
-
-    private void addQuestion(EditText iQuestion, EditText iAnswer) {
-        Question q = new Question(iQuestion.getText().toString(), iAnswer.getText().toString());
-        questionHandler.addQuestion(q);
     }
 
 

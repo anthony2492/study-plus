@@ -19,6 +19,8 @@ public class Profile {
         return this.lastName;
     }
 
+    public int getPID() { return this.PID; }
+
     public void setFirstName(String newFirstName) {
         this.firstName = newFirstName;
     }

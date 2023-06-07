@@ -1,13 +1,13 @@
 package comp3350.studyplus.logic;
 
 import comp3350.studyplus.application.Services;
-import comp3350.studyplus.data.QuestionPersistence;
+import comp3350.studyplus.data.IQuestionPersistence;
 import comp3350.studyplus.objects.Question;
 
 import java.util.*;
 
 public class QuestionHandler {
-    private QuestionPersistence questionPersistence;
+    private IQuestionPersistence questionPersistence;
     private List<Question> questions;
 
     public QuestionHandler() {
@@ -20,8 +20,25 @@ public class QuestionHandler {
         return questions;
     }
 
-    public Question addQuestion(Question inputQuestion) {
-        return questionPersistence.addQuestion(inputQuestion);
+    public boolean createQuestion(String question, String answer) {
+        if (validateQuestionInputs(question, answer)) {
+            Question q = new Question(question, answer);
+            questionPersistence.addQuestion(q);
+            return true;
+        }
+        return false;
+    }
+
+    public boolean deleteQuestion(int currIndex, int size) {
+        if (size > 0) {
+            questionPersistence.deleteQuestionById(questions.get(currIndex).getQuestionId());
+            return true;
+        }
+        return false;
+    }
+
+    private boolean validateQuestionInputs(String question, String answer) {
+        return !question.equals("") && !answer.equals("");
     }
 
 }
