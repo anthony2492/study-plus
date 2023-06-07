@@ -17,7 +17,7 @@ import comp3350.studyplus.objects.Question;
  */
 public class QuestionHandlerTest {
 
-    final int NUM_QUESTIONS = 3;
+    private final int NUM_QUESTIONS = 3;
     private static QuestionHandler handler;
 
     /**
