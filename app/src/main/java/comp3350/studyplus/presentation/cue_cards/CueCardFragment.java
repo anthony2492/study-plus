@@ -84,7 +84,7 @@ public class CueCardFragment extends Fragment {
                 deleteConfirmation.setPositiveButton("Yes", new DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(DialogInterface dialog, int which) {
-                        if(!cueCardViewModel.deleteCurrentQuestion()) {
+                        if (!cueCardViewModel.deleteCurrentQuestion()) {
                             Toast.makeText(getActivity(), "No Cue Cards to Delete!", Toast.LENGTH_LONG).show();
                         }
                         cueCardViewModel.getPrevQuestion();

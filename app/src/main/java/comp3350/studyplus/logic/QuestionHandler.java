@@ -25,7 +25,7 @@ public class QuestionHandler {
     }
 
     public boolean deleteQuestion(int currIndex, int size) {
-        if(size > 0) {
+        if (size > 0) {
             questionPersistence.deleteQuestionById(questions.get(currIndex).getQuestionID());
             return true;
         }
