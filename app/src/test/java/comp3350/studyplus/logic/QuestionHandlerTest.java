@@ -7,9 +7,7 @@ import org.junit.BeforeClass;
 import org.junit.Test;
 import static org.junit.Assert.*;
 
-import java.util.ArrayList;
 import java.util.List;
-import comp3350.studyplus.logic.QuestionHandler;
 import comp3350.studyplus.objects.Question;
 
 /**
@@ -43,46 +41,54 @@ public class QuestionHandlerTest {
 
         List<Question> questionList = handler.getQuestions();
         assertNotNull(questionList);
-        assertEquals(NUM_QUESTIONS, questionList.size());
 
         String[] questions = {"What does DNA stand for?", "2 is the only even prime number", "How many bones are in the human body?"};
         String[] answers = {"Deoxyribonucleic Acid", "true", "206"};
 
         for (int i = 0; i < NUM_QUESTIONS; i++) {
-            assertTrue(questions[i].equals(questionList.get(i).getQuestion()));
-            assertTrue(answers[i].equals(questionList.get(i).getAnswer()));
+            assertEquals(questions[i], questionList.get(i).getQuestion());
+            assertEquals(answers[i], questionList.get(i).getAnswer());
         }
 
         System.out.println("Finished testing getQuestions");
     }
 
     /**
-     * Test the addQuestion method
+     * Test the successful createQuestion method
      */
     @Test
-    public void testAddQuestion() {
-        System.out.println("Testing addQuestion");
+    public void testCreateQuestion_Success() {
+        System.out.println("Testing createQuestion - Success");
 
-        Question newQuestion = new Question("How many cookies " +
-                "would a good cook cook if a good cook could cook cookies?", "All the " +
-                "cookies that a good cook could cook if a good cook could cook cookies");
-        Question newQuestionTwo = new Question("How many bones are" +
-                " in the human body?", "206");
         List<Question> questionList = handler.getQuestions();
+        int listSizeBeforeCreateQuestion = questionList.size();
 
-        // Regular Case
-        assertNotNull(handler.addQuestion(newQuestion));
-        assertEquals(4, questionList.size());
-        assertEquals(newQuestion, questionList.get(3));
+        assertTrue(handler.createQuestion("What is the 3rd planet from the sun?", "Earth"));
+        assertEquals(listSizeBeforeCreateQuestion+1, questionList.size());
 
-        //Edge cases
+        assertTrue(handler.createQuestion("How many cookies would a good cook cook if a good cook could cook cookies?",
+                "All the cookies that a good cook could cook if a good cook could cook cookies"));
+        assertEquals(listSizeBeforeCreateQuestion+2, questionList.size());
 
-        //Duplicate Question
-        assertNotNull(handler.addQuestion(newQuestionTwo));
-        assertEquals(5, questionList.size());
-        assertEquals(newQuestionTwo, questionList.get(4));
+        System.out.println("Finished testing createQuestion - Success");
+    }
 
-        System.out.println("Finished testing addQuestion");
+    /**
+     * Test the failure createQuestion method
+     */
+    @Test
+    public void testCreateQuestion_Failure() {
+        System.out.println("Testing createQuestion - Failure");
+
+        List<Question> questionList = handler.getQuestions();
+        int listSizeBeforeCreateQuestion = questionList.size();
+
+        assertFalse(handler.createQuestion("", "1"));
+        assertFalse(handler.createQuestion("1", ""));
+        assertFalse(handler.createQuestion("", ""));
+        assertEquals(listSizeBeforeCreateQuestion, questionList.size());
+
+        System.out.println("Finished testing createQuestion - Failure");
     }
 
 
@@ -93,5 +99,4 @@ public class QuestionHandlerTest {
     public static void finish() {
         System.out.println("Finished tests for QuestionHandler");
     }
-
 }
