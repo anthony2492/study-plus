@@ -20,8 +20,13 @@ public class QuestionHandler {
         return questions;
     }
 
-    public Question addQuestion(Question inputQuestion) {
-        return questionPersistence.addQuestion(inputQuestion);
+    public boolean createQuestion(String question, String answer) {
+        if (validateQuestionInputs(question, answer)) {
+            Question q = new Question(question, answer);
+            questionPersistence.addQuestion(q);
+            return true;
+        }
+        return false;
     }
 
     public boolean deleteQuestion(int currIndex, int size) {
@@ -30,6 +35,10 @@ public class QuestionHandler {
             return true;
         }
         return false;
+    }
+
+    private boolean validateQuestionInputs(String question, String answer) {
+        return !question.equals("") && !answer.equals("");
     }
 
 }
