@@ -68,12 +68,10 @@ public class CueCardFragment extends Fragment {
         });
 
         deleteBtn = binding.deleteBtn;
-
         binding.deleteBtn.setOnClickListener(new View.OnClickListener() {
             //From: https://stackoverflow.com/questions/2478517/how-to-display-a-yes-no-dialog-box-on-android
             @Override
             public void onClick(View v) {
-
                 AlertDialog.Builder deleteConfirmation = new AlertDialog.Builder(getActivity());
                 deleteConfirmation.setMessage("Are You Sure You Want to Delete This Que Card?");
                 deleteConfirmation.setNegativeButton("No", new DialogInterface.OnClickListener() {
@@ -92,7 +90,6 @@ public class CueCardFragment extends Fragment {
                         cueCardViewModel.getPrevQuestion();
                     }
                 });
-
                 deleteConfirmation.show();
             }
         });
