@@ -17,8 +17,8 @@ public class ProfilePersistenceStub implements ProfilePersistence {
     public List<Profile> getProfileList() { return this.profileList; }
 
     public Profile getProfileByID(int PID){
-        for(int i = 0; i < profileList.size(); i++) {
-            if(profileList.get(i).getPID() == PID) {
+        for (int i = 0; i < profileList.size(); i++) {
+            if (profileList.get(i).getPID() == PID) {
                 return profileList.get(i);
             }
         }
@@ -26,8 +26,8 @@ public class ProfilePersistenceStub implements ProfilePersistence {
     }
 
     public boolean deleteProfileByID(int PID) {
-        for(int i = 0; i < profileList.size(); i++) {
-            if(profileList.get(i).getPID() == PID) {
+        for (int i = 0; i < profileList.size(); i++) {
+            if (profileList.get(i).getPID() == PID) {
                 profileList.remove(i);
                 return true;
             }
@@ -39,15 +39,15 @@ public class ProfilePersistenceStub implements ProfilePersistence {
         int prevSize = profileList.size();
         profileList.add(newProfile);
 
-        if(prevSize >= profileList.size()){
+        if (prevSize >= profileList.size()){
             return null;
         }
         return newProfile;
     }
 
     public boolean updateFirstName(int PID, String newFirstName) {
-        for(int i = 0; i < profileList.size(); i++) {
-            if(profileList.get(i).getPID() == PID) {
+        for (int i = 0; i < profileList.size(); i++) {
+            if (profileList.get(i).getPID() == PID) {
                 profileList.get(i).setFirstName(newFirstName);
                 return true;
             }
@@ -56,8 +56,8 @@ public class ProfilePersistenceStub implements ProfilePersistence {
     }
 
     public boolean updateLastName(int PID, String newLastName) {
-        for(int i = 0; i < profileList.size(); i++) {
-            if(profileList.get(i).getPID() == PID) {
+        for (int i = 0; i < profileList.size(); i++) {
+            if (profileList.get(i).getPID() == PID) {
                 profileList.get(i).setLastName(newLastName);
                 return true;
             }
