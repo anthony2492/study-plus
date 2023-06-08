@@ -23,11 +23,11 @@
 
 ## Next Iteration
 In the second iteration we would like to :
-- complete the profile feature
-  - create a new profile
-  - customize an existing profile
-- be able to add question from cue card tab
-- edit an existing question
-- implement quiz game feature
-- implement course notes feature
-- implement study timer feature
+- Complete the profile feature
+  - Create a new profile
+  - Customize an existing profile
+- Be able to add question from cue card tab
+- Edit an existing question
+- Implement quiz game feature
+- Implement course notes feature
+- Implement study timer feature
