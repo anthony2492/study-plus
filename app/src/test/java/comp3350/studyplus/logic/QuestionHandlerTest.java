@@ -66,10 +66,10 @@ public class QuestionHandlerTest {
         System.out.println("Testing createQuestion - Success");
 
         List<Question> questionList = handler.getQuestions();
-        int listSizeAfterOneCreate = questionList.size() + 1;
+        int expectedListSize = questionList.size() + 1;
 
         assertTrue(handler.createQuestion("What is the 3rd planet from the sun?", "Earth"));
-        assertEquals(listSizeAfterOneCreate, questionList.size());
+        assertEquals(expectedListSize, questionList.size());
 
         System.out.println("Finished testing createQuestion - Success");
     }
@@ -96,10 +96,10 @@ public class QuestionHandlerTest {
         System.out.println("Testing deleteQuestion - Success");
 
         List<Question> questionList = handler.getQuestions();
-        int listSizeBeforeCreateQuestion = questionList.size();
+        int expectedListSize = questionList.size() - 1;
 
         assertTrue(handler.deleteQuestion(1, questionList.size()));
-        assertEquals(listSizeBeforeCreateQuestion-1, questionList.size());
+        assertEquals(expectedListSize, questionList.size());
 
         assertTrue(handler.deleteQuestion(1, questionList.size()));
         assertTrue(handler.deleteQuestion(0, questionList.size()));
@@ -113,13 +113,13 @@ public class QuestionHandlerTest {
         System.out.println("Testing deleteQuestion - Failure");
 
         List<Question> questionList = handler.getQuestions();
-        int listSizeBeforeCreateQuestion = questionList.size();
+        int expectedListSize = questionList.size();
 
         assertFalse(handler.deleteQuestion(-1, questionList.size()));
-        assertEquals(listSizeBeforeCreateQuestion, questionList.size());
+        assertEquals(expectedListSize, questionList.size());
 
         assertFalse(handler.deleteQuestion(3, questionList.size()));
-        assertEquals(listSizeBeforeCreateQuestion, questionList.size());
+        assertEquals(expectedListSize, questionList.size());
 
         assertTrue(handler.deleteQuestion(0, questionList.size()));
         assertTrue(handler.deleteQuestion(0, questionList.size()));
