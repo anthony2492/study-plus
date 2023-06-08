@@ -15,6 +15,10 @@ public class QuestionHandler {
         questions = null;
     }
 
+    public QuestionHandler(IQuestionPersistence questionPersistence) {
+        this.questionPersistence = questionPersistence;
+    }
+
     public List<Question> getQuestions() {
         questions = questionPersistence.getQuestionList();
         return questions;
@@ -30,7 +34,7 @@ public class QuestionHandler {
     }
 
     public boolean deleteQuestion(int currIndex, int size) {
-        if (size > 0) {
+        if (size > 0 && currIndex < questions.size() && currIndex >= 0) {
             questionPersistence.deleteQuestionById(questions.get(currIndex).getQuestionId());
             return true;
         }

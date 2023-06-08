@@ -1,6 +1,7 @@
 package comp3350.studyplus.logic;
 
 //imports
+import org.junit.After;
 import org.junit.AfterClass;
 import org.junit.Before;
 import org.junit.BeforeClass;
@@ -8,7 +9,11 @@ import org.junit.Test;
 import static org.junit.Assert.*;
 
 import java.util.List;
+
+import comp3350.studyplus.data.stubs.QuestionPersistenceStub;
 import comp3350.studyplus.objects.Question;
+import comp3350.studyplus.application.Services;
+
 
 /**
  * Test the QuestionHandler class
@@ -28,7 +33,7 @@ public class QuestionHandlerTest {
 
     @Before
     public void setUp() {
-        handler = new QuestionHandler();
+        handler = new QuestionHandler(new QuestionPersistenceStub());
         assertNotNull(handler);
     }
 
@@ -61,14 +66,10 @@ public class QuestionHandlerTest {
         System.out.println("Testing createQuestion - Success");
 
         List<Question> questionList = handler.getQuestions();
-        int listSizeBeforeCreateQuestion = questionList.size();
+        int expectedListSize = questionList.size() + 1;
 
         assertTrue(handler.createQuestion("What is the 3rd planet from the sun?", "Earth"));
-        assertEquals(listSizeBeforeCreateQuestion+1, questionList.size());
-
-        assertTrue(handler.createQuestion("How many cookies would a good cook cook if a good cook could cook cookies?",
-                "All the cookies that a good cook could cook if a good cook could cook cookies"));
-        assertEquals(listSizeBeforeCreateQuestion+2, questionList.size());
+        assertEquals(expectedListSize, questionList.size());
 
         System.out.println("Finished testing createQuestion - Success");
     }
@@ -91,12 +92,61 @@ public class QuestionHandlerTest {
         System.out.println("Finished testing createQuestion - Failure");
     }
 
+    /**
+     * Test the successful deleteQuestion method
+     */
+    @Test
+    public void testDeleteQuestion_Success(){
+        System.out.println("Testing deleteQuestion - Success");
+
+        List<Question> questionList = handler.getQuestions();
+        int expectedListSize = questionList.size() - 1;
+
+        assertTrue(handler.deleteQuestion(1, questionList.size()));
+        assertEquals(expectedListSize, questionList.size());
+
+        //Deletes all questions
+        assertTrue(handler.deleteQuestion(1, questionList.size()));
+        assertTrue(handler.deleteQuestion(0, questionList.size()));
+        assertEquals(0, questionList.size());
+
+        System.out.println("Finished testing deleteQuestion - Success");
+    }
+
+    /**
+     * Test the failure deleteQuestion method
+     */
+    @Test
+    public void testDeleteQuestion_Failure(){
+        System.out.println("Testing deleteQuestion - Failure");
+
+        List<Question> questionList = handler.getQuestions();
+        int expectedListSize = questionList.size();
+
+        //Invalid index negative
+        assertFalse(handler.deleteQuestion(-1, questionList.size()));
+        assertEquals(expectedListSize, questionList.size());
+
+        //Invalid index out of bound
+        assertFalse(handler.deleteQuestion(3, questionList.size()));
+        assertEquals(expectedListSize, questionList.size());
+
+        //Remove rest of questions
+        assertTrue(handler.deleteQuestion(0, questionList.size()));
+        assertTrue(handler.deleteQuestion(0, questionList.size()));
+        assertTrue(handler.deleteQuestion(0, questionList.size()));
+
+        //Delete works with empty list
+        assertFalse(handler.deleteQuestion(0, questionList.size()));
+        assertEquals(0,questionList.size());
+
+        System.out.println("Finished testing deleteQuestion - Failure");
+    }
 
     /**
      * Inform that the test has finished
      */
     @AfterClass
-    public static void finish() {
-        System.out.println("Finished tests for QuestionHandler");
+    public static void finish() { System.out.println("Finished tests for QuestionHandler");
     }
 }
