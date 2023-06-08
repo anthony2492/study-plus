@@ -9,6 +9,8 @@ import org.junit.Test;
 import static org.junit.Assert.*;
 
 import java.util.List;
+
+import comp3350.studyplus.data.stubs.QuestionPersistenceStub;
 import comp3350.studyplus.objects.Question;
 import comp3350.studyplus.application.Services;
 
@@ -31,8 +33,7 @@ public class QuestionHandlerTest {
 
     @Before
     public void setUp() {
-        Services.resetConnection();
-        handler = new QuestionHandler();
+        handler = new QuestionHandler(new QuestionPersistenceStub());
         assertNotNull(handler);
     }
 

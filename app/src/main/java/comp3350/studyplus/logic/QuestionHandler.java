@@ -15,6 +15,10 @@ public class QuestionHandler {
         questions = null;
     }
 
+    public QuestionHandler(IQuestionPersistence questionPersistence) {
+        this.questionPersistence = questionPersistence;
+    }
+
     public List<Question> getQuestions() {
         questions = questionPersistence.getQuestionList();
         return questions;

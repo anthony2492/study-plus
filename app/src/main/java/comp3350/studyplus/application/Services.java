@@ -12,8 +12,4 @@ public class Services {
         }
         return questionPersistence;
     }
-    public static void resetConnection() {
-        questionPersistence = null;
-    }
-
 }
