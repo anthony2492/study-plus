@@ -91,6 +91,10 @@ public class QuestionHandlerTest {
 
         System.out.println("Finished testing createQuestion - Failure");
     }
+
+    /**
+     * Test the successful deleteQuestion method
+     */
     @Test
     public void testDeleteQuestion_Success(){
         System.out.println("Testing deleteQuestion - Success");
@@ -101,6 +105,7 @@ public class QuestionHandlerTest {
         assertTrue(handler.deleteQuestion(1, questionList.size()));
         assertEquals(expectedListSize, questionList.size());
 
+        //Deletes all questions
         assertTrue(handler.deleteQuestion(1, questionList.size()));
         assertTrue(handler.deleteQuestion(0, questionList.size()));
         assertEquals(0, questionList.size());
@@ -108,6 +113,9 @@ public class QuestionHandlerTest {
         System.out.println("Finished testing deleteQuestion - Success");
     }
 
+    /**
+     * Test the failure deleteQuestion method
+     */
     @Test
     public void testDeleteQuestion_Failure(){
         System.out.println("Testing deleteQuestion - Failure");
@@ -115,16 +123,20 @@ public class QuestionHandlerTest {
         List<Question> questionList = handler.getQuestions();
         int expectedListSize = questionList.size();
 
+        //Invalid index negative
         assertFalse(handler.deleteQuestion(-1, questionList.size()));
         assertEquals(expectedListSize, questionList.size());
 
+        //Invalid index out of bound
         assertFalse(handler.deleteQuestion(3, questionList.size()));
         assertEquals(expectedListSize, questionList.size());
 
+        //Remove rest of questions
         assertTrue(handler.deleteQuestion(0, questionList.size()));
         assertTrue(handler.deleteQuestion(0, questionList.size()));
         assertTrue(handler.deleteQuestion(0, questionList.size()));
 
+        //Delete works with empty list
         assertFalse(handler.deleteQuestion(0, questionList.size()));
         assertEquals(0,questionList.size());
 
