@@ -7,46 +7,46 @@
 ![architecture](Architecture.png)
 
 ## Application Layer
-[MainActivity]
+**MainActivity**
 - The main file to load the navigation for the application.
 
-[Services]
+**Services**
 - Centralize class that connects the logic layer to the persistence layers.
 
 ## Presentation (UI) Layer
-[HomeFragment]
+**HomeFragment**
 - This file is the landing screen when the app is loaded. It will hold the profile for the user.
 
-[CueCardFragment]
+**CueCardFragment**
 - This file is the view for viewing cue cards.
 
-[AddQuestionFragment]
+**AddQuestionFragment**
 - This file is the view for a form to add questions.
 
 ## Logic Layer
-[QuestionHandler]
+**QuestionHandler**
 - Handles how the Question object interacts between the layers.
 
-[ProfileHandler]
+**ProfileHandler**
 - Handles how the Profile object interacts between the layers.
 
 ## Data (Persistence) Layer
-[IQuestionPersistence]
+**IQuestionPersistence**
 - The interface for the Question Persistence
 
-[IProfilePersistence]
+**IProfilePersistence**
 - The interface for the Profile Persistence.
-- 
+
 ### Stubs
-[QuestionPersistenceStub]
+**QuestionPersistenceStub**
 - Stub. Temporary database for questions.
 
-[ProfilePersistenceStub]
+**ProfilePersistenceStub**
 - Stub. Temporary database for profiles.
 
 ## Objects (Domain Specific Objects)
-[Questions]
+**Questions**
 - The object that contains a question and an answer.
 
-[Profile]
+**Profile**
 - The object that contains details about the user.
