@@ -85,7 +85,7 @@ public class CueCardFragment extends Fragment {
                     @Override
                     public void onClick(DialogInterface dialog, int which) {
                         if (!cueCardViewModel.deleteCurrentQuestion()) {
-                            Toast.makeText(getActivity(), "No Cue Cards to Delete!", Toast.LENGTH_LONG).show();
+                            Toast.makeText(getActivity(), "No cue cards to delete!", Toast.LENGTH_LONG).show();
                         }
                         cueCardViewModel.getPrevQuestion();
                     }
