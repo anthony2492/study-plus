@@ -26,7 +26,7 @@ public class QuestionHandler {
 
     public boolean createQuestion(String question, String answer) {
         if (validateQuestionInputs(question, answer)) {
-            Question q = new Question(question, answer);
+            Question q = new Question(question.trim(), answer.trim());
             questionPersistence.addQuestion(q);
             return true;
         }
@@ -42,7 +42,7 @@ public class QuestionHandler {
     }
 
     private boolean validateQuestionInputs(String question, String answer) {
-        return !question.equals("") && !answer.equals("");
+        return !question.trim().equals("") && !answer.trim().equals("");
     }
 
 }
