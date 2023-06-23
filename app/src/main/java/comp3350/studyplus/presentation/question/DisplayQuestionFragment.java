@@ -28,7 +28,6 @@ public class DisplayQuestionFragment extends Fragment {
     Button flipBtn;
     Button nextBtn;
     Button backBtn;
-
     ImageButton deleteBtn;
 
     public View onCreateView(@NonNull LayoutInflater inflater,
