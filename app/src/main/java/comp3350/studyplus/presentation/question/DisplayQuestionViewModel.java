@@ -1,4 +1,4 @@
-package comp3350.studyplus.presentation.questions;
+package comp3350.studyplus.presentation.question;
 
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;

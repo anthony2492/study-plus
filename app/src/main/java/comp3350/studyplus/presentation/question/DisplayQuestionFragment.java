@@ -1,4 +1,4 @@
-package comp3350.studyplus.presentation.questions;
+package comp3350.studyplus.presentation.question;
 
 import android.app.AlertDialog;
 import android.content.DialogInterface;

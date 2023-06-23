@@ -1,4 +1,4 @@
-package comp3350.studyplus.presentation.questions;
+package comp3350.studyplus.presentation.question;
 
 import android.content.Intent;
 import android.os.Bundle;
