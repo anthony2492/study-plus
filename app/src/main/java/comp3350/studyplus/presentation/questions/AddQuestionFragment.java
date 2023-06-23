@@ -17,7 +17,7 @@ import comp3350.studyplus.MainActivity;
 import comp3350.studyplus.databinding.AddQuestionBinding;
 import comp3350.studyplus.logic.QuestionHandler;
 
-public class AddQuestion extends Fragment {
+public class AddQuestionFragment extends Fragment {
     private AddQuestionBinding binding;
     private QuestionHandler questionHandler;
 
