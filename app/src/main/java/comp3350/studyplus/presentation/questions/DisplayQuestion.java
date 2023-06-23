@@ -1,4 +1,4 @@
-package comp3350.studyplus.presentation.cue_cards;
+package comp3350.studyplus.presentation.questions;
 
 import android.app.AlertDialog;
 import android.content.DialogInterface;
@@ -18,13 +18,12 @@ import androidx.lifecycle.ViewModelProvider;
 
 import java.util.List;
 
-import comp3350.studyplus.application.MainActivity;
-import comp3350.studyplus.databinding.FragmentCueCardBinding;
+import comp3350.studyplus.databinding.DisplayQuestionBinding;
 import comp3350.studyplus.objects.Question;
 
-public class CueCardFragment extends Fragment {
+public class DisplayQuestion extends Fragment {
 
-    private FragmentCueCardBinding binding;
+    private DisplayQuestionBinding binding;
     private List<Question> questionList;
     Button flipBtn;
     Button nextBtn;
@@ -34,11 +33,11 @@ public class CueCardFragment extends Fragment {
 
     public View onCreateView(@NonNull LayoutInflater inflater,
                              ViewGroup container, Bundle savedInstanceState) {
-        CueCardViewModel cueCardViewModel =
-                new ViewModelProvider(this).get(CueCardViewModel.class);
-        questionList = cueCardViewModel.getQuestionList();
+        DisplayQuestionViewModel displayQuestionViewModel =
+                new ViewModelProvider(this).get(DisplayQuestionViewModel.class);
+        questionList = displayQuestionViewModel.getQuestionList();
 
-        binding = FragmentCueCardBinding.inflate(inflater, container, false);
+        binding = DisplayQuestionBinding.inflate(inflater, container, false);
         View root = binding.getRoot();
 
         final TextView textView = binding.cueCardText;
@@ -47,7 +46,7 @@ public class CueCardFragment extends Fragment {
         binding.flipBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                cueCardViewModel.flipDisplay();
+                displayQuestionViewModel.flipDisplay();
             }
         });
 
@@ -55,7 +54,7 @@ public class CueCardFragment extends Fragment {
         binding.nextBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                cueCardViewModel.getNextQuestion();
+                displayQuestionViewModel.getNextQuestion();
             }
         });
 
@@ -63,7 +62,7 @@ public class CueCardFragment extends Fragment {
         binding.backBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                cueCardViewModel.getPrevQuestion();
+                displayQuestionViewModel.getPrevQuestion();
             }
         });
 
@@ -84,17 +83,17 @@ public class CueCardFragment extends Fragment {
                 deleteConfirmation.setPositiveButton("Yes", new DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(DialogInterface dialog, int which) {
-                        if (!cueCardViewModel.deleteCurrentQuestion()) {
-                            Toast.makeText(getActivity(), "No cue cards to delete!", Toast.LENGTH_LONG).show();
+                        if (!displayQuestionViewModel.deleteCurrentQuestion()) {
+                            Toast.makeText(getActivity(), "No Cue Cards to Delete!", Toast.LENGTH_LONG).show();
                         }
-                        cueCardViewModel.getPrevQuestion();
+                        displayQuestionViewModel.getPrevQuestion();
                     }
                 });
                 deleteConfirmation.show();
             }
         });
 
-        cueCardViewModel.getText().observe(getViewLifecycleOwner(), textView::setText);
+        displayQuestionViewModel.getText().observe(getViewLifecycleOwner(), textView::setText);
         return root;
     }
     @Override

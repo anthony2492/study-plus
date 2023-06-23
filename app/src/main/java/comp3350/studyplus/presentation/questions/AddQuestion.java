@@ -1,4 +1,4 @@
-package comp3350.studyplus.presentation.add_question;
+package comp3350.studyplus.presentation.questions;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -13,17 +13,17 @@ import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 
 import comp3350.studyplus.R;
-import comp3350.studyplus.application.MainActivity;
-import comp3350.studyplus.databinding.FragmentAddQuestionBinding;
+import comp3350.studyplus.MainActivity;
+import comp3350.studyplus.databinding.AddQuestionBinding;
 import comp3350.studyplus.logic.QuestionHandler;
 
-public class AddQuestionFragment extends Fragment {
-    private FragmentAddQuestionBinding binding;
+public class AddQuestion extends Fragment {
+    private AddQuestionBinding binding;
     private QuestionHandler questionHandler;
 
     public View onCreateView(@NonNull LayoutInflater inflater,
                              ViewGroup container, Bundle savedInstanceState) {
-        binding = FragmentAddQuestionBinding.inflate(inflater, container, false);
+        binding = AddQuestionBinding.inflate(inflater, container, false);
         View root = binding.getRoot();
 
         // Connects to the logic layer and get the next available question id number

@@ -1,4 +1,4 @@
-package comp3350.studyplus.presentation.cue_cards;
+package comp3350.studyplus.presentation.questions;
 
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
@@ -9,7 +9,7 @@ import java.util.*;
 import comp3350.studyplus.objects.Question;
 import comp3350.studyplus.logic.QuestionHandler;
 
-public class CueCardViewModel extends ViewModel {
+public class DisplayQuestionViewModel extends ViewModel {
 
     private final MutableLiveData<String> mText;
     private List<Question> questionList;
@@ -17,7 +17,7 @@ public class CueCardViewModel extends ViewModel {
     private boolean displayQuestion;
     private QuestionHandler questionHandler;
 
-    public CueCardViewModel() {
+    public DisplayQuestionViewModel() {
         questionHandler = new QuestionHandler();
         questionList = questionHandler.getQuestions();
         displayQuestion = true;
