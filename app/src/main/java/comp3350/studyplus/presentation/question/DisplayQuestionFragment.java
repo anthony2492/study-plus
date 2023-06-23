@@ -1,4 +1,4 @@
-package comp3350.studyplus.presentation.questions;
+package comp3350.studyplus.presentation.question;
 
 import android.app.AlertDialog;
 import android.content.DialogInterface;
@@ -21,7 +21,7 @@ import java.util.List;
 import comp3350.studyplus.databinding.DisplayQuestionBinding;
 import comp3350.studyplus.objects.Question;
 
-public class DisplayQuestion extends Fragment {
+public class DisplayQuestionFragment extends Fragment {
 
     private DisplayQuestionBinding binding;
     private List<Question> questionList;
