@@ -78,8 +78,8 @@ public class QuestionHandlerTest {
      * Test the failure createQuestion method
      */
     @Test
-    public void testCreateQuestion_Failure() {
-        System.out.println("Testing createQuestion - Failure");
+    public void testCreateQuestion_FailureEmptyString() {
+        System.out.println("Testing createQuestion - Failure (Empty string)");
 
         List<Question> questionList = handler.getQuestions();
         int listSizeBeforeCreateQuestion = questionList.size();
@@ -89,7 +89,22 @@ public class QuestionHandlerTest {
         assertFalse(handler.createQuestion("", ""));
         assertEquals(listSizeBeforeCreateQuestion, questionList.size());
 
-        System.out.println("Finished testing createQuestion - Failure");
+        System.out.println("Finished testing createQuestion - Failure (Empty string");
+    }
+
+    @Test
+    public void testCreateQuestion_FailureWhitespace() {
+        System.out.println("Testing createQuestion - Failure (Whitespace)");
+
+        List<Question> questionList = handler.getQuestions();
+        int listSizeBeforeCreateQuestion = questionList.size();
+
+        assertFalse(handler.createQuestion("   ", "1"));
+        assertFalse(handler.createQuestion("1", "   "));
+        assertFalse(handler.createQuestion("        ", "          "));
+        assertEquals(listSizeBeforeCreateQuestion, questionList.size());
+
+        System.out.println("Finished testing createQuestion - Failure (Whitespace");
     }
 
     /**
