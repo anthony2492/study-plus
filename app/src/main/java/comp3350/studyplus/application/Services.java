@@ -1,6 +1,7 @@
 package comp3350.studyplus.application;
 
 import comp3350.studyplus.data.IQuestionPersistence;
+import comp3350.studyplus.data.hsqldb.QuestionPersistenceHSQLDB;
 import comp3350.studyplus.data.stubs.QuestionPersistenceStub;
 
 public class Services {
@@ -8,7 +9,8 @@ public class Services {
 
     public static synchronized IQuestionPersistence getQuestionPersistence() {
         if (questionPersistence == null) {
-            questionPersistence = new QuestionPersistenceStub();
+//            questionPersistence = new QuestionPersistenceStub();
+            questionPersistence = new QuestionPersistenceHSQLDB(Main.getDBPathName());
         }
         return questionPersistence;
     }
