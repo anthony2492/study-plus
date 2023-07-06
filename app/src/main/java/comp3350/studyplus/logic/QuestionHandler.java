@@ -42,7 +42,15 @@ public class QuestionHandler {
     }
 
     private boolean validateQuestionInputs(String question, String answer) {
-        return !question.trim().equals("") && !answer.trim().equals("");
+        String questionTrim = question.trim();
+        String answerTrim = answer.trim();
+        boolean validateLengths = validateQuestionInputLength(questionTrim) && validateQuestionInputLength(answerTrim);
+        return !questionTrim.equals("") &&
+                !answerTrim.equals("") &&
+                validateLengths;
     }
 
+    private boolean validateQuestionInputLength(String s) {
+        return s.length() <= 250;
+    }
 }

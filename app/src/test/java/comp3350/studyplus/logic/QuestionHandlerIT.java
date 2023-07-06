@@ -65,12 +65,27 @@ public class QuestionHandlerIT {
         System.out.println("Finished testing createQuestion - Success");
     }
 
+    @Test
+    public void testCreateQuestion_SuccessWithMaxCharacters() {
+        System.out.println("Testing createQuestion - Success");
+
+        List<Question> questionList = handler.getQuestions();
+        int expectedListSize = questionList.size() + 1;
+
+        //exactly 250 characters
+        assertTrue(handler.createQuestion("1                                                                                                                                                                                                                                                        1",
+                "1                                                                                                                                                                                                                                                        1"));
+        assertEquals(expectedListSize, questionList.size());
+
+        System.out.println("Finished testing createQuestion - Success");
+    }
+
     /**
      * Test the failure createQuestion method
      */
     @Test
-    public void testCreateQuestion_Failure() {
-        System.out.println("Testing createQuestion - Failure");
+    public void testCreateQuestion_FailureEmptyString() {
+        System.out.println("Testing createQuestion - Failure (Empty string)");
 
         List<Question> questionList = handler.getQuestions();
         int listSizeBeforeCreateQuestion = questionList.size();
@@ -80,7 +95,41 @@ public class QuestionHandlerIT {
         assertFalse(handler.createQuestion("", ""));
         assertEquals(listSizeBeforeCreateQuestion, questionList.size());
 
-        System.out.println("Finished testing createQuestion - Failure");
+        System.out.println("Finished testing createQuestion - Failure (Empty string");
+    }
+
+    @Test
+    public void testCreateQuestion_FailureWhitespace() {
+        System.out.println("Testing createQuestion - Failure (Whitespace)");
+
+        List<Question> questionList = handler.getQuestions();
+        int listSizeBeforeCreateQuestion = questionList.size();
+
+        assertFalse(handler.createQuestion("   ", "1"));
+        assertFalse(handler.createQuestion("1", "   "));
+        assertFalse(handler.createQuestion("        ", "          "));
+        assertEquals(listSizeBeforeCreateQuestion, questionList.size());
+
+        System.out.println("Finished testing createQuestion - Failure (Whitespace");
+    }
+
+    @Test
+    public void testCreateQuestion_FailureWithMoreThanMaxCharacters() {
+        System.out.println("Testing createQuestion - Failure (Max Characters)");
+
+        List<Question> questionList = handler.getQuestions();
+        int listSizeBeforeCreateQuestion = questionList.size();
+
+        //some story generated from chatgpt
+        assertFalse(handler.createQuestion("1",
+                "Once upon a time, a shy mouse named Mia discovered a hidden treasure map. With courage in her heart, she embarked on a daring adventure, facing fearsome creatures and treacherous paths. In the end, she found the treasure, proving that even the smallest can achieve greatness."));
+        assertFalse(handler.createQuestion("Once upon a time, a shy mouse named Mia discovered a hidden treasure map. With courage in her heart, she embarked on a daring adventure, facing fearsome creatures and treacherous paths. In the end, she found the treasure, proving that even the smallest can achieve greatness.",
+                "1"));
+        assertFalse(handler.createQuestion("Once upon a time, a shy mouse named Mia discovered a hidden treasure map. With courage in her heart, she embarked on a daring adventure, facing fearsome creatures and treacherous paths. In the end, she found the treasure, proving that even the smallest can achieve greatness.",
+                "1"));
+        assertEquals(listSizeBeforeCreateQuestion, questionList.size());
+
+        System.out.println("Finished testing createQuestion - Failure (Max Characters)");
     }
 
     /**
