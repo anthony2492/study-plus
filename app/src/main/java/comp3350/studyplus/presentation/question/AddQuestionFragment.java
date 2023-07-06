@@ -2,6 +2,7 @@ package comp3350.studyplus.presentation.question;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.method.ScrollingMovementMethod;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -47,9 +48,9 @@ public class AddQuestionFragment extends Fragment {
                 if (questionSuccess) {
                     Intent intent = new Intent(getContext(), MainActivity.class);
                     startActivity(intent);
-                    Toast.makeText(getContext(), "New question added", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(getContext(), "New question added.", Toast.LENGTH_SHORT).show();
                 } else {
-                    Toast.makeText(getContext(), "New question cannot be added", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(getContext(), "New question cannot be added. \nBoth fields must contain text and have 250 characters or less.", Toast.LENGTH_SHORT).show();
                 }
             }
         });

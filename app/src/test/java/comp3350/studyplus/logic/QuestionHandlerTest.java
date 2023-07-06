@@ -74,6 +74,21 @@ public class QuestionHandlerTest {
         System.out.println("Finished testing createQuestion - Success");
     }
 
+    @Test
+    public void testCreateQuestion_SuccessWithMaxCharacters() {
+        System.out.println("Testing createQuestion - Success");
+
+        List<Question> questionList = handler.getQuestions();
+        int expectedListSize = questionList.size() + 1;
+
+        //exactly 250 characters
+        assertTrue(handler.createQuestion("1                                                                                                                                                                                                                                                        1",
+                "1                                                                                                                                                                                                                                                        1"));
+        assertEquals(expectedListSize, questionList.size());
+
+        System.out.println("Finished testing createQuestion - Success");
+    }
+
     /**
      * Test the failure createQuestion method
      */
@@ -105,6 +120,25 @@ public class QuestionHandlerTest {
         assertEquals(listSizeBeforeCreateQuestion, questionList.size());
 
         System.out.println("Finished testing createQuestion - Failure (Whitespace");
+    }
+
+    @Test
+    public void testCreateQuestion_FailureWithMoreThanMaxCharacters() {
+        System.out.println("Testing createQuestion - Failure (Max Characters)");
+
+        List<Question> questionList = handler.getQuestions();
+        int listSizeBeforeCreateQuestion = questionList.size();
+
+        //some story generated from chatgpt
+        assertFalse(handler.createQuestion("1",
+                "Once upon a time, a shy mouse named Mia discovered a hidden treasure map. With courage in her heart, she embarked on a daring adventure, facing fearsome creatures and treacherous paths. In the end, she found the treasure, proving that even the smallest can achieve greatness."));
+        assertFalse(handler.createQuestion("Once upon a time, a shy mouse named Mia discovered a hidden treasure map. With courage in her heart, she embarked on a daring adventure, facing fearsome creatures and treacherous paths. In the end, she found the treasure, proving that even the smallest can achieve greatness.",
+                "1"));
+        assertFalse(handler.createQuestion("Once upon a time, a shy mouse named Mia discovered a hidden treasure map. With courage in her heart, she embarked on a daring adventure, facing fearsome creatures and treacherous paths. In the end, she found the treasure, proving that even the smallest can achieve greatness.",
+                "1"));
+        assertEquals(listSizeBeforeCreateQuestion, questionList.size());
+
+        System.out.println("Finished testing createQuestion - Failure (Max Characters)");
     }
 
     /**
