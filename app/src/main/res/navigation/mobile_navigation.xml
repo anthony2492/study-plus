@@ -13,13 +13,13 @@
 
     <fragment
         android:id="@+id/nav_courses"
-        android:name="comp3350.studyplus.presentation.question.DisplayQuestionFragment"
+        android:name="comp3350.studyplus.presentation.courses.CoursesFragment"
         android:label="@string/menu_courses"
         tools:layout="@layout/fragment_courses" />
 
     <fragment
         android:id="@+id/nav_quiz_game"
-        android:name="comp3350.studyplus.presentation.question.AddQuestionFragment"
+        android:name="comp3350.studyplus.presentation.quiz_game.QuizGameFragment"
         android:label="@string/menu_quiz_game"
         tools:layout="@layout/fragment_quiz_game" />
 </navigation>
