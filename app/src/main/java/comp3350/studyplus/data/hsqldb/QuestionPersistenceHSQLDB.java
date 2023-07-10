@@ -118,9 +118,9 @@ public class QuestionPersistenceHSQLDB implements IQuestionPersistence {
             final PreparedStatement statement = connection.prepareStatement(
                     "UPDATE QUESTIONS SET QUESTION = ?, ANSWER = ? WHERE QUESTIONID = ?"
             );
-            statement.setString(1, questionId.toString());
-            statement.setString(2, newQuestion.getQuestion());
-            statement.setString(3, newQuestion.getAnswer());
+            statement.setString(1, newQuestion.getQuestion());
+            statement.setString(2, newQuestion.getAnswer());
+            statement.setString(3, questionId.toString());
 
             statement.executeUpdate();
             statement.close();
