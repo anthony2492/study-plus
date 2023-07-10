@@ -31,6 +31,8 @@ public class QuizGameFragment extends Fragment {
     TextView totalCorrect;
     TextView quizTimerText;
     CountDownTimer quizTimer;
+    private static final int MILLISEC_IN_SEC = 1000;
+    private static final int SEC_IN_MINUTE = 60;
 
     public View onCreateView(@NonNull LayoutInflater inflater,
                              ViewGroup container, Bundle savedInstanceState) {
@@ -46,7 +48,6 @@ public class QuizGameFragment extends Fragment {
 
         quizViewModel = new ViewModelProvider(this).get(QuizGameViewModel.class);
         startTimer();
-
         binding.submitBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -87,12 +88,12 @@ public class QuizGameFragment extends Fragment {
     }
 
     public void startTimer() {
-        quizTimer = new CountDownTimer(quizViewModel.getTimerLength() * 1000, 1000) {
+        quizTimer = new CountDownTimer(quizViewModel.getTimerLength() * MILLISEC_IN_SEC, MILLISEC_IN_SEC) {
             @Override
             public void onTick(long millisUntilFinished) {
-                long secondLeft = millisUntilFinished / 1000;
-                long minutes = secondLeft / 60;
-                long seconds = secondLeft % 60;
+                long secondLeft = millisUntilFinished / MILLISEC_IN_SEC;
+                long minutes = secondLeft / SEC_IN_MINUTE;
+                long seconds = secondLeft % SEC_IN_MINUTE;
                 quizTimerText.setText("Time Left: " + String.format("%d:%02d", minutes, seconds));
             }
             @Override

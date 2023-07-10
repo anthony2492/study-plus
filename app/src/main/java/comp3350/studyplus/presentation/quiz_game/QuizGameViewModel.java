@@ -8,6 +8,7 @@ import androidx.lifecycle.ViewModel;
 
 import java.util.concurrent.TimeUnit;
 
+import comp3350.studyplus.logic.QuestionHandler;
 import comp3350.studyplus.logic.QuizHandler;
 
 public class QuizGameViewModel extends ViewModel {
@@ -19,7 +20,7 @@ public class QuizGameViewModel extends ViewModel {
     private boolean lastResult;
 
     public QuizGameViewModel() {
-        quizHandler = new QuizHandler();
+        quizHandler = new QuizHandler(new QuestionHandler().getQuestions());
         questionText = new MutableLiveData<>();
         totalCorrect = new MutableLiveData<>();
         totalQuestion = new MutableLiveData<>();
@@ -83,6 +84,4 @@ public class QuizGameViewModel extends ViewModel {
     public long getTimerLength() {
         return quizHandler.getTotalQuestion() * 30;
     }
-
-
 }
