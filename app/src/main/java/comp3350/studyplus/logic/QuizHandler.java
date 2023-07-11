@@ -36,7 +36,7 @@ public class QuizHandler {
     }
 
     public boolean validateAnswer(String answerInput) {
-        if (currentQuestion != null && answerInput.trim().equals(currentQuestion.getAnswer())) {
+        if (currentQuestion != null && answerInput.trim().equalsIgnoreCase(currentQuestion.getAnswer())) {
             correctAnswers++;
             return true;
         }
