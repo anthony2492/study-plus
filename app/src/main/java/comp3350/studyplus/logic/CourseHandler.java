@@ -1,6 +1,5 @@
 package comp3350.studyplus.logic;
 
-import java.util.Collections;
 import java.util.List;
 
 import comp3350.studyplus.application.Services;
@@ -10,15 +9,11 @@ import comp3350.studyplus.data.ICoursePersistence;
 public class CourseHandler {
     private ICoursePersistence coursePersistence;
     private List<Course> courses;
-    private Course course;
-    private int currentCourse;
 
     public CourseHandler()
     {
-        coursePersistence = Services.getCoursePersistence();
+        this.coursePersistence = Services.getCoursePersistence();
         courses = null;
-        course = null;
-        currentCourse = 0;
     }
 
     public CourseHandler(final ICoursePersistence coursePersistence) {
@@ -28,53 +23,34 @@ public class CourseHandler {
 
     public List<Course> getCourses()
     {
-        courses = coursePersistence.getCourseSequential();
-        return Collections.unmodifiableList(courses);
+        courses = coursePersistence.getCoursesList();
+        return courses;
     }
 
-    public Course getSequential()
-    {
-        String result = null;
-        if (courses == null)
-        {
-            courses = coursePersistence.getCourseSequential();
-            currentCourse = 0;
-        }
-        if (currentCourse < courses.size())
-        {
-            course = (Course) courses.get(currentCourse);
-            currentCourse++;
-        }
-        else
-        {
-            courses = null;
-            course = null;
-            currentCourse = 0;
-        }
-        return course;
-    }
+    public Course getCourse(String courseId) {
 
-    public Course getRandom(String courseID)
-    {
-        courses = coursePersistence.getCourseRandom(new Course(courseID));
-        currentCourse = 0;
-        if (currentCourse < courses.size())
-        {
-            course = courses.get(currentCourse);
-            currentCourse++;
+        Course course = null;
+        boolean found = false;
+
+        if (courses == null) {
+            courses = coursePersistence.getCoursesList();
         }
-        else
-        {
-            courses = null;
-            course = null;
-            currentCourse = 0;
+
+        if (courses.size() > 0) {
+            for (int i = 0; i < courses.size() && !found; i++) {
+                if (courseId.equals(courses.get(i).getCourseId())) {
+                    found = true;
+                    course = courses.get(i);
+                }
+            }
         }
+
         return course;
     }
 
     public Course insertCourse(Course currentCourse)
     {
-        return coursePersistence.insertCourse(currentCourse);
+        return coursePersistence.AddCourse(currentCourse);
     }
 
     public Course updateCourse(Course currentCourse)

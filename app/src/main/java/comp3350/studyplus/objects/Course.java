@@ -1,28 +1,22 @@
 package comp3350.studyplus.objects;
 
-
 public class Course {
-    private final String courseID;
+    private final String courseId;
     private final String courseName;
 
-    public Course(final String newID) {
-        courseID = newID;
-        courseName = null;
-    }
-
-    public Course(final String newID, final String newCourseName) {
-        courseID = newID;
+    public Course(final String newId, final String newCourseName) {
+        courseId = newId;
         courseName = newCourseName;
     }
 
-    public String getCourseID()
+    public String getCourseId()
     {
-        return (courseID);
+        return courseId;
     }
 
     public String getCourseName()
     {
-        return (courseName);
+        return courseName;
     }
 
 }
