@@ -1,6 +1,5 @@
 package comp3350.studyplus.logic;
 
-import java.util.Collections;
 import java.util.List;
 
 import comp3350.studyplus.application.Services;
@@ -51,7 +50,7 @@ public class CourseHandler {
 
     public Course insertCourse(Course currentCourse)
     {
-        return coursePersistence.insertCourse(currentCourse);
+        return coursePersistence.AddCourse(currentCourse);
     }
 
     public Course updateCourse(Course currentCourse)
