@@ -3,7 +3,6 @@ package comp3350.studyplus.data.hsqldb;
 import java.util.ArrayList;
 import android.util.Log;
 import java.util.List;
-import java.util.UUID;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -14,7 +13,6 @@ import java.sql.Statement;
 
 import comp3350.studyplus.objects.Course;
 import comp3350.studyplus.data.ICoursePersistence;
-import comp3350.studyplus.objects.Question;
 
 public class CoursePersistenceHSQLDB implements ICoursePersistence {
 
@@ -31,23 +29,23 @@ public class CoursePersistenceHSQLDB implements ICoursePersistence {
         return DriverManager.getConnection("jdbc:hsqldb:file:" + dbPath + ";shutdown=true", "SA", "");
     }
 
-    private Question fromResultSet(final ResultSet rs) throws SQLException {
-        String courseCode = rs.getInt("COURSECODE");
+    private Course fromResultSet(final ResultSet rs) throws SQLException {
+        String courseId = rs.getString("COURSEID");
         String courseName = rs.getString("COURSENAME");
 
-        return new Question(id, question, answer);
+        return new Course(courseId, courseName);
     }
 
     private void loadCourses() {
         try (final Connection connection = connect()) {
             final Statement statement = connection.createStatement();
             final ResultSet resultSet = statement.executeQuery(
-                    "SELECT * FROM QUESTIONS"
+                    "SELECT * FROM COURSES"
             );
 
             while (resultSet.next()) {
-                final Question question = fromResultSet(resultSet);
-                this.questionList.add(question);
+                final Course course = fromResultSet(resultSet);
+                this.courseList.add(course);
             }
             resultSet.close();
             statement.close();
@@ -60,16 +58,81 @@ public class CoursePersistenceHSQLDB implements ICoursePersistence {
 
     @Override
     public Course insertCourse(Course currentCourse) {
+        String courseId = currentCourse.getCourseId();
+        String courseName = currentCourse.getCourseName();
+        try (final Connection connection = connect()) {
+            final PreparedStatement statement = connection.prepareStatement(
+                    "INSERT INTO COURSES VALUES(?, ?)"
+            );
+            statement.setString(1, courseId);
+            statement.setString(2, courseName);
+
+            statement.executeUpdate();
+            statement.close();
+
+            // adds the course to the list
+            this.courseList.add(currentCourse);
+            return currentCourse;
+
+        } catch (final SQLException e) {
+            Log.e("Connect SQL", e.getMessage() + e.getSQLState());
+            e.printStackTrace();
+        }
         return null;
     }
 
     @Override
     public Course updateCourse(Course currentCourse) {
+        String courseId = currentCourse.getCourseId();
+        String courseName = currentCourse.getCourseName();
+        try (final Connection connection = connect()) {
+            final PreparedStatement statement = connection.prepareStatement(
+                    "UPDATE COURSES SET COURSEID = ?, COURSENAME = ? WHERE COURSEID = ?"
+            );
+            statement.setString(1, courseId);
+            statement.setString(2, courseName);
+            statement.setString(3, courseId);
+
+            statement.executeUpdate();
+            statement.close();
+
+            return new Course(courseId, courseName);
+
+        } catch (final SQLException e) {
+            Log.e("Connect SQL", e.getMessage() + e.getSQLState());
+            e.printStackTrace();
+        }
         return null;
     }
 
     @Override
     public void deleteCourse(Course currentCourse) {
 
+        String courseId = currentCourse.getCourseId();
+        try (final Connection connection = connect()) {
+            final PreparedStatement statement = connection.prepareStatement(
+                    "DELETE FROM COURSES WHERE COURSES.COURSEID = ?"
+            );
+            statement.setString(1, courseId);
+
+            statement.executeUpdate();
+            statement.close();
+
+            for (Course course : courseList) {
+                if (course.getCourseId().equals(courseId)) {
+                    courseList.remove(course);
+                    break;
+                }
+            }
+
+        } catch (final SQLException e) {
+            Log.e("Connect SQL", e.getMessage() + e.getSQLState());
+            e.printStackTrace();
+        }
+    }
+
+    @Override
+    public List<Course> getCoursesList() {
+        return courseList;
     }
 }
