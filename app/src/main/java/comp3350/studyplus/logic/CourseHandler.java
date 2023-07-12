@@ -50,7 +50,7 @@ public class CourseHandler {
 
     public Course insertCourse(Course currentCourse)
     {
-        return coursePersistence.AddCourse(currentCourse);
+        return coursePersistence.addCourse(currentCourse);
     }
 
     public Course updateCourse(Course currentCourse)
