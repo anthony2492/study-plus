@@ -7,6 +7,10 @@ StudyPlus is a study tool that will enhance the learning experience of students 
 
 ## Iteration Milestones
 - [Iteration 1](/docs/Iteration1.md)
+- [Iteration 2](/docs/Iteration2.md)
+
+## Worksheets
+- [Iteration 2 Worksheet](/docs/Iteration2Worksheet.md)
 
 ## Architecture
 - Our current [Architecture](/docs/Architecture.md) diagram.
