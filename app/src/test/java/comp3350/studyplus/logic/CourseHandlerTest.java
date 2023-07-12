@@ -28,7 +28,6 @@ public class CourseHandlerTest {
     public void testGetCourse_Success() {
         System.out.println("Testing getCourse - Success");
 
-        List<Course> courseList = handler.getCourses();
         Course actualCourse = handler.getCourse("COMP3010");
 
         assertEquals("COMP3010", actualCourse.getCourseId());
@@ -43,7 +42,7 @@ public class CourseHandlerTest {
 
         assertNull(handler.getCourse("FAKE1010"));
 
-        System.out.println("Testing getCourse - FailureCourseNotFound");
+        System.out.println("Finished Testing getCourse - FailureCourseNotFound");
     }
 
     @Test
@@ -80,7 +79,6 @@ public class CourseHandlerTest {
     public void testUpdateCourse_FailureCourseNotFound() {
         System.out.println("Testing updateCourse - FailureCourseNotFound");
 
-        List<Course> courseList = handler.getCourses();
         Course newCourse = new Course("TEST1000", "NewTestingCourse");
         assertNull(handler.updateCourse(newCourse));
 
@@ -100,7 +98,7 @@ public class CourseHandlerTest {
 
         assertEquals(expected, courseList.size());
 
-        System.out.println("Testing deleteCourse - Success");
+        System.out.println("Finished Testing deleteCourse - Success");
     }
 
     @Test
