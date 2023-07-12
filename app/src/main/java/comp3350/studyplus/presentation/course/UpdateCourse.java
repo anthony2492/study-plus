@@ -25,7 +25,7 @@ public class UpdateCourse extends AppCompatActivity {
 
         courseHandler = new CourseHandler();
 
-        setContentView(R.layout.update_course);
+        setContentView(R.layout.activity_update_course);
 
         Intent intent = getIntent();
 

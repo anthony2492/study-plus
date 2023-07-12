@@ -18,7 +18,6 @@ public class CourseHandler {
     }
 
     public CourseHandler(final ICoursePersistence coursePersistence) {
-        this();
         this.coursePersistence = coursePersistence;
     }
 
@@ -72,7 +71,7 @@ public class CourseHandler {
 
     public Course insertCourse(Course currentCourse)
     {
-        return coursePersistence.insertCourse(currentCourse);
+        return coursePersistence.addCourse(currentCourse);
     }
 
     public Course updateCourse(Course currentCourse)

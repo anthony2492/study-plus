@@ -5,7 +5,7 @@ import java.util.List;
 import comp3350.studyplus.objects.Course;
 
 public interface ICoursePersistence {
-        Course insertCourse(Course currentCourse);
+        Course addCourse(Course currentCourse);
 
         Course updateCourse(Course currentCourse);
 

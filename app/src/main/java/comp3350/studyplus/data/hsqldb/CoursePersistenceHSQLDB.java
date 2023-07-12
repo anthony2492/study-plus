@@ -57,7 +57,7 @@ public class CoursePersistenceHSQLDB implements ICoursePersistence {
     }
 
     @Override
-    public Course insertCourse(Course currentCourse) {
+    public Course addCourse(Course currentCourse) {
         String courseId = currentCourse.getCourseId();
         String courseName = currentCourse.getCourseName();
         try (final Connection connection = connect()) {

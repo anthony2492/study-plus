@@ -36,12 +36,12 @@ public class CourseFragment extends Fragment {
         View root = binding.getRoot();
         List<Course> courses = (List<Course>)courseViewModel.getCourses();
         final RecyclerView recyclerViewCourse = binding.courseList;
-        CourseAdapter adapter = new CourseAdapter(courses,getContext());
+        CourseAdapter adapter = new CourseAdapter(courses, getContext());
         addCourseBtn = binding.floatingAddCourseBtn;
         binding.floatingAddCourseBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(getContext() , AddCourse.class);
+                Intent intent = new Intent(getContext(), AddCourse.class);
                 getContext().startActivity(intent);
             }
         });

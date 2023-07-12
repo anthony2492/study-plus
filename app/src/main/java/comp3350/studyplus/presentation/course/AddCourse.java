@@ -6,6 +6,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -24,7 +25,7 @@ public class AddCourse extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        setContentView(R.layout.add_course);
+        setContentView(R.layout.activity_add_course);
 
         Intent intent = getIntent();
 
@@ -32,8 +33,8 @@ public class AddCourse extends AppCompatActivity {
 
         EditText courseId = findViewById(R.id.add_course_id_field);
         EditText courseName = findViewById(R.id.add_course_name_field);
-
         Button createCourseBtn = findViewById(R.id.add_course_btn);
+
         createCourseBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -44,7 +45,7 @@ public class AddCourse extends AppCompatActivity {
                 if (newCourse != null) {
                     if (!courseHandler.courseExists(newCourse)) {
                         courseHandler.insertCourse(newCourse);
-                        Intent intent = new Intent(getApplicationContext(), MainActivity.class);
+                        Intent intent = new Intent(getApplicationContext(), CourseAdapter.class);
                         startActivity(intent);
                         Toast.makeText(getApplicationContext(), "Course added successfully", Toast.LENGTH_SHORT).show();
                     } else {
