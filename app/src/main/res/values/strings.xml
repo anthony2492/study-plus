@@ -21,4 +21,10 @@
     <string name="next_btn">Next</string>
     <string name="back_btn">Back</string>
 
+    <string name="add_course_title">Add Course</string>
+    <string name="content_course_name">Course Name</string>
+    <string name="content_course_id">Course Code</string>
+    <string name="update_course_title">Update Course</string>
+    <string name="course_img">Course Image</string>
+
 </resources>
