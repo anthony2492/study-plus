@@ -7,6 +7,7 @@ import comp3350.studyplus.objects.Course;
 import comp3350.studyplus.data.ICoursePersistence;
 
 public class CourseHandler {
+    private static final int MAX_LEN_INPUT = 100;
     private ICoursePersistence coursePersistence;
     private List<Course> courses;
 
@@ -47,6 +48,27 @@ public class CourseHandler {
         return course;
     }
 
+    public Course createCourse(String courseId, String courseName) {
+        Course newCourse = null;
+        
+        String cleanCourseId = cleanStr(courseId);
+        String cleanCourseName = cleanStr(courseName);
+        if (validateStr(cleanCourseId) && validateStr(cleanCourseName)) {
+            newCourse = new Course(cleanCourseId, cleanCourseName);
+        }
+        return newCourse;
+    }
+
+    private String cleanStr(String str) {
+        String cleanStr = str.replaceAll("\\p{Punct}", "").trim();
+
+        return cleanStr;
+    }
+
+    private boolean validateStr(String str) {
+        return !str.equals("") && str.length() <= MAX_LEN_INPUT;
+    }
+
     public Course insertCourse(Course currentCourse)
     {
         return coursePersistence.addCourse(currentCourse);
@@ -60,5 +82,13 @@ public class CourseHandler {
     public void deleteCourse(Course currentCourse)
     {
         coursePersistence.deleteCourse(currentCourse);
+    }
+
+    public boolean courseExists(Course newCourse) {
+        if(getCourse(newCourse.getCourseId()) != null) {
+            return true;
+        } else {
+            return false;
+        }
     }
 }
