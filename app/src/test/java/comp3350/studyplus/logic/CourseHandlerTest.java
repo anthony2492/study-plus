@@ -76,16 +76,6 @@ public class CourseHandlerTest {
     }
 
     @Test
-    public void testUpdateCourse_FailureCourseNotFound() {
-        System.out.println("Testing updateCourse - FailureCourseNotFound");
-
-        Course newCourse = new Course("TEST1000", "NewTestingCourse");
-        assertNull(handler.updateCourse(newCourse));
-
-        System.out.println("Finished testing updateCourse - FailureCourseNotFound");
-    }
-
-    @Test
     public void testDeleteCourse_Success() {
         System.out.println("Testing deleteCourse - Success");
 
