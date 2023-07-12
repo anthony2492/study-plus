@@ -17,7 +17,6 @@ public class CourseHandler {
     }
 
     public CourseHandler(final ICoursePersistence coursePersistence) {
-        this();
         this.coursePersistence = coursePersistence;
     }
 
