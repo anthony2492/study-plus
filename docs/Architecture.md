@@ -19,7 +19,7 @@
 
 ## Presentation (UI) Layer
 **CourseFragment**
-- This file is the landing screen when the app is loaded. It will hold the profile for the user.
+- This file is the landing screen when the app is loaded. It will hold the courses for the user.
 
 **CueCardFragment**
 - This file is the view for viewing cue cards.
@@ -36,6 +36,9 @@
 
 **CourseHandler**
 - Handles how the Course object interacts between the layers.
+
+**QuizHandler**
+- The logic for how the quiz game functions.
 
 ## Data (Persistence) Layer
 **IQuestionPersistence**

@@ -1,5 +1,3 @@
-
-
 # Iteration 2 Worksheet
 
 ## Paying off technical debt
@@ -15,13 +13,13 @@
    /// TO DO LINK TO THIS
 
 ## SOLID
-Group 12's repo was extremely clean and we had difficulties find obvious code smells and SOLID violations.
+We managed to find a code smell in the [StarSign.java](https://code.cs.umanitoba.ca/3350-summer2023/team-8-12/-/blob/90940c45160996640c652e2902a01f618ccfb3b7/app/src/main/java/com/example/trueastrology/objects/StarSign.java#L20) file where the star sign is assigned in the object. This is a violation of single responsibility principle and dependency inversion violation.
 
-A nitpicky thing could be [StarSign.java](https://code.cs.umanitoba.ca/3350-summer2023/team-8-12/-/blob/90940c45160996640c652e2902a01f618ccfb3b7/app/src/main/java/com/example/trueastrology/objects/StarSign.java#L20) where the star sign is given an id. This *could* be a single responsibility principle, open/closed principle, and dependency inversion violation.
+This violates that single responsibility principle in that DSO objects should typically be dumb and should not have logic like this.
+This also violates dependency inversion in that logic depends on the object itself. 
+A solution to this could live in a singleton class where parameters (string) could be sent to the singleton and return a value (int).
 
-Open/closed principle with the lengthy switch statements but there would be very little chance of modification when looking at in context.
-Single responsibility and dependency inversion violation in that some of this could live in a singleton class where parameters (string) could be sent to the singleton and return a value (int).
-
+[Issue](https://code.cs.umanitoba.ca/3350-summer2023/team-8-12/-/issues/83)
 
 ## Retrospective
 We feel like we did not hit our goals during out retrospective.
