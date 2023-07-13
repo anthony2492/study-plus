@@ -6,7 +6,6 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -43,7 +42,7 @@ public class AddCourse extends AppCompatActivity {
                 Course newCourse = courseHandler.createCourse(newCourseId, newCourseName);
                 if (newCourse != null) {
                     if (!courseHandler.courseExists(newCourse)) {
-                        courseHandler.insertCourse(newCourse);
+                        courseHandler.addCourse(newCourse);
                         Intent intent = new Intent(getApplicationContext(), MainActivity.class);
                         startActivity(intent);
                         Toast.makeText(getApplicationContext(), "Course added successfully", Toast.LENGTH_SHORT).show();

@@ -1,7 +1,6 @@
 package comp3350.studyplus.logic;
 
 import java.util.List;
-import java.util.Locale;
 
 import comp3350.studyplus.application.Services;
 import comp3350.studyplus.objects.Course;
@@ -70,7 +69,7 @@ public class CourseHandler {
         return !str.equals("") && str.length() <= MAX_LEN_INPUT;
     }
 
-    public Course insertCourse(Course currentCourse)
+    public Course addCourse(Course currentCourse)
     {
         return coursePersistence.addCourse(currentCourse);
     }

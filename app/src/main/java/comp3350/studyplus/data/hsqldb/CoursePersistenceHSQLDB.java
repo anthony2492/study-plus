@@ -104,8 +104,6 @@ public class CoursePersistenceHSQLDB implements ICoursePersistence {
                 }
             }
 
-            return null;
-
         } catch (final SQLException e) {
             Log.e("Connect SQL", e.getMessage() + e.getSQLState());
             e.printStackTrace();
