@@ -2,6 +2,7 @@ package comp3350.studyplus.logic;
 
 import comp3350.studyplus.application.Services;
 import comp3350.studyplus.data.IQuestionPersistence;
+import comp3350.studyplus.objects.Course;
 import comp3350.studyplus.objects.Question;
 
 import java.util.*;
@@ -26,7 +27,7 @@ public class QuestionHandler {
 
     public boolean createQuestion(String question, String answer) {
         if (validateQuestionInputs(question, answer)) {
-            Question q = new Question(question, answer);
+            Question q = new Question(question.trim(), answer.trim());
             questionPersistence.addQuestion(q);
             return true;
         }
@@ -42,7 +43,19 @@ public class QuestionHandler {
     }
 
     private boolean validateQuestionInputs(String question, String answer) {
-        return !question.equals("") && !answer.equals("");
+        String questionTrim = question.trim();
+        String answerTrim = answer.trim();
+        boolean validateLengths = validateQuestionInputLength(questionTrim) && validateQuestionInputLength(answerTrim);
+        return !questionTrim.equals("") &&
+                !answerTrim.equals("") &&
+                validateLengths;
     }
 
+    private boolean validateQuestionInputLength(String s) {
+        return s.length() <= 250;
+    }
+
+    public List<Question> getCourseQuestions(Course course) {
+        return null;
+    }
 }

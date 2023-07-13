@@ -13,16 +13,40 @@
         android:theme="@style/Theme.StudyPlus"
         tools:targetApi="31">
         <activity
-            android:name=".application.MainActivity"
+            android:name=".MainActivity"
             android:exported="true"
-            android:label="@string/app_name"
-            android:theme="@style/Theme.StudyPlus.NoActionBar">
+            android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-    </application>
 
+        <activity
+            android:name=".presentation.course.SingleCourse"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.updateCourse" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".presentation.course.UpdateCourse"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.updateCourse" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".presentation.course.AddCourse"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.addCourse" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+    </application>
 </manifest>
