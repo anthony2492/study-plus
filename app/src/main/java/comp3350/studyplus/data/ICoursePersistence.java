@@ -7,7 +7,7 @@ import comp3350.studyplus.objects.Course;
 public interface ICoursePersistence {
         Course addCourse(Course currentCourse);
 
-        Course updateCourse(Course currentCourse);
+        Course updateCourse(Course oldCourse, Course newCourse);
 
         void deleteCourse(Course currentCourse);
 

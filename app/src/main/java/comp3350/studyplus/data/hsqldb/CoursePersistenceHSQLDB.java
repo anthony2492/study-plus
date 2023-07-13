@@ -58,7 +58,7 @@ public class CoursePersistenceHSQLDB implements ICoursePersistence {
 
     @Override
     public Course addCourse(Course currentCourse) {
-        String courseId = currentCourse.getCourseId();
+        String courseId = currentCourse.getCourseId().toUpperCase();
         String courseName = currentCourse.getCourseName();
         try (final Connection connection = connect()) {
             final PreparedStatement statement = connection.prepareStatement(
@@ -82,26 +82,28 @@ public class CoursePersistenceHSQLDB implements ICoursePersistence {
     }
 
     @Override
-    public Course updateCourse(Course currentCourse) {
-        String courseId = currentCourse.getCourseId();
-        String courseName = currentCourse.getCourseName();
+    public Course updateCourse(Course oldCourse, Course newCourse) {
+        String oldCourseId = oldCourse.getCourseId();
+        String newCourseId = newCourse.getCourseId().toUpperCase();
+        String newCourseName = newCourse.getCourseName();
         try (final Connection connection = connect()) {
             final PreparedStatement statement = connection.prepareStatement(
-                    "UPDATE COURSES SET COURSENAME = ? WHERE COURSEID = ?"
+                    "UPDATE COURSES SET COURSECODE = ?, COURSENAME = ? WHERE COURSEID = ?"
             );
-            statement.setString(1, courseName);
-            statement.setString(2, courseId);
+            statement.setString(1, newCourseId);
+            statement.setString(2, newCourseName);
+            statement.setString(3, oldCourseId);
 
             statement.executeUpdate();
             statement.close();
 
             for (int i = 0; i < courseList.size(); i++) {
-                if (courseList.get(i).getCourseId().equals(currentCourse.getCourseId())) {
-                    courseList.set(i, currentCourse);
+                if (courseList.get(i).getCourseId().equals(oldCourse.getCourseId())) {
+                    courseList.set(i, newCourse);
                 }
             }
 
-            return new Course(courseId, courseName);
+            return new Course(newCourseId, newCourseName);
 
         } catch (final SQLException e) {
             Log.e("Connect SQL", e.getMessage() + e.getSQLState());

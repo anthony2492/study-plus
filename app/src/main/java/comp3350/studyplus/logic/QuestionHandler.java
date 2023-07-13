@@ -2,6 +2,7 @@ package comp3350.studyplus.logic;
 
 import comp3350.studyplus.application.Services;
 import comp3350.studyplus.data.IQuestionPersistence;
+import comp3350.studyplus.objects.Course;
 import comp3350.studyplus.objects.Question;
 
 import java.util.*;
@@ -52,5 +53,9 @@ public class QuestionHandler {
 
     private boolean validateQuestionInputLength(String s) {
         return s.length() <= 250;
+    }
+
+    public List<Question> getCourseQuestions(Course course) {
+        return null;
     }
 }

@@ -73,9 +73,10 @@ public class CourseHandlerIT {
 
         List<Course> courseList = handler.getCourses();
 
-        courseList.add(new Course("TEST1000", "OldTestingCourse"));
+        Course oldCourse = new Course("TEST1000", "OldTestingCourse");
+        courseList.add(oldCourse);
         Course newCourse = new Course("TEST1000", "NewTestingCourse");
-        handler.updateCourse(newCourse);
+        handler.updateCourse(oldCourse, newCourse);
 
         Course actualCourse = handler.getCourse("TEST1000");
         assertEquals("TEST1000", actualCourse.getCourseId());

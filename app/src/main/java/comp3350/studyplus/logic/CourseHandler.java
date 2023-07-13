@@ -1,6 +1,7 @@
 package comp3350.studyplus.logic;
 
 import java.util.List;
+import java.util.Locale;
 
 import comp3350.studyplus.application.Services;
 import comp3350.studyplus.objects.Course;
@@ -74,9 +75,9 @@ public class CourseHandler {
         return coursePersistence.addCourse(currentCourse);
     }
 
-    public Course updateCourse(Course currentCourse)
+    public Course updateCourse(Course oldCourse, Course newCourse)
     {
-        return coursePersistence.updateCourse(currentCourse);
+        return coursePersistence.updateCourse(oldCourse, newCourse);
     }
 
     public void deleteCourse(Course currentCourse)
@@ -85,7 +86,7 @@ public class CourseHandler {
     }
 
     public boolean courseExists(Course newCourse) {
-        if(getCourse(newCourse.getCourseId()) != null) {
+        if(getCourse(newCourse.getCourseId().toUpperCase()) != null) {
             return true;
         } else {
             return false;
