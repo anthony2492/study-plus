@@ -55,16 +55,121 @@ public class CourseHandlerIT {
     }
 
     @Test
-    public void testInsertCourse() {
-        System.out.println("Testing insertCourse");
+    public void testAddCourse_Success() {
+        System.out.println("Testing addCourse - Success");
 
         List<Course> courseList = handler.getCourses();
         int expected = courseList.size() + 1;
 
-        handler.insertCourse(new Course("COMP1020", "Introduction to Computer Science 2"));
+        handler.addCourse(new Course("COMP1020", "Introduction to Computer Science 2"));
 
         assertEquals(expected, courseList.size());
-        System.out.println("Finished Testing insertCourse");
+        System.out.println("Finished Testing addCourse - Success");
+    }
+
+    @Test
+    public void testIfCourseExists_True() {
+        System.out.println("Testing ifCourseExists - True");
+
+        Course newCourse = new Course("TEST2000", "NewTestingCourse");
+        handler.addCourse(newCourse);
+
+        assertTrue(handler.ifCourseExists(newCourse));
+
+        System.out.println("Testing ifCourseExists - True");
+    }
+
+    @Test
+    public void testIfCourseExists_False() {
+        System.out.println("Testing ifCourseExists - False");
+
+        Course newCourse = new Course("TEST3000", "NewTestingCourse");
+
+        assertFalse(handler.ifCourseExists(newCourse));
+
+        System.out.println("Testing ifCourseExists - False");
+    }
+
+    @Test
+    public void testIfOtherCourseExists_TrueSameCourseIdAsOtherCourse() {
+        System.out.println("Testing ifOtherCourseExists - True Same Course Id As Existing Course");
+
+        Course courseOne = new Course("TEST6000", "NewTestingCourse");
+        Course courseTwo = new Course("COMP3350", "NewTestingCourse");
+
+        assertTrue(handler.ifOtherCourseIdExists(courseOne, courseTwo));
+
+        System.out.println("Testing ifOtherCourseExists - True Same Course Id As Existing Course");
+    }
+
+    @Test
+    public void testIfOtherCourseExists_FalseDifferentCourseId() {
+        System.out.println("Testing ifOtherCourseExists - False Different Course Id");
+
+        Course oldCourse = new Course("TEST7000", "OldTestingCourse");
+        handler.addCourse(oldCourse);
+        Course newCourse = new Course("TEST7001", "OldTestingCourse");
+
+        assertFalse(handler.ifOtherCourseIdExists(oldCourse, newCourse));
+
+        System.out.println("Testing ifOtherCourseExists - False Different Course Id");
+    }
+
+    @Test
+    public void testIfOtherCourseExists_FalseSameCourseId() {
+        System.out.println("Testing ifOtherCourseExists - False Same Course Id");
+
+        Course oldCourse = new Course("TEST7000", "OldTestingCourse");
+        handler.addCourse(oldCourse);
+        Course newCourse = new Course("TEST7000", "NewTestingCourse");
+
+        assertFalse(handler.ifOtherCourseIdExists(oldCourse, newCourse));
+
+        System.out.println("Testing ifOtherCourseExists - False Same Course Id");
+    }
+
+    @Test
+    public void testCreateCourse_Success() {
+        System.out.println("Testing createCourse - Success");
+
+        Course newCourse = handler.createCourse("TEST10000", "NewTestingCourse");
+
+        assertNotNull(newCourse);
+
+        System.out.println("Testing createCourse - Failure Empty Course Id");
+    }
+
+    @Test
+    public void testCreateCourse_FailureEmptyCourseId() {
+        System.out.println("Testing createCourse - Failure Empty Course Id");
+
+        Course newCourse = handler.createCourse("", "NewTestingCourse");
+
+        assertNull(newCourse);
+
+        System.out.println("Testing createCourse - Failure Empty Course Id");
+    }
+
+    @Test
+    public void testCreateCourse_FailureEmptyCourseName() {
+        System.out.println("Testing createCourse - Failure Empty Course Name");
+
+        Course newCourse = handler.createCourse("TEST1001", "");
+
+        assertNull(newCourse);
+
+        System.out.println("Testing createCourse - Failure Empty Course Name");
+    }
+
+    @Test
+    public void testCreateCourse_FailurePunctuationOnly() {
+        System.out.println("Testing createCourse - Failure Punctuation Only");
+
+        Course newCourse = handler.createCourse("!!!!!!", "NewTestingCourse");
+
+        assertNull(newCourse);
+
+        System.out.println("Testing createCourse - Failure Punctuation Only");
     }
 
     @Test
@@ -73,9 +178,10 @@ public class CourseHandlerIT {
 
         List<Course> courseList = handler.getCourses();
 
-        courseList.add(new Course("TEST1000", "OldTestingCourse"));
+        Course oldCourse = new Course("TEST1000", "OldTestingCourse");
+        courseList.add(oldCourse);
         Course newCourse = new Course("TEST1000", "NewTestingCourse");
-        handler.updateCourse(newCourse);
+        handler.updateCourse(oldCourse, newCourse);
 
         Course actualCourse = handler.getCourse("TEST1000");
         assertEquals("TEST1000", actualCourse.getCourseId());
@@ -83,7 +189,6 @@ public class CourseHandlerIT {
 
         System.out.println("Finished testing updateCourse - Success");
     }
-
 
     @Test
     public void testDeleteCourse_Success() {
@@ -93,7 +198,7 @@ public class CourseHandlerIT {
         Course newCourse = new Course("FAKE1000", "Fake Course");
         int expected = courseList.size();
 
-        handler.insertCourse(newCourse);
+        handler.addCourse(newCourse);
         handler.deleteCourse(newCourse);
 
         assertEquals(expected, courseList.size());
@@ -115,30 +220,6 @@ public class CourseHandlerIT {
 
         System.out.println("Finished Testing deleteCourses - FailureCourseNotFound");
     }
-
-    @Test
-    public void testCourseExists_True() {
-        System.out.println("Testing courseExist - True");
-
-        Course course = new Course("EXIST","EXIST COURSE");
-        handler.insertCourse(course);
-
-        assertTrue(handler.courseExists(course));
-
-        System.out.println("Testing courseExist - True");
-    }
-
-    @Test
-    public void testCourseExist_False() {
-        System.out.println("Testing courseExist - True");
-
-        Course course = new Course("NOTEXIST","NOT EXIST COURSE");
-
-        assertFalse(handler.courseExists(course));
-
-        System.out.println("Testing courseExist - True");
-    }
-
 
     @After
     public void tearDown() {

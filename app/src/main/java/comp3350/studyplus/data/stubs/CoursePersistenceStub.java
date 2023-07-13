@@ -29,11 +29,11 @@ public class CoursePersistenceStub implements ICoursePersistence {
     }
 
     @Override
-    public Course updateCourse(Course currentCourse) {
+    public Course updateCourse(Course oldCourse, Course newCourse) {
         for (int i = 0; i < courseList.size(); i++) {
-            if (courseList.get(i).getCourseId().equals(currentCourse.getCourseId())) {
-                courseList.set(i, currentCourse);
-                return currentCourse;
+            if (courseList.get(i).getCourseId().equals(newCourse.getCourseId())) {
+                courseList.set(i, newCourse);
+                return newCourse;
             }
         }
         return null;

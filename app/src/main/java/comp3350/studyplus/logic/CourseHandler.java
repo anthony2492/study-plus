@@ -49,7 +49,7 @@ public class CourseHandler {
     public Course createCourse(String courseId, String courseName) {
         Course newCourse = null;
         
-        String cleanCourseId = cleanStr(courseId);
+        String cleanCourseId = cleanStr(courseId).toUpperCase();
         String cleanCourseName = cleanStr(courseName);
         if (validateStr(cleanCourseId) && validateStr(cleanCourseName)) {
             newCourse = new Course(cleanCourseId, cleanCourseName);
@@ -67,22 +67,32 @@ public class CourseHandler {
         return !str.equals("") && str.length() <= MAX_LEN_INPUT;
     }
 
-    public Course insertCourse(Course currentCourse) {
+    public Course addCourse(Course currentCourse)
+    {
         return coursePersistence.addCourse(currentCourse);
     }
 
-    public Course updateCourse(Course currentCourse) {
-        return coursePersistence.updateCourse(currentCourse);
+    public Course updateCourse(Course oldCourse, Course newCourse)
+    {
+        return coursePersistence.updateCourse(oldCourse, newCourse);
     }
 
     public void deleteCourse(Course currentCourse) {
         coursePersistence.deleteCourse(currentCourse);
     }
 
-    public boolean courseExists(Course newCourse) {
+    public boolean ifCourseExists(Course newCourse) {
         if(getCourse(newCourse.getCourseId()) != null) {
             return true;
         } else {
+            return false;
+        }
+    }
+    public boolean ifOtherCourseIdExists(Course oldCourse, Course newCourse) {
+        if(!(oldCourse.getCourseId().equals(newCourse.getCourseId())) && getCourse(newCourse.getCourseId()) != null) {
+            return true;
+        }
+        else {
             return false;
         }
     }
