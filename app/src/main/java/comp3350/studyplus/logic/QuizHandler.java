@@ -56,13 +56,6 @@ public class QuizHandler {
         return true;
     }
 
-    public static String booleanToText(boolean bool) {
-        if (bool == false) {
-            return "Incorrect";
-        }
-        return "Correct";
-    }
-
     public int getFinalScore() {
         return (int) Math.round( (double)correctAnswers / (double)totalQuestion * 100.0);
     }
