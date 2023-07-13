@@ -21,7 +21,6 @@ public class AddCourse extends AppCompatActivity {
     Context context;
 
     @Override
-
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
@@ -45,7 +44,7 @@ public class AddCourse extends AppCompatActivity {
                 if (newCourse != null) {
                     if (!courseHandler.courseExists(newCourse)) {
                         courseHandler.insertCourse(newCourse);
-                        Intent intent = new Intent(getApplicationContext(), CourseAdapter.class);
+                        Intent intent = new Intent(getApplicationContext(), MainActivity.class);
                         startActivity(intent);
                         Toast.makeText(getApplicationContext(), "Course added successfully", Toast.LENGTH_SHORT).show();
                     } else {

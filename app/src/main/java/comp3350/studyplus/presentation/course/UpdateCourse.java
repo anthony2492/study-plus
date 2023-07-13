@@ -19,7 +19,6 @@ public class UpdateCourse extends AppCompatActivity {
     private CourseHandler courseHandler;
 
     @Override
-
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
@@ -38,6 +37,8 @@ public class UpdateCourse extends AppCompatActivity {
         courseId.setText(courseIdStr);
         courseName.setText(courseNameStr);
 
+        Course oldCourse = courseHandler.getCourse(courseIdStr);
+
         Button updateCourseBtn = findViewById(R.id.update_course_btn);
         updateCourseBtn.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -47,7 +48,7 @@ public class UpdateCourse extends AppCompatActivity {
 
                 Course newCourse = courseHandler.createCourse(newCourseId, newCourseName);
                 if (newCourse != null) {
-                        courseHandler.updateCourse(newCourse);
+                        courseHandler.updateCourse(oldCourse, newCourse);
                         Intent intent = new Intent(getApplicationContext(), MainActivity.class);
                         startActivity(intent);
                         Toast.makeText(getApplicationContext(), "Course updated", Toast.LENGTH_SHORT).show();

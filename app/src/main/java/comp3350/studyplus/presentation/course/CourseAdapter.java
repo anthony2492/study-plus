@@ -19,6 +19,7 @@ import comp3350.studyplus.MainActivity;
 import comp3350.studyplus.R;
 import comp3350.studyplus.objects.Course;
 import comp3350.studyplus.logic.CourseHandler;
+import comp3350.studyplus.presentation.question.AddQuestionFragment;
 import comp3350.studyplus.presentation.question.DisplayQuestionFragment;
 
 public class CourseAdapter extends RecyclerView.Adapter<CourseAdapter.ViewHolder> {
@@ -48,7 +49,7 @@ public class CourseAdapter extends RecyclerView.Adapter<CourseAdapter.ViewHolder
                 @Override
                 public void onClick(View view) {
                     int pos = getAdapterPosition();
-                    Intent intent = new Intent(context, MainActivity.class);
+                    Intent intent = new Intent(context, SingleCourse.class);
                     intent.putExtra("courseId" , courses.get(pos).getCourseId());
                     intent.putExtra("courseName" , courses.get(pos).getCourseName());
                     context.startActivity(intent);
@@ -103,7 +104,7 @@ public class CourseAdapter extends RecyclerView.Adapter<CourseAdapter.ViewHolder
         Course course = courses.get(position);
 
         TextView textView = viewHolder.nameTextView;
-        textView.setText(course.getCourseName());
+        textView.setText(course.getCourseId());
     }
 
     @Override

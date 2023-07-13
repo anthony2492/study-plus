@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModel;
 
 import java.util.*;
 
+import comp3350.studyplus.objects.Course;
 import comp3350.studyplus.objects.Question;
 import comp3350.studyplus.logic.QuestionHandler;
 
@@ -20,6 +21,15 @@ public class DisplayQuestionViewModel extends ViewModel {
     public DisplayQuestionViewModel() {
         questionHandler = new QuestionHandler();
         questionList = questionHandler.getQuestions();
+        displayQuestion = true;
+        currIndex = 0;
+        mText = new MutableLiveData<>();
+        setText(true);
+    }
+
+    public DisplayQuestionViewModel(Course course) {
+        questionHandler = new QuestionHandler();
+        questionList = questionHandler.getCourseQuestions(course);
         displayQuestion = true;
         currIndex = 0;
         mText = new MutableLiveData<>();
