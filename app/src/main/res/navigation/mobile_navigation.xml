@@ -12,6 +12,12 @@
         tools:layout="@layout/fragment_course" />
 
     <fragment
+        android:id="@+id/nav_display_questions"
+        android:name="comp3350.studyplus.presentation.question.DisplayQuestionFragment"
+        android:label="@string/menu_display_questions"
+        tools:layout="@layout/display_question" />
+
+    <fragment
         android:id="@+id/nav_add_questions"
         android:name="comp3350.studyplus.presentation.question.AddQuestionFragment"
         android:label="@string/add_question"
