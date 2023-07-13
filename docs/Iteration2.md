@@ -42,7 +42,7 @@ questions, the goal is to have questions that only belong to a specific course s
 - Display Quiz
 - 
 ### Architecture Document
-We updated our [Architecture2] Document
+We updated our [Architecture](Architecture.md) document.
 
 
 ## Next Iteration
