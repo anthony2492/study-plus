@@ -42,6 +42,8 @@ We also tried a different approach this iteration by allowing individual members
 
 [Issues Board](https://code.cs.umanitoba.ca/3350-summer2023/teameleven-11/-/issues)
 
+[Iteration 1 Retrospective](Iteration1Retro.jpg)
+
 
 ## Design patterns
 
