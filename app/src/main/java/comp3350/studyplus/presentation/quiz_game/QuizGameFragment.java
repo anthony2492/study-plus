@@ -19,24 +19,21 @@ import androidx.lifecycle.ViewModelProvider;
 
 import comp3350.studyplus.MainActivity;
 import comp3350.studyplus.databinding.FragmentQuizGameBinding;
-import comp3350.studyplus.logic.QuestionHandler;
 import comp3350.studyplus.logic.QuizHandler;
 
 public class QuizGameFragment extends Fragment {
     private FragmentQuizGameBinding binding;
-    QuizGameViewModel quizViewModel;
-    EditText inputAnswer;
-    TextView cueCard;
-    TextView totalQuestion;
-    TextView totalCorrect;
-    TextView quizTimerText;
-    CountDownTimer quizTimer;
+    private QuizGameViewModel quizViewModel;
+    private EditText inputAnswer;
+    private TextView cueCard;
+    private TextView totalQuestion;
+    private TextView totalCorrect;
+    private TextView quizTimerText;
+    private CountDownTimer quizTimer;
     private static final int MILLISEC_IN_SEC = 1000;
     private static final int SEC_IN_MINUTE = 60;
-
     public View onCreateView(@NonNull LayoutInflater inflater,
                              ViewGroup container, Bundle savedInstanceState) {
-
         binding = FragmentQuizGameBinding.inflate(inflater, container, false);
         View root = binding.getRoot();
 
@@ -45,9 +42,8 @@ public class QuizGameFragment extends Fragment {
         totalQuestion = binding.totalQuestion;
         totalCorrect = binding.totalCorrect;
         quizTimerText = binding.quizTimer;
-
         quizViewModel = new ViewModelProvider(this).get(QuizGameViewModel.class);
-        startTimer();
+        startTimer(quizViewModel.getTimerLength() * MILLISEC_IN_SEC);
         binding.submitBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -87,8 +83,8 @@ public class QuizGameFragment extends Fragment {
         scoreReview.show();
     }
 
-    public void startTimer() {
-        quizTimer = new CountDownTimer(quizViewModel.getTimerLength() * MILLISEC_IN_SEC, MILLISEC_IN_SEC) {
+    public void startTimer(long timerLength) {
+        quizTimer = new CountDownTimer(timerLength, MILLISEC_IN_SEC) {
             @Override
             public void onTick(long millisUntilFinished) {
                 long secondLeft = millisUntilFinished / MILLISEC_IN_SEC;
@@ -107,6 +103,13 @@ public class QuizGameFragment extends Fragment {
         quizTimer.cancel();
         quizTimerText.setText("Time Finished");
     }
+    @Override
+    public void onPause(){
+        super.onPause();
+        quizTimer.cancel();
+        this.getViewModelStore().clear();
+    }
+
     @Override
     public void onDestroyView() {
         super.onDestroyView();

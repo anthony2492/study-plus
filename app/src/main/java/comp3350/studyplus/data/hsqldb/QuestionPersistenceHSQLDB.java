@@ -65,28 +65,6 @@ public class QuestionPersistenceHSQLDB implements IQuestionPersistence {
         return questionList;
     }
 
-    @Override
-    public Question getQuestionById(UUID questionId) {
-        try (final Connection connection = connect()) {
-            final PreparedStatement statement = connection.prepareStatement(
-                    "SELECT * FROM QUESTIONS WHERE QUESTIONS.QUESTIONID = ?"
-            );
-            statement.setString(1, questionId.toString());
-            final ResultSet resultSet = statement.executeQuery();
-
-            if (resultSet.next()) {
-                return fromResultSet(resultSet);
-            }
-
-            resultSet.close();
-            statement.close();
-
-        } catch (final SQLException e) {
-            Log.e("Connect SQL", e.getMessage() + e.getSQLState());
-            e.printStackTrace();
-        }
-        return null;
-    }
 
     @Override
     public Question addQuestion(Question question) {
@@ -110,33 +88,6 @@ public class QuestionPersistenceHSQLDB implements IQuestionPersistence {
             e.printStackTrace();
         }
         return null;
-    }
-
-    @Override
-    public Question updateQuestion(UUID questionId, Question newQuestion) {
-        try (final Connection connection = connect()) {
-            final PreparedStatement statement = connection.prepareStatement(
-                    "UPDATE QUESTIONS SET QUESTION = ?, ANSWER = ? WHERE QUESTIONID = ?"
-            );
-            statement.setString(1, newQuestion.getQuestion());
-            statement.setString(2, newQuestion.getAnswer());
-            statement.setString(3, questionId.toString());
-
-            statement.executeUpdate();
-            statement.close();
-
-            return new Question(questionId, newQuestion.getQuestion(), newQuestion.getAnswer());
-
-        } catch (final SQLException e) {
-            Log.e("Connect SQL", e.getMessage() + e.getSQLState());
-            e.printStackTrace();
-        }
-        return null;
-    }
-
-    @Override
-    public void deleteQuestion(Question question) {
-        deleteQuestionById(question.getQuestionId());
     }
 
     @Override
