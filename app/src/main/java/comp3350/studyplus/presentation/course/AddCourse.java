@@ -41,7 +41,7 @@ public class AddCourse extends AppCompatActivity {
 
                 Course newCourse = courseHandler.createCourse(newCourseId, newCourseName);
                 if (newCourse != null) {
-                    if (!courseHandler.courseExists(newCourse)) {
+                    if (!courseHandler.ifCourseExists(newCourse)) {
                         courseHandler.addCourse(newCourse);
                         Intent intent = new Intent(getApplicationContext(), MainActivity.class);
                         startActivity(intent);

@@ -84,10 +84,18 @@ public class CourseHandler {
         coursePersistence.deleteCourse(currentCourse);
     }
 
-    public boolean courseExists(Course newCourse) {
-        if(getCourse(newCourse.getCourseId().toUpperCase()) != null) {
+    public boolean ifCourseExists(Course newCourse) {
+        if(getCourse(newCourse.getCourseId()) != null) {
             return true;
         } else {
+            return false;
+        }
+    }
+    public boolean ifOtherCourseIdExists(Course oldCourse, Course newCourse) {
+        if(!(oldCourse.getCourseId().equals(newCourse.getCourseId())) && getCourse(newCourse.getCourseId()) != null) {
+            return true;
+        }
+        else {
             return false;
         }
     }

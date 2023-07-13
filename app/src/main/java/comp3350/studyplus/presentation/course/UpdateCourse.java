@@ -48,14 +48,14 @@ public class UpdateCourse extends AppCompatActivity {
 
                 Course newCourse = courseHandler.createCourse(newCourseId, newCourseName);
                 if (newCourse != null) {
-                    if(!courseHandler.courseExists(newCourse)) {
+                    if(!courseHandler.ifOtherCourseIdExists(oldCourse, newCourse)) {
                         courseHandler.updateCourse(oldCourse, newCourse);
                         Intent intent = new Intent(getApplicationContext(), MainActivity.class);
                         startActivity(intent);
                         Toast.makeText(getApplicationContext(), "Course updated", Toast.LENGTH_SHORT).show();
                     }
                     else{
-                        Toast.makeText(getApplicationContext(), "Course code already exists", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(getApplicationContext(), "Course ID already exists", Toast.LENGTH_SHORT).show();
                     }
                 }
                 else {

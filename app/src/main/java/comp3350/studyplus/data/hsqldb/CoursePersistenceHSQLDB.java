@@ -58,7 +58,7 @@ public class CoursePersistenceHSQLDB implements ICoursePersistence {
 
     @Override
     public Course addCourse(Course currentCourse) {
-        String courseId = currentCourse.getCourseId().toUpperCase();
+        String courseId = currentCourse.getCourseId();
         String courseName = currentCourse.getCourseName();
         try (final Connection connection = connect()) {
             final PreparedStatement statement = connection.prepareStatement(
@@ -84,7 +84,7 @@ public class CoursePersistenceHSQLDB implements ICoursePersistence {
     @Override
     public Course updateCourse(Course oldCourse, Course newCourse) {
         String oldCourseId = oldCourse.getCourseId();
-        String newCourseId = newCourse.getCourseId().toUpperCase();
+        String newCourseId = newCourse.getCourseId();
         String newCourseName = newCourse.getCourseName();
         try (final Connection connection = connect()) {
             final PreparedStatement statement = connection.prepareStatement(
