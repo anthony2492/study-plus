@@ -99,7 +99,6 @@ public class CoursePersistenceHSQLDB implements ICoursePersistence {
 
             for (int i = 0; i < courseList.size(); i++) {
                 if (courseList.get(i).getCourseId().equals(oldCourse.getCourseId())) {
-                    System.out.println(newCourseId);
                     courseList.set(i, newCourse);
                 }
             }
