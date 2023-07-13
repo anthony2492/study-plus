@@ -1,20 +1,15 @@
 # Iteration 2 Worksheet
 
-  
-
 ## Paying off technical debt
 
-  
-
 1. **Changing Navigation Menu**
+   
+   This technical debt would be considered **inadvertent and reckless**.
+   
+   Our original navigation menu was only accessible through the hamburger menu in order to select different tabs/pages of the application. We received feedback that this design decision is not intuitive and smooth to non-technical individuals that will use our application. We made the decision to change the navigation to a bottom screen navigation that is always visible.
+   
+   [change the navigation from side to the bottom](https://code.cs.umanitoba.ca/3350-summer2023/teameleven-11/-/commit/e7e5bc0b83d54c7271d02822e1a3d1f4d40f6105)
 
-This technical debt would be considered **inadvertent and reckless**.
-
-Our original navigation menu was only accessible through the hamburger menu in order to select different tabs/pages of the application. We received feedback that this design decision is not intuitive and smooth to non-technical individuals that will use our application. We made the decision to change the navigation to a bottom screen navigation that is always visible.
-
-[change the navigation from side to the bottom] (https://code.cs.umanitoba.ca/3350-summer2023/teameleven-11/-/commit/e7e5bc0b83d54c7271d02822e1a3d1f4d40f6105)
-
-  
 
 2. **Changing Our Home Page To Courses Feature**
    
@@ -22,7 +17,7 @@ Our original navigation menu was only accessible through the hamburger menu in o
 
    Initially, we had a profile page setup as our main screen upon opening the application. Now we have paid off our debt by setting up the home page to be the courses feature. Since we only expect one user per device, it no longer made sense to implement the profile feature as our home page, and made the courses feature as our main page instead.
    
-   [change navigation, remove dead classes] (https://code.cs.umanitoba.ca/3350-summer2023/teameleven-11/-/commit/4cdb38e9755cd386b4ad8c1c0774bd2d7bb1a1c1)
+   [change navigation, remove dead classes](https://code.cs.umanitoba.ca/3350-summer2023/teameleven-11/-/commit/4cdb38e9755cd386b4ad8c1c0774bd2d7bb1a1c1)
 
 ## SOLID
 
@@ -53,16 +48,19 @@ We also tried a different approach this iteration by allowing individual members
 1. **Singleton**
 
    The entirety of the Services class act as a singleton.
+   
    Example: [Services](https://code.cs.umanitoba.ca/3350-summer2023/teameleven-11/-/blob/main/app/src/main/java/comp3350/studyplus/application/Services.java)
 
 2. **Iterator**
 
    Cycling through quiz game.
-   Example: [QuizHandler](https://code.cs.umanitoba.ca/3350-summer2023/teameleven-11/-/blob/18c8fc99f8115c339ce73b51157d33be2dda3462/app/src/main/java/comp3350/studyplus/logic/QuizHandler.java#L46)
+   
+   Example: [QuizHandler](https://code.cs.umanitoba.ca/3350-summer2023/teameleven-11/-/blob/18c8fc99f8115c339ce73b51157d33be2dda3462/app/src/main/java/comp3350/studyplus/logic/QuizHandler.java#L46) and [QuizGameFragment](https://code.cs.umanitoba.ca/3350-summer2023/teameleven-11/-/blob/3a71c8b296038d63afdd7d8f5cb92a37c4a27265/app/src/main/java/comp3350/studyplus/presentation/quiz_game/QuizGameFragment.java#L54)
 
 3. **Observer**
    
    All OnClick button is an observer.
+   
    Example: [AddQuestionFragment](https://code.cs.umanitoba.ca/3350-summer2023/teameleven-11/-/blob/3a71c8b296038d63afdd7d8f5cb92a37c4a27265/app/src/main/java/comp3350/studyplus/presentation/question/AddQuestionFragment.java#L41) and [DisplayQuestionFragment](https://code.cs.umanitoba.ca/3350-summer2023/teameleven-11/-/blob/3a71c8b296038d63afdd7d8f5cb92a37c4a27265/app/src/main/java/comp3350/studyplus/presentation/question/DisplayQuestionFragment.java#L47)
 
 
