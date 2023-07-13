@@ -157,7 +157,7 @@ public class CourseHandlerTest {
     public void testCourseExist_False() {
         System.out.println("Testing courseExist - True");
 
-        Course course = new Course("EXIST","EXIST COURSE");
+        Course course = new Course("NOTEXIST","NOT EXIST COURSE");
 
         assertFalse(handler.courseExists(course));
 
