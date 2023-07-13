@@ -13,6 +13,7 @@ import comp3350.studyplus.logic.QuizHandler;
 
 public class QuizGameViewModel extends ViewModel {
 
+    private static final int SEC_PER_QUESTION = 30;
     private final MutableLiveData<String> questionText;
     private final MutableLiveData<String> totalQuestion;
     private final MutableLiveData<String> totalCorrect;
@@ -78,10 +79,13 @@ public class QuizGameViewModel extends ViewModel {
 
     public String getAnswerMessage(String userAnswer) {
         lastResult = quizHandler.validateAnswer(userAnswer);
-        return QuizHandler.booleanToText(lastResult);
+        if(lastResult == true) {
+            return "Correct!";
+        }
+        return "Incorrect";
     }
 
     public long getTimerLength() {
-        return quizHandler.getTotalQuestion() * 30;
+        return quizHandler.getTotalQuestion() * SEC_PER_QUESTION;
     }
 }

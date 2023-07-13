@@ -24,16 +24,6 @@ public class QuestionPersistenceStub implements IQuestionPersistence {
         return questionList;
     }
 
-    @Override
-    public Question getQuestionById(UUID questionId) {
-        for (int i = 0; i < questionList.size(); i++) {
-            if (questionList.get(i).getQuestionId().equals(questionId)) {
-                return questionList.get(i);
-            }
-        }
-
-        return null;
-    }
 
     @Override
     public Question addQuestion(Question question) {
@@ -47,29 +37,6 @@ public class QuestionPersistenceStub implements IQuestionPersistence {
         return question;
     }
 
-    @Override
-    public Question updateQuestion(UUID questionId, Question newQuestion) {
-        for (int i = 0; i < questionList.size(); i++) {
-            if (questionList.get(i).getQuestionId().equals(questionId)) {
-                questionList.set(i, newQuestion);
-                return newQuestion;
-            }
-        }
-
-        return null;
-    }
-
-    @Override
-    public void deleteQuestion(Question question) {
-        int index;
-        index = questionList.indexOf(question);
-
-        if (index < 0) {
-            return;
-        }
-
-        questionList.remove(index);
-    }
 
     @Override
     public void deleteQuestionById(UUID questionId) {

@@ -11,8 +11,7 @@ public class CourseHandler {
     private ICoursePersistence coursePersistence;
     private List<Course> courses;
 
-    public CourseHandler()
-    {
+    public CourseHandler() {
         this.coursePersistence = Services.getCoursePersistence();
         courses = null;
     }
@@ -21,8 +20,7 @@ public class CourseHandler {
         this.coursePersistence = coursePersistence;
     }
 
-    public List<Course> getCourses()
-    {
+    public List<Course> getCourses() {
         courses = coursePersistence.getCoursesList();
         return courses;
     }
@@ -79,8 +77,7 @@ public class CourseHandler {
         return coursePersistence.updateCourse(oldCourse, newCourse);
     }
 
-    public void deleteCourse(Course currentCourse)
-    {
+    public void deleteCourse(Course currentCourse) {
         coursePersistence.deleteCourse(currentCourse);
     }
 

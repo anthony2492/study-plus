@@ -3,11 +3,13 @@
 ## Paying off technical debt
 
 1. **Changing Navigation Menu**  
+   
    This technical debt would be considered **inadvertent and reckless**.
    Our original navigation menu was only accessible through the hamburger menu in order to select different tabs/pages. We received feedback that this was not the best design decision as it would not be obvious to non-technical individuals that may use our application. We made the decided to change to a bottom screen navigation that is always visible.  
    [change the navigation from side to the bottom](https://code.cs.umanitoba.ca/3350-summer2023/teameleven-11/-/commit/e7e5bc0b83d54c7271d02822e1a3d1f4d40f6105)
 
 2. **Moving the Questions into Cue Cards**
+   
    This technical debt would be consider **prudent and deliberate**.
    Initially, we had to separate features to add questions and have the questions displayable in the cue cards. The reason why we categorized the debt this way is because we wanted to be able to have members work in separate features in parallel. We didn't want to have the cue card display be a blocker in our ability to add questions since we wanted to add questions as its own page.
    /// TO DO LINK TO THIS
@@ -19,10 +21,10 @@ This violates the single responsibility principle in that DSO objects should typ
 This also violates dependency inversion in that logic depends on the object itself. 
 A solution to this could live in a singleton class where parameters (string) could be sent to the singleton and return a value (int). Alternatively, the switch block could also be put in an enum.
 
-[Issue](https://code.cs.umanitoba.ca/3350-summer2023/team-8-12/-/issues/83)
+[Issue Ticket](https://code.cs.umanitoba.ca/3350-summer2023/team-8-12/-/issues/83)
 
 ## Retrospective
-We feel like we did not hit our goals during out retrospective.
+We feel like we did not hit our goals in this iteration.
 
 During sprint planning, we felt good about getting a full feature implemented and was optimistic on the number of features could complete in iteration 2 due to the break at the end of June. See [Iteration 1](Iteration1.md) for our future planning. However, due to circumstances out of our control, we were not able to get our feature (epics) full implemented due to how we define what a feature is.
 

@@ -228,6 +228,5 @@ public class CourseHandlerIT {
     }
 
     @AfterClass
-    public static void finish() { System.out.println("Finished tests for CourseHandler");
-    }
+    public static void finish() { System.out.println("Finished tests for CourseHandler"); }
 }

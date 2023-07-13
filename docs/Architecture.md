@@ -5,10 +5,8 @@
 ## Architecture Diagram
 
 **Iteration 2 Architecture Diagram**
-![architecture2](Architecture2.png)
 
-**Iteration 1 Architecture Diagram**
-![architecture](Architecture.png)
+![architecture2](Architecture2.png)
 
 ## Application Layer
 **MainActivity**
@@ -62,3 +60,9 @@
 
 **Course**
 - The object that contains courses.
+
+# History
+## Architecture
+**Iteration 1 Architecture Diagram**
+
+![architecture](Architecture.png)

@@ -5,6 +5,7 @@ import org.junit.runners.Suite;
 
 import comp3350.studyplus.logic.CourseHandlerTest;
 import comp3350.studyplus.logic.QuestionHandlerTest;
+import comp3350.studyplus.logic.QuizHandlerTest;
 import comp3350.studyplus.objects.QuestionTest;
 
 
@@ -12,7 +13,8 @@ import comp3350.studyplus.objects.QuestionTest;
 @Suite.SuiteClasses({
         QuestionTest.class,
         QuestionHandlerTest.class,
-        CourseHandlerTest.class
+        CourseHandlerTest.class,
+        QuizHandlerTest.class
 })
 public class AllUnitTests {
 }
