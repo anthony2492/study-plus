@@ -21,7 +21,7 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="30dp"
-            android:layout_marginTop="165dp"
+            android:layout_marginTop="170dp"
             android:gravity="right"
             android:layout_weight="1"
             android:orientation="horizontal">
@@ -29,7 +29,7 @@
             <ImageView
                 android:id='@+id/update_course_btn'
                 android:layout_width="25sp"
-                android:layout_height="25sp"
+                android:layout_height="30sp"
                 android:clickable="true"
                 android:layout_marginRight="10dp"
                 android:contentDescription="update course button"
@@ -38,7 +38,7 @@
             <ImageView
                 android:id="@+id/delete_course_btn"
                 android:layout_width="25sp"
-                android:layout_height="25sp"
+                android:layout_height="30sp"
                 android:clickable="true"
                 android:layout_marginRight="10dp"
                 android:contentDescription="delete course button"
@@ -48,7 +48,7 @@
 
         <TextView
             android:id="@+id/course_list_item_name"
-            android:layout_width="250dp"
+            android:layout_width="200sp"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="8dp"
             android:layout_marginTop="160dp"
@@ -57,7 +57,9 @@
             android:text="@string/content_course_id"
             android:textColor="@color/black"
             android:layout_weight="1"
-            android:textSize="20sp"/>
+            android:textSize="20sp"
+            android:ellipsize="end"
+            android:singleLine="true"/>
 
     </androidx.cardview.widget.CardView>
 </RelativeLayout>
