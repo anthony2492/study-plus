@@ -16,13 +16,10 @@ Our original navigation menu was only accessible through the hamburger menu in o
 
   
 
-2. **Moving the Questions into Cue Cards**
-
-This technical debt would be consider **prudent and deliberate**.
-
-Initially, we had to separate features to add questions and have the questions displayable in the cue cards. The reason why we categorized the debt this way is because we wanted to be able to have members work in separate features in parallel. We didn't want to have the cue card display be a blocker in our ability to add questions since we wanted to add questions as its own page.
-
-/// TO DO LINK TO THIS
+2. **Changing Our Home Page To Courses Feature**
+   
+   This technical debt would be consider **prudent and deliberate**.
+   Initially, we had a profile page setup as our main screen upon opening the application. Now we have paid off our debt by setting up the home page to be the courses feature. Since we only expect one user per device, it no longer made sense to implement the profile feature as our home page, and made the courses feature as our main page instead.
 
 ## SOLID
 
