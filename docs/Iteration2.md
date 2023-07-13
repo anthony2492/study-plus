@@ -40,7 +40,7 @@ questions, the goal is to have questions that only belong to a specific course s
 - Quiz Score
 - Edit Question
 - Display Quiz
-- 
+
 ### Architecture Document
 We updated our [Architecture](Architecture.md) document.
 
@@ -53,4 +53,4 @@ In the third iteration we would like to :
   - Timer
   - Quiz Game
 - If we have time we would like to:
-  -   - Filter/Search so we can sort lists of items
+  - Filter/Search so we can sort lists of items
