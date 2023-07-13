@@ -116,6 +116,29 @@ public class CourseHandlerIT {
         System.out.println("Finished Testing deleteCourses - FailureCourseNotFound");
     }
 
+    @Test
+    public void testCourseExists_True() {
+        System.out.println("Testing courseExist - True");
+
+        Course course = new Course("EXIST","EXIST COURSE");
+        handler.insertCourse(course);
+
+        assertTrue(handler.courseExists(course));
+
+        System.out.println("Testing courseExist - True");
+    }
+
+    @Test
+    public void testCourseExist_False() {
+        System.out.println("Testing courseExist - True");
+
+        Course course = new Course("NOTEXIST","NOT EXIST COURSE");
+
+        assertFalse(handler.courseExists(course));
+
+        System.out.println("Testing courseExist - True");
+    }
+
 
     @After
     public void tearDown() {
@@ -124,6 +147,5 @@ public class CourseHandlerIT {
     }
 
     @AfterClass
-    public static void finish() { System.out.println("Finished tests for CourseHandler");
-    }
+    public static void finish() { System.out.println("Finished tests for CourseHandler"); }
 }
