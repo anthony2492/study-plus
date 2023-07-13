@@ -88,7 +88,7 @@ public class CoursePersistenceHSQLDB implements ICoursePersistence {
         String newCourseName = newCourse.getCourseName();
         try (final Connection connection = connect()) {
             final PreparedStatement statement = connection.prepareStatement(
-                    "UPDATE COURSES SET COURSECODE = ?, COURSENAME = ? WHERE COURSEID = ?"
+                    "UPDATE COURSES SET COURSEID = ?, COURSENAME = ? WHERE COURSEID = ?"
             );
             statement.setString(1, newCourseId);
             statement.setString(2, newCourseName);
@@ -99,6 +99,7 @@ public class CoursePersistenceHSQLDB implements ICoursePersistence {
 
             for (int i = 0; i < courseList.size(); i++) {
                 if (courseList.get(i).getCourseId().equals(oldCourse.getCourseId())) {
+                    System.out.println(newCourseId);
                     courseList.set(i, newCourse);
                 }
             }

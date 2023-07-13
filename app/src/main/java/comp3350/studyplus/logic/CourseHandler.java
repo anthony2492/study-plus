@@ -52,7 +52,7 @@ public class CourseHandler {
     public Course createCourse(String courseId, String courseName) {
         Course newCourse = null;
         
-        String cleanCourseId = cleanStr(courseId);
+        String cleanCourseId = cleanStr(courseId).toUpperCase();
         String cleanCourseName = cleanStr(courseName);
         if (validateStr(cleanCourseId) && validateStr(cleanCourseName)) {
             newCourse = new Course(cleanCourseId, cleanCourseName);

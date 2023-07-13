@@ -48,10 +48,15 @@ public class UpdateCourse extends AppCompatActivity {
 
                 Course newCourse = courseHandler.createCourse(newCourseId, newCourseName);
                 if (newCourse != null) {
+                    if(!courseHandler.courseExists(newCourse)) {
                         courseHandler.updateCourse(oldCourse, newCourse);
                         Intent intent = new Intent(getApplicationContext(), MainActivity.class);
                         startActivity(intent);
                         Toast.makeText(getApplicationContext(), "Course updated", Toast.LENGTH_SHORT).show();
+                    }
+                    else{
+                        Toast.makeText(getApplicationContext(), "Course code already exists", Toast.LENGTH_SHORT).show();
+                    }
                 }
                 else {
                     Toast.makeText(getApplicationContext(), "Course cannot be updated. \nBoth fields must contain text and have 100 characters or less.", Toast.LENGTH_SHORT).show();
