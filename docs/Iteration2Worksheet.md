@@ -13,11 +13,11 @@
    /// TO DO LINK TO THIS
 
 ## SOLID
-We managed to find a code smell in the [StarSign.java](https://code.cs.umanitoba.ca/3350-summer2023/team-8-12/-/blob/90940c45160996640c652e2902a01f618ccfb3b7/app/src/main/java/com/example/trueastrology/objects/StarSign.java#L20) file where the star sign is assigned in the object. This is a violation of single responsibility principle and dependency inversion violation.
+We managed to find a code smell in the [StarSign.java](https://code.cs.umanitoba.ca/3350-summer2023/team-8-12/-/blob/90940c45160996640c652e2902a01f618ccfb3b7/app/src/main/java/com/example/trueastrology/objects/StarSign.java#L20) file where the star sign is assigned in the object. This is a violation of single responsibility principle and dependency inversion.
 
-This violates that single responsibility principle in that DSO objects should typically be dumb and should not have logic like this.
+This violates the single responsibility principle in that DSO objects should typically be dumb and should not have logic like this.
 This also violates dependency inversion in that logic depends on the object itself. 
-A solution to this could live in a singleton class where parameters (string) could be sent to the singleton and return a value (int).
+A solution to this could live in a singleton class where parameters (string) could be sent to the singleton and return a value (int). Alternatively, the switch block could also be put in an enum.
 
 [Issue](https://code.cs.umanitoba.ca/3350-summer2023/team-8-12/-/issues/83)
 
