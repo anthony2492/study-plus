@@ -38,16 +38,16 @@ public class CourseHandlerTest {
 
     @Test
     public void testGetCourse_FailureCourseNotFound() {
-        System.out.println("Testing getCourse - FailureCourseNotFound");
+        System.out.println("Testing getCourse - Failure Course Not Found");
 
         assertNull(handler.getCourse("FAKE1010"));
 
-        System.out.println("Finished Testing getCourse - FailureCourseNotFound");
+        System.out.println("Finished Testing getCourse - Failure Course Not Found");
     }
 
     @Test
-    public void testInsertCourse() {
-        System.out.println("Testing insertCourse");
+    public void testAddCourse_Success() {
+        System.out.println("Testing addCourse - Success");
 
         List<Course> courseList = handler.getCourses();
         int expected = courseList.size() + 1;
@@ -55,7 +55,7 @@ public class CourseHandlerTest {
         handler.addCourse(new Course("COMP1020", "Introduction to Computer Science 2"));
 
         assertEquals(expected, courseList.size());
-        System.out.println("Finished Testing insertCourse - Success");
+        System.out.println("Finished Testing AddCourse - Success");
     }
 
     @Test
@@ -67,7 +67,7 @@ public class CourseHandlerTest {
 
         assertTrue(handler.ifCourseExists(newCourse));
 
-        System.out.println("Testing ifCourseExists - True");
+        System.out.println("Finished Testing ifCourseExists - True");
     }
 
     @Test
@@ -78,7 +78,7 @@ public class CourseHandlerTest {
 
         assertFalse(handler.ifCourseExists(newCourse));
 
-        System.out.println("Testing ifCourseExists - False");
+        System.out.println("Finished Testing ifCourseExists - False");
     }
 
     @Test
@@ -91,7 +91,7 @@ public class CourseHandlerTest {
 
         assertTrue(handler.ifOtherCourseIdExists(oldCourse, newCourse));
 
-        System.out.println("Testing ifOtherCourseExists - True Same Course Id As Existing Course");
+        System.out.println("Finished Testing ifOtherCourseExists - True Same Course Id As Existing Course");
     }
 
     @Test
@@ -104,7 +104,7 @@ public class CourseHandlerTest {
 
         assertFalse(handler.ifOtherCourseIdExists(oldCourse, newCourse));
 
-        System.out.println("Testing ifOtherCourseExists - False Different Course Id");
+        System.out.println("Finished Testing ifOtherCourseExists - False Different Course Id");
     }
 
     @Test
@@ -117,7 +117,7 @@ public class CourseHandlerTest {
 
         assertFalse(handler.ifOtherCourseIdExists(oldCourse, newCourse));
 
-        System.out.println("Testing ifOtherCourseExists - False Same Course Id");
+        System.out.println("Finished Testing ifOtherCourseExists - False Same Course Id");
     }
 
     @Test
@@ -128,12 +128,12 @@ public class CourseHandlerTest {
 
         assertNotNull(newCourse);
 
-        System.out.println("Testing createCourse - Failure Empty Course Id");
+        System.out.println("Finished Testing createCourse - Success");
     }
 
     @Test
     public void testCreateCourse_FailureEmptyAndWhiteSpace() {
-        System.out.println("Testing createCourse - FailureEmptyAndWhiteSpace");
+        System.out.println("Testing createCourse - Failure Empty And White Space");
 
         assertNull(handler.createCourse("NONAME", ""));
         assertNull(handler.createCourse("", "NOID"));
@@ -142,19 +142,19 @@ public class CourseHandlerTest {
         assertNull(handler.createCourse("       ","WHITE SPACE"));
         assertNull(handler.createCourse("       ", "         "));
 
-        System.out.println("Finished testing createCourse - FailureEmptyAndWhiteSpace");
+        System.out.println("Finished testing createCourse - Failure Empty And White Space");
     }
 
     @Test
     public void testCreateCourse_FailureMaxLength() {
-        System.out.println("Testing createCourse - FailureMaxLength");
+        System.out.println("Testing createCourse - Failure Max Length");
         // max length is currently 100 characters
 
         assertNull(handler.createCourse("01234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567891", "101 Characters"));
         assertNull(handler.createCourse("101 Characters", "01234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567891"));
         assertNull(handler.createCourse("01234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567891", "01234567890123456789012345678901234567890123456789012345678901234567890123456789012345678901234567891"));
 
-        System.out.println("Finished testing createCourse - FailureMaxLength");
+        System.out.println("Finished testing createCourse - Failure Max Length");
     }
 
     @Test
@@ -165,7 +165,7 @@ public class CourseHandlerTest {
 
         assertNull(newCourse);
 
-        System.out.println("Testing createCourse - Failure Punctuation Only");
+        System.out.println("Finished Testing createCourse - Failure Punctuation Only");
     }
 
     @Test
@@ -204,7 +204,7 @@ public class CourseHandlerTest {
 
     @Test
     public void testDeleteCourse_FailureCourseNotFound() {
-        System.out.println("Testing deleteCourse - FailureCourseNotFound");
+        System.out.println("Testing deleteCourse - Failure Course Not Found");
 
         List<Course> courseList = handler.getCourses();
         Course newCourse = new Course("FAKE1000", "Fake Course");
@@ -214,7 +214,7 @@ public class CourseHandlerTest {
 
         assertEquals(expected, courseList.size());
 
-        System.out.println("Finished Testing deleteCourses - FailureCourseNotFound");
+        System.out.println("Finished Testing deleteCourses - Failure Course Not Found");
     }
 
     @AfterClass
