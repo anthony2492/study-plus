@@ -47,7 +47,7 @@ public class CourseHandlerIT {
 
     @Test
     public void testGetCourse_FailureCourseNotFound() {
-        System.out.println("Testing getCourse - FailureCourseNotFound");
+        System.out.println("Testing getCourse - Failure Course Not Found");
 
         assertNull(handler.getCourse("FAKE1010"));
 
@@ -55,16 +55,33 @@ public class CourseHandlerIT {
     }
 
     @Test
-    public void testInsertCourse() {
-        System.out.println("Testing insertCourse");
+    public void testInsertCourse_Success() {
+        System.out.println("Testing insertCourse - Success");
 
         List<Course> courseList = handler.getCourses();
         int expected = courseList.size() + 1;
 
-        handler.insertCourse(new Course("COMP1020", "Introduction to Computer Science 2"));
+        handler.insertCourse(new Course("COMP3010", "Introduction to Computer Science 2"));
 
         assertEquals(expected, courseList.size());
-        System.out.println("Finished Testing insertCourse");
+        System.out.println("Finished Testing insertCourse - Success");
+    }
+
+    @Test
+    public void testInsertCourse_FailureCourseAlreadyExists() {
+        System.out.println("Testing insertCourse - Failure Course Already Exists");
+
+        List<Course> courseList = handler.getCourses();
+
+        Course oldCourse = new Course("TEST1000", "OldTestingCourse");
+        courseList.add(oldCourse);
+        int expected = courseList.size();
+        Course newCourse = new Course("TEST1000", "NewTestingCourse");
+
+        handler.insertCourse(newCourse);
+
+        assertEquals(expected, courseList.size());
+        System.out.println("Finished Testing insertCourse - Failure Course Already Exists");
     }
 
     @Test
@@ -85,6 +102,21 @@ public class CourseHandlerIT {
         System.out.println("Finished testing updateCourse - Success");
     }
 
+    @Test
+    public void testUpdateCourse_FailureCourseIdAlreadyExists() {
+        System.out.println("Testing updateCourse - Failure Course Code Already Exists");
+
+        List<Course> courseList = handler.getCourses();
+
+        Course oldCourse = new Course("TEST1000", "OldTestingCourse");
+        courseList.add(oldCourse);
+        Course newCourse = new Course("TEST1000", "NewTestingCourse");
+        Course returnedCourse = handler.updateCourse(oldCourse, newCourse);
+
+        assertNull(returnedCourse);
+
+        System.out.println("Testing updateCourse - Failure Course Code Already Exists");
+    }
 
     @Test
     public void testDeleteCourse_Success() {
