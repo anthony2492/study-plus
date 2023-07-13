@@ -35,11 +35,15 @@ We also tried a different approach this iteration by allowing individual members
 
 1. **Singleton**  
    The entirety of the Services class act as a singleton.  
-   [Services](https://code.cs.umanitoba.ca/3350-summer2023/teameleven-11/-/blob/main/app/src/main/java/comp3350/studyplus/application/Services.java)
+   Example: [Services](https://code.cs.umanitoba.ca/3350-summer2023/teameleven-11/-/blob/main/app/src/main/java/comp3350/studyplus/application/Services.java)
 
 2. **Iterator**  
    Cycling through quiz game.  
-   [QuizHandler](https://code.cs.umanitoba.ca/3350-summer2023/teameleven-11/-/blob/18c8fc99f8115c339ce73b51157d33be2dda3462/app/src/main/java/comp3350/studyplus/logic/QuizHandler.java#L46)
+   Example: [QuizHandler](https://code.cs.umanitoba.ca/3350-summer2023/teameleven-11/-/blob/18c8fc99f8115c339ce73b51157d33be2dda3462/app/src/main/java/comp3350/studyplus/logic/QuizHandler.java#L46)
+
+3. **Observer**
+   All OnClick button is an observer.
+   Example: [AddQuestionFragment](https://code.cs.umanitoba.ca/3350-summer2023/teameleven-11/-/blob/3a71c8b296038d63afdd7d8f5cb92a37c4a27265/app/src/main/java/comp3350/studyplus/presentation/question/AddQuestionFragment.java#L41) and [DisplayQuestionFragment](https://code.cs.umanitoba.ca/3350-summer2023/teameleven-11/-/blob/3a71c8b296038d63afdd7d8f5cb92a37c4a27265/app/src/main/java/comp3350/studyplus/presentation/question/DisplayQuestionFragment.java#L47)
    
 
 ## Iteration 1 Feedback fixes
