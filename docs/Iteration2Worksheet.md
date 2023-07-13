@@ -38,8 +38,9 @@ We also tried a different approach this iteration by allowing individual members
    [Services](https://code.cs.umanitoba.ca/3350-summer2023/teameleven-11/-/blob/main/app/src/main/java/comp3350/studyplus/application/Services.java)
 
 2. **Iterator**  
-   Cycling through cue cards and quiz game.  
-   ////// TO DO LINK THIS
+   Cycling through quiz game.  
+   [QuizHandler](https://code.cs.umanitoba.ca/3350-summer2023/teameleven-11/-/blob/18c8fc99f8115c339ce73b51157d33be2dda3462/app/src/main/java/comp3350/studyplus/logic/QuizHandler.java#L46)
+   
 
 ## Iteration 1 Feedback fixes
 
