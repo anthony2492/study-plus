@@ -1,0 +1,54 @@
+# Iteration 2 Worksheet
+
+## Paying off technical debt
+
+1. **Changing Navigation Menu**  
+   This technical debt would be considered **inadvertent and reckless**.
+   Our original navigation menu was only accessible through the hamburger menu in order to select different tabs/pages. We received feedback that this was not the best design decision as it would not be obvious to non-technical individuals that may use our application. We made the decided to change to a bottom screen navigation that is always visible.  
+   [change the navigation from side to the bottom](https://code.cs.umanitoba.ca/3350-summer2023/teameleven-11/-/commit/e7e5bc0b83d54c7271d02822e1a3d1f4d40f6105)
+
+2. **Moving the Questions into Cue Cards**
+   This technical debt would be consider **prudent and deliberate**.
+   Initially, we had to separate features to add questions and have the questions displayable in the cue cards. The reason why we categorized the debt this way is because we wanted to be able to have members work in separate features in parallel. We didn't want to have the cue card display be a blocker in our ability to add questions since we wanted to add questions as its own page.
+   /// TO DO LINK TO THIS
+
+## SOLID
+We managed to find a code smell in the [StarSign.java](https://code.cs.umanitoba.ca/3350-summer2023/team-8-12/-/blob/90940c45160996640c652e2902a01f618ccfb3b7/app/src/main/java/com/example/trueastrology/objects/StarSign.java#L20) file where the star sign is assigned in the object. This is a violation of single responsibility principle and dependency inversion violation.
+
+This violates that single responsibility principle in that DSO objects should typically be dumb and should not have logic like this.
+This also violates dependency inversion in that logic depends on the object itself. 
+A solution to this could live in a singleton class where parameters (string) could be sent to the singleton and return a value (int).
+
+[Issue](https://code.cs.umanitoba.ca/3350-summer2023/team-8-12/-/issues/83)
+
+## Retrospective
+We feel like we did not hit our goals during out retrospective.
+
+During sprint planning, we felt good about getting a full feature implemented and was optimistic on the number of features could complete in iteration 2 due to the break at the end of June. See [Iteration 1](Iteration1.md) for our future planning. However, due to circumstances out of our control, we were not able to get our feature (epics) full implemented due to how we define what a feature is.
+
+We also tried a different approach this iteration by allowing individual members taking charge of their features and user stories by having them create the developer task. However, this did not work as well as we hoped. We realize that it was too difficult to do on our own and needed have a team meeting and have a proper sprint planning in order to create dev takes and make betters estimates.
+[Issues Board](https://code.cs.umanitoba.ca/3350-summer2023/teameleven-11/-/issues)
+
+## Design patterns
+
+1. **Singleton**  
+   The entirety of the Services class act as a singleton.  
+   [Services](https://code.cs.umanitoba.ca/3350-summer2023/teameleven-11/-/blob/main/app/src/main/java/comp3350/studyplus/application/Services.java)
+
+2. **Iterator**  
+   Cycling through cue cards and quiz game.  
+   ////// TO DO LINK THIS
+
+## Iteration 1 Feedback fixes
+
+[Bug: Long text get no scroll and they go under the buttons](https://code.cs.umanitoba.ca/3350-summer2023/teameleven-11/-/issues/49)
+
+**Description:**  
+This bug allowed us for an overflow of text that went off screen.
+
+**Fix:**  
+Limit the amount of characters allowed for a cue card to 250 characters. Cue cards should be short trivia questions and answers so having long paragraphs does not make sense. Having 250 character was also in-line with VARCHAR limit in our database. The fix was also related to  [Bug: Blank is accepted as question input - No Validation](https://code.cs.umanitoba.ca/3350-summer2023/teameleven-11/-/issues/48) where our solution was to do some text processing by trimming whitespace.
+
+**Commits:**
+1. [bug fix - whitespace validator and trim strings](https://code.cs.umanitoba.ca/3350-summer2023/teameleven-11/-/merge_requests/33)
+2. [validator to prevent text overflow in cue cards](https://code.cs.umanitoba.ca/3350-summer2023/teameleven-11/-/merge_requests/40)
