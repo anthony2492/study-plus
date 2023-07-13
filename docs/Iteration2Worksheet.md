@@ -20,7 +20,7 @@ Our original navigation menu was only accessible through the hamburger menu in o
    
    This technical debt would be consider **prudent and deliberate**.
    Initially, we had a profile page setup as our main screen upon opening the application. Now we have paid off our debt by setting up the home page to be the courses feature. Since we only expect one user per device, it no longer made sense to implement the profile feature as our home page, and made the courses feature as our main page instead.
-   [change navigation, remove dead classes] https://code.cs.umanitoba.ca/3350-summer2023/teameleven-11/-/commit/4cdb38e9755cd386b4ad8c1c0774bd2d7bb1a1c1
+   [change navigation, remove dead classes] (https://code.cs.umanitoba.ca/3350-summer2023/teameleven-11/-/commit/4cdb38e9755cd386b4ad8c1c0774bd2d7bb1a1c1)
 
 ## SOLID
 
