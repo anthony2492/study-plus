@@ -4,6 +4,7 @@ import comp3350.studyplus.application.Services;
 import comp3350.studyplus.data.IQuestionPersistence;
 import comp3350.studyplus.objects.Course;
 import comp3350.studyplus.objects.Question;
+import comp3350.studyplus.objects.QuestionTag;
 
 import java.util.*;
 
@@ -40,6 +41,19 @@ public class QuestionHandler {
             return true;
         }
         return false;
+    }
+
+    public void deleteAllQuestionsByTag(QuestionTag questionTag) {
+        questionPersistence.deleteAllQuestionsByTag(questionTag);
+    }
+
+    public QuestionTag addQuestionTag(Question question, QuestionTag questionTag) {
+        QuestionTag newTag = questionPersistence.addQuestionTag(question, questionTag);
+        return newTag;
+    }
+
+    public void deleteQuestionTag(Question question, QuestionTag questionTag) {
+        questionPersistence.deleteQuestionTag(question, questionTag);
     }
 
     private boolean validateQuestionInputs(String question, String answer) {
