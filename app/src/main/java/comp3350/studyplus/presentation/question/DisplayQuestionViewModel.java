@@ -9,6 +9,8 @@ import java.util.*;
 import comp3350.studyplus.objects.Course;
 import comp3350.studyplus.objects.Question;
 import comp3350.studyplus.logic.QuestionHandler;
+import comp3350.studyplus.logic.IQuestionHandler;
+
 
 public class DisplayQuestionViewModel extends ViewModel {
 
@@ -16,7 +18,7 @@ public class DisplayQuestionViewModel extends ViewModel {
     private List<Question> questionList;
     private int currIndex;
     private boolean displayQuestion;
-    private QuestionHandler questionHandler;
+    private IQuestionHandler questionHandler;
 
     public DisplayQuestionViewModel() {
         questionHandler = new QuestionHandler();
