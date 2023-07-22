@@ -17,10 +17,12 @@ import comp3350.studyplus.R;
 import comp3350.studyplus.MainActivity;
 import comp3350.studyplus.databinding.AddQuestionBinding;
 import comp3350.studyplus.logic.QuestionHandler;
+import comp3350.studyplus.logic.IQuestionHandler;
+
 
 public class AddQuestionFragment extends Fragment {
     private AddQuestionBinding binding;
-    private QuestionHandler questionHandler;
+    private IQuestionHandler questionHandler;
 
     public View onCreateView(@NonNull LayoutInflater inflater,
                              ViewGroup container, Bundle savedInstanceState) {

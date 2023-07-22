@@ -4,7 +4,7 @@ import java.util.*;
 
 import comp3350.studyplus.objects.Question;
 
-public class QuizHandler {
+public class QuizHandler implements IQuizHandler {
     private List<Question> questionListCopy;
     private Question currentQuestion;
     private int totalQuestion;

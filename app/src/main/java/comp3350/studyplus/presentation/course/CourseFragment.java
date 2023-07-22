@@ -18,12 +18,13 @@ import java.util.List;
 
 import comp3350.studyplus.databinding.FragmentCourseBinding;
 import comp3350.studyplus.logic.CourseHandler;
+import comp3350.studyplus.logic.ICourseHandler;
 import comp3350.studyplus.objects.Course;
 
 public class CourseFragment extends Fragment {
 
     private FragmentCourseBinding binding;
-    private CourseHandler courseHandler;
+    private ICourseHandler courseHandler;
     private FloatingActionButton addCourseBtn;
 
     public View onCreateView(@NonNull LayoutInflater inflater,

@@ -7,7 +7,7 @@ import comp3350.studyplus.objects.Question;
 
 import java.util.*;
 
-public class QuestionHandler {
+public class QuestionHandler implements IQuestionHandler {
     private IQuestionPersistence questionPersistence;
     private List<Question> questions;
 
