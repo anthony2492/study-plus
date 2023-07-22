@@ -2,6 +2,7 @@ package comp3350.studyplus.presentation.question;
 
 import android.app.AlertDialog;
 import android.content.DialogInterface;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -29,6 +30,7 @@ public class DisplayQuestionFragment extends Fragment {
     Button nextBtn;
     Button backBtn;
     ImageButton deleteBtn;
+    ImageButton updateBtn;
 
     public View onCreateView(@NonNull LayoutInflater inflater,
                              ViewGroup container, Bundle savedInstanceState) {
@@ -89,6 +91,19 @@ public class DisplayQuestionFragment extends Fragment {
                     }
                 });
                 deleteConfirmation.show();
+            }
+        });
+
+        updateBtn = binding.updateBtn;
+        updateBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(getContext(), UpdateQuestionFragment.class);
+                intent.putExtra("question" , displayQuestionViewModel.getCurrQuestion());
+                intent.putExtra("answer" , displayQuestionViewModel.getCurrAnswer());
+                intent.putExtra("currIndex", displayQuestionViewModel.getCurrIndex());
+                intent.putExtra("size", displayQuestionViewModel.getNumQuestions());
+                startActivity(intent);
             }
         });
 

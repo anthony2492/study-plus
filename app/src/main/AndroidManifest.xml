@@ -48,5 +48,24 @@
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".presentation.question.UpdateQuestionFragment"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.updateQuestion" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".presentation.question.DisplayQuestionFragment"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.displayQuestionFragment" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
     </application>
 </manifest>
