@@ -39,7 +39,7 @@ public class CourseFragment extends Fragment {
         final RecyclerView recyclerViewCourse = binding.courseList;
         CourseAdapter adapter = new CourseAdapter(courses, getContext());
         addCourseBtn = binding.floatingAddCourseBtn;
-        binding.floatingAddCourseBtn.setOnClickListener(new View.OnClickListener() {
+        addCourseBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 Intent intent = new Intent(getContext(), AddCourse.class);

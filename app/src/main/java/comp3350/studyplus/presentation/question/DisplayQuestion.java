@@ -14,6 +14,8 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
+
 import comp3350.studyplus.R;
 import comp3350.studyplus.logic.CourseHandler;
 import comp3350.studyplus.logic.DisplayQuestionTextIterator;
@@ -52,6 +54,7 @@ public class DisplayQuestion extends AppCompatActivity {
         Button flipBtn = (Button)findViewById(R.id.flip_btn);
         Button nextBtn = (Button)findViewById(R.id.next_btn);
         Button backBtn = (Button)findViewById(R.id.back_btn);
+        FloatingActionButton addQuestionBtn = (FloatingActionButton)findViewById(R.id.add_question_btn);
         ImageButton deleteBtn = (ImageButton)findViewById(R.id.delete_btn);
         ImageButton updateBtn = (ImageButton)findViewById(R.id.update_btn);
 
@@ -113,5 +116,15 @@ public class DisplayQuestion extends AppCompatActivity {
                 deleteConfirmation.show();
             }
         });
+
+        addQuestionBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(getApplicationContext(), AddQuestion.class);
+                intent.putExtra("courseId" , courseId);
+                startActivity(intent);
+            }
+        });
+
     }
 }
