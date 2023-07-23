@@ -1,7 +1,9 @@
 package comp3350.studyplus.data.hsqldb;
 
 import java.util.ArrayList;
+
 import android.util.Log;
+
 import java.util.List;
 
 import java.sql.Connection;
@@ -144,7 +146,8 @@ public class CoursePersistenceHSQLDB implements ICoursePersistence {
 
         try (final Connection connection = connect()) {
             final PreparedStatement statement = connection.prepareStatement(
-                    "DELETE FROM QUESTION_TAGS JOIN QUESTIONS " +
+                    "DELETE FROM QUESTION_TAGS FROM" +
+                            "QUESTIONS_TAG JOIN QUESTIONS " +
                             "ON QUESTIONS.QUESTIONID = QUESTION_TAGS.QUESTIONID " +
                             "WHERE TAGID = ?"
             );
@@ -152,6 +155,17 @@ public class CoursePersistenceHSQLDB implements ICoursePersistence {
 
             statement.executeUpdate();
             statement.close();
+
+            final PreparedStatement statement2 = connection.prepareStatement(
+                    "DELETE FROM QUESTIONS FROM" +
+                            "QUESTIONS_TAG JOIN QUESTIONS " +
+                            "ON QUESTIONS.QUESTIONID = QUESTION_TAGS.QUESTIONID " +
+                            "WHERE TAGID = ?"
+            );
+            statement2.setInt(1, questionTagId);
+
+            statement2.executeUpdate();
+            statement2.close();
 
         } catch (final SQLException e) {
             Log.e("Connect SQL", e.getMessage() + e.getSQLState());
