@@ -9,7 +9,12 @@ public interface IQuestionPersistence {
 
     Question addQuestion(Question question);
 
-
     void deleteQuestionById(UUID questionId);
+
+    void deleteAllQuestionsByTag(QuestionTag questionTag);
+
+    QuestionTag addQuestionTag(Question question, QuestionTag questionTag);
+
+    void deleteQuestionTag(Question question, QuestionTag questionTag);
 
 }

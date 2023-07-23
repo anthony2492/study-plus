@@ -1,7 +1,7 @@
 package comp3350.studyplus.objects;
 
 public class QuestionTag {
-    private static int numTags = -1;
+    private static int numTags = 0;
     private int tagId;
     private String tagName;
 
@@ -22,7 +22,7 @@ public class QuestionTag {
         return numTags;
     }
 
-    public int getTagID() {
+    public int getTagId() {
         return tagId;
     }
 

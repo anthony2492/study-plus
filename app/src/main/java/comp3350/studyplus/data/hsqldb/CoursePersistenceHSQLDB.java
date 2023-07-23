@@ -113,7 +113,6 @@ public class CoursePersistenceHSQLDB implements ICoursePersistence {
 
     @Override
     public void deleteCourse(Course currentCourse) {
-
         String courseId = currentCourse.getCourseId();
         try (final Connection connection = connect()) {
             final PreparedStatement statement = connection.prepareStatement(
