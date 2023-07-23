@@ -6,6 +6,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -36,13 +37,16 @@ public class AddQuestion extends AppCompatActivity {
         questionHandler = new QuestionHandler();
         courseHandler = new CourseHandler();
 
-        String courseId= intent.getStringExtra("courseId");
+        String courseId = intent.getStringExtra("courseId");
         QuestionTag courseTag = courseHandler.getCourse(courseId).getQuestionTag();
 
         // get the fields and button ready
+        TextView title = findViewById(R.id.text_add_question);
         EditText inputQuestion = findViewById(R.id.add_question_field);
         EditText inputAnswer = findViewById(R.id.add_answer_field);
         Button createQuestionButton = findViewById(R.id.button_question_submit);
+
+        title.setText("Add Question to " + courseId);
 
         // when user clicks submit
         createQuestionButton.setOnClickListener(new View.OnClickListener() {
@@ -57,7 +61,7 @@ public class AddQuestion extends AppCompatActivity {
                 if (newQuestion != null) {
                     questionHandler.addQuestionTag(newQuestion, courseTag);
                     Intent intent = new Intent(getApplicationContext(), DisplayQuestion.class);
-                     startActivity(intent);
+                    startActivity(intent);
                     Toast.makeText(getApplicationContext(), "New question added.", Toast.LENGTH_SHORT).show();
                 } else {
                     Toast.makeText(getApplicationContext(), "New question cannot be added. \nBoth fields must contain text and have 250 characters or less.", Toast.LENGTH_SHORT).show();
