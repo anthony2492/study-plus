@@ -19,6 +19,7 @@ import comp3350.studyplus.logic.CourseHandler;
 import comp3350.studyplus.logic.DisplayQuestionTextIterator;
 import comp3350.studyplus.logic.ICourseHandler;
 import comp3350.studyplus.objects.QuestionTag;
+import comp3350.studyplus.presentation.course.AddCourse;
 import comp3350.studyplus.presentation.course.UpdateCourse;
 
 public class DisplayQuestion extends AppCompatActivity {
@@ -78,13 +79,12 @@ public class DisplayQuestion extends AppCompatActivity {
         updateBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(context , UpdateQuestion.class);
+                Intent intent = new Intent(getApplicationContext() , UpdateQuestion.class);
                 intent.putExtra("question" , displayQuestionTextIterator.getCurrQuestionStr());
                 intent.putExtra("answer" , displayQuestionTextIterator.getCurrAnswerStr());
                 intent.putExtra("currIndex", displayQuestionTextIterator.getCurrIndex());
                 intent.putExtra("size", displayQuestionTextIterator.getNumQuestions());
                 startActivity(intent);
-                context.startActivity(intent);
             }
         });
 
