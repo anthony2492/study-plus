@@ -18,12 +18,13 @@ import java.util.List;
 import comp3350.studyplus.MainActivity;
 import comp3350.studyplus.R;
 import comp3350.studyplus.objects.Course;
+import comp3350.studyplus.logic.ICourseHandler;
 import comp3350.studyplus.logic.CourseHandler;
 import comp3350.studyplus.presentation.question.DisplayQuestion;
 
 public class CourseAdapter extends RecyclerView.Adapter<CourseAdapter.ViewHolder> {
 
-    private CourseHandler courseHandler;
+    private ICourseHandler courseHandler;
     private List<Course> courses;
     Context context;
 

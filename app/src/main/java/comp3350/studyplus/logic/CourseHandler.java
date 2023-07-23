@@ -7,7 +7,7 @@ import comp3350.studyplus.objects.Course;
 import comp3350.studyplus.data.ICoursePersistence;
 import comp3350.studyplus.objects.QuestionTag;
 
-public class CourseHandler {
+public class CourseHandler implements ICourseHandler {
     private static final int MAX_LEN_INPUT = 100;
     private ICoursePersistence coursePersistence;
     private List<Course> courses;

@@ -28,6 +28,7 @@ quizzes by courses once course tags is implemented.
 - Edit Courses
 - Delete Courses
 - Add Courses
+- Display Quiz
 
 Note For Marker:
 Right now the course tabs seems to be empty. Once we implement Course Tags and connect it with 
@@ -39,7 +40,6 @@ questions, the goal is to have questions that only belong to a specific course s
 - Create Quiz
 - Quiz Score
 - Edit Question
-- Display Quiz
 
 ### Architecture Document
 We updated our [Architecture](Architecture.md) document.
