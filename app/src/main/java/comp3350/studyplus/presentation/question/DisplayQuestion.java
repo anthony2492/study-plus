@@ -17,11 +17,12 @@ import androidx.appcompat.app.AppCompatActivity;
 import comp3350.studyplus.R;
 import comp3350.studyplus.logic.CourseHandler;
 import comp3350.studyplus.logic.DisplayQuestionTextIterator;
+import comp3350.studyplus.logic.ICourseHandler;
 import comp3350.studyplus.objects.QuestionTag;
 
 public class DisplayQuestion extends AppCompatActivity {
 
-    private CourseHandler courseHandler;
+    private ICourseHandler courseHandler;
     Context context;
 
     @Override

@@ -9,14 +9,14 @@ import comp3350.studyplus.objects.QuestionTag;
 
 public class DisplayQuestionTextIterator extends ViewModel {
 
-    private QuestionHandler questionHandler;
+    private IQuestionHandler questionHandler;
     private List<Question> questionList;
     private int currIndex;
     private boolean displayQuestion;
 
     public DisplayQuestionTextIterator(QuestionTag tag) {
         questionHandler = new QuestionHandler();
-        questionList = questionHandler.getQuestionByTag(tag);
+        questionList = questionHandler.getQuestionsByTag(tag);
         displayQuestion = true;
         currIndex = 0;
     }

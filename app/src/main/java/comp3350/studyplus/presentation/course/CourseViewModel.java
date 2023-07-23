@@ -15,7 +15,6 @@ public class CourseViewModel extends ViewModel {
 
     public CourseViewModel() {
         courseHandler = new CourseHandler();
-
         courses = courseHandler.getCourses();
     }
 
