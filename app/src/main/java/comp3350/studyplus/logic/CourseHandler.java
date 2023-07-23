@@ -5,6 +5,7 @@ import java.util.List;
 import comp3350.studyplus.application.Services;
 import comp3350.studyplus.objects.Course;
 import comp3350.studyplus.data.ICoursePersistence;
+import comp3350.studyplus.objects.QuestionTag;
 
 public class CourseHandler {
     private static final int MAX_LEN_INPUT = 100;
@@ -44,6 +45,17 @@ public class CourseHandler {
         }
 
         return course;
+    }
+
+    public Course createCourse(String courseId, String courseName, QuestionTag tag) {
+        Course newCourse = null;
+
+        String cleanCourseId = cleanStr(courseId).toUpperCase();
+        String cleanCourseName = cleanStr(courseName);
+        if (validateStr(cleanCourseId) && validateStr(cleanCourseName)) {
+            newCourse = new Course(cleanCourseId, cleanCourseName, tag);
+        }
+        return newCourse;
     }
 
     public Course createCourse(String courseId, String courseName) {

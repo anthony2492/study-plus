@@ -13,6 +13,7 @@ import comp3350.studyplus.MainActivity;
 import comp3350.studyplus.R;
 import comp3350.studyplus.logic.CourseHandler;
 import comp3350.studyplus.objects.Course;
+import comp3350.studyplus.objects.QuestionTag;
 
 public class UpdateCourse extends AppCompatActivity {
 
@@ -45,8 +46,9 @@ public class UpdateCourse extends AppCompatActivity {
             public void onClick(View view) {
                 String newCourseId = courseId.getText().toString();
                 String newCourseName = courseName.getText().toString();
+                QuestionTag oldCourseTag = oldCourse.getQuestionTag();
 
-                Course newCourse = courseHandler.createCourse(newCourseId, newCourseName);
+                Course newCourse = courseHandler.createCourse(newCourseId, newCourseName, oldCourseTag);
                 if (newCourse != null) {
                     if(!courseHandler.ifOtherCourseIdExists(oldCourse, newCourse)) {
                         courseHandler.updateCourse(oldCourse, newCourse);

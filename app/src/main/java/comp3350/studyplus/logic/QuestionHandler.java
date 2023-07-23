@@ -26,13 +26,13 @@ public class QuestionHandler {
         return questions;
     }
 
-    public boolean createQuestion(String question, String answer) {
+    public Question createQuestion(String question, String answer) {
+        Question newQuestion = null;
         if (validateQuestionInputs(question, answer)) {
-            Question q = new Question(question.trim(), answer.trim());
-            questionPersistence.addQuestion(q);
-            return true;
+            newQuestion = new Question(question.trim(), answer.trim());
+            questionPersistence.addQuestion(newQuestion);
         }
-        return false;
+        return newQuestion;
     }
 
     public boolean deleteQuestion(int currIndex, int size) {
@@ -69,7 +69,8 @@ public class QuestionHandler {
         return s.length() <= 250;
     }
 
-    public List<Question> getCourseQuestions(Course course) {
-        return null;
+    public List<Question> getQuestionByTag(QuestionTag targetTag) {
+
+        return questionPersistence.getQuestionsByTag(targetTag);
     }
 }

@@ -180,4 +180,39 @@ public class QuestionPersistenceHSQLDB implements IQuestionPersistence {
             e.printStackTrace();
         }
     }
+
+    @Override
+    public List<Question> getQuestionsByTag(QuestionTag targetTag) {
+        List<Question> questions = new ArrayList<>();
+        int tagId = targetTag.getTagId();
+        System.out.println(tagId);
+
+        try (final Connection connection = connect()) {
+
+            final PreparedStatement statement = connection.prepareStatement(
+                    "SELECT * FROM QUESTIONS " +
+                            "JOIN QUESTION_TAGS ON QUESTIONS.QUESTIONID = QUESTION_TAGS.QUESTIONID " +
+                            "WHERE TAGID = ?"
+            );
+
+            statement.setInt(1, tagId);
+
+            ResultSet resultSet = statement.executeQuery();
+
+            while (resultSet.next()) {
+                final Question question = fromResultSet(resultSet);
+                System.out.println(question.getQuestionId().toString());
+                questions.add(question);
+            }
+
+            resultSet.close();
+            statement.close();
+
+        } catch (final SQLException e) {
+            Log.e("Connect SQL", e.getMessage() + e.getSQLState());
+            e.printStackTrace();
+        }
+
+        return questions;
+    }
 }
