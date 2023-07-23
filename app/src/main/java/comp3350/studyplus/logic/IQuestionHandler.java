@@ -9,8 +9,12 @@ import comp3350.studyplus.objects.QuestionTag;
 public interface IQuestionHandler {
 
     List<Question> getQuestions();
+
     Question createQuestion(String question, String answer);
+
     boolean deleteQuestion(int currIndex, int size);
+
     public QuestionTag addQuestionTag(Question question, QuestionTag questionTag);
+
     List<Question> getQuestionsByTag(QuestionTag questionTag);
 }

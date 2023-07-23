@@ -1,7 +1,9 @@
 package comp3350.studyplus.data.hsqldb;
 
 import java.util.ArrayList;
+
 import android.util.Log;
+
 import java.util.List;
 
 import java.sql.Connection;
@@ -13,6 +15,7 @@ import java.sql.Statement;
 
 import comp3350.studyplus.objects.Course;
 import comp3350.studyplus.data.ICoursePersistence;
+import comp3350.studyplus.objects.QuestionTag;
 
 public class CoursePersistenceHSQLDB implements ICoursePersistence {
 
@@ -113,7 +116,6 @@ public class CoursePersistenceHSQLDB implements ICoursePersistence {
 
     @Override
     public void deleteCourse(Course currentCourse) {
-
         String courseId = currentCourse.getCourseId();
         try (final Connection connection = connect()) {
             final PreparedStatement statement = connection.prepareStatement(
@@ -124,12 +126,46 @@ public class CoursePersistenceHSQLDB implements ICoursePersistence {
             statement.executeUpdate();
             statement.close();
 
+            deleteAllQuestionsByTag(currentCourse.getQuestionTag());
+
             for (Course course : courseList) {
                 if (course.getCourseId().equals(courseId)) {
                     courseList.remove(course);
                     break;
                 }
             }
+
+        } catch (final SQLException e) {
+            Log.e("Connect SQL", e.getMessage() + e.getSQLState());
+            e.printStackTrace();
+        }
+    }
+
+    private void deleteAllQuestionsByTag(QuestionTag questionTag) {
+        int questionTagId = questionTag.getTagId();
+
+        try (final Connection connection = connect()) {
+            final PreparedStatement statement = connection.prepareStatement(
+                    "DELETE FROM QUESTION_TAGS FROM" +
+                            "QUESTIONS_TAG JOIN QUESTIONS " +
+                            "ON QUESTIONS.QUESTIONID = QUESTION_TAGS.QUESTIONID " +
+                            "WHERE TAGID = ?"
+            );
+            statement.setInt(1, questionTagId);
+
+            statement.executeUpdate();
+            statement.close();
+
+            final PreparedStatement statement2 = connection.prepareStatement(
+                    "DELETE FROM QUESTIONS FROM" +
+                            "QUESTIONS_TAG JOIN QUESTIONS " +
+                            "ON QUESTIONS.QUESTIONID = QUESTION_TAGS.QUESTIONID " +
+                            "WHERE TAGID = ?"
+            );
+            statement2.setInt(1, questionTagId);
+
+            statement2.executeUpdate();
+            statement2.close();
 
         } catch (final SQLException e) {
             Log.e("Connect SQL", e.getMessage() + e.getSQLState());

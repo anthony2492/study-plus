@@ -25,7 +25,6 @@ public class QuestionPersistenceStub implements IQuestionPersistence {
         return questionList;
     }
 
-
     @Override
     public Question addQuestion(Question question) {
         int prevSize = questionList.size();
@@ -38,7 +37,6 @@ public class QuestionPersistenceStub implements IQuestionPersistence {
         return question;
     }
 
-
     @Override
     public void deleteQuestionById(UUID questionId) {
         for (int i = 0; i < questionList.size(); i ++) {
@@ -50,18 +48,8 @@ public class QuestionPersistenceStub implements IQuestionPersistence {
     }
 
     @Override
-    public void deleteAllQuestionsByTag(QuestionTag questionTag) {
-
-    }
-
-    @Override
     public QuestionTag addQuestionTag(Question question, QuestionTag questionTag) {
         return null;
-    }
-
-    @Override
-    public void deleteQuestionTag(Question question, QuestionTag questionTag) {
-
     }
 
     @Override

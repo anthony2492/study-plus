@@ -14,7 +14,7 @@ public class QuestionHandler implements IQuestionHandler {
 
     public QuestionHandler() {
         questionPersistence = Services.getQuestionPersistence();
-        questions = null;
+        questions = getQuestions();
     }
 
     public QuestionHandler(IQuestionPersistence questionPersistence) {
@@ -48,17 +48,9 @@ public class QuestionHandler implements IQuestionHandler {
         return questionPersistence.getQuestionsByTag(questionTag);
     }
 
-    public void deleteAllQuestionsByTag(QuestionTag questionTag) {
-        questionPersistence.deleteAllQuestionsByTag(questionTag);
-    }
-
     public QuestionTag addQuestionTag(Question question, QuestionTag questionTag) {
         QuestionTag newTag = questionPersistence.addQuestionTag(question, questionTag);
         return newTag;
-    }
-
-    public void deleteQuestionTag(Question question, QuestionTag questionTag) {
-        questionPersistence.deleteQuestionTag(question, questionTag);
     }
 
     private boolean validateQuestionInputs(String question, String answer) {
