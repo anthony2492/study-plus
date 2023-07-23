@@ -28,4 +28,6 @@
     <string name="update_course_title">Update Course</string>
     <string name="course_img">Course Image</string>
     <string name="input_answer">Input Answer</string>
+    <string name="update_question">Update Question</string>
+    <string name="button_update">Update</string>
 </resources>

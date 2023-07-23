@@ -5,12 +5,13 @@ import androidx.lifecycle.ViewModel;
 import java.util.List;
 
 import comp3350.studyplus.logic.CourseHandler;
+import comp3350.studyplus.logic.ICourseHandler;
 import comp3350.studyplus.objects.Course;
 
 public class CourseViewModel extends ViewModel {
 
     private List<Course> courses;
-    private CourseHandler courseHandler;
+    private ICourseHandler courseHandler;
 
     public CourseViewModel() {
         courseHandler = new CourseHandler();

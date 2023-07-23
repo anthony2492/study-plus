@@ -20,6 +20,8 @@ import androidx.lifecycle.ViewModelProvider;
 import comp3350.studyplus.MainActivity;
 import comp3350.studyplus.databinding.FragmentQuizGameBinding;
 import comp3350.studyplus.logic.QuizHandler;
+import comp3350.studyplus.logic.IQuizHandler;
+
 
 public class QuizGameFragment extends Fragment {
     private FragmentQuizGameBinding binding;
@@ -66,7 +68,7 @@ public class QuizGameFragment extends Fragment {
     }
 
     public void endMessageDialog(){
-        QuizHandler quizHandler = quizViewModel.getQuizHandler();
+        IQuizHandler quizHandler = quizViewModel.getQuizHandler();
 
         AlertDialog.Builder scoreReview = new AlertDialog.Builder(getActivity());
         scoreReview.setTitle("End of Quiz!");
