@@ -19,6 +19,8 @@ import comp3350.studyplus.logic.CourseHandler;
 import comp3350.studyplus.logic.DisplayQuestionTextIterator;
 import comp3350.studyplus.logic.ICourseHandler;
 import comp3350.studyplus.objects.QuestionTag;
+import comp3350.studyplus.presentation.course.AddCourse;
+import comp3350.studyplus.presentation.course.UpdateCourse;
 
 public class DisplayQuestion extends AppCompatActivity {
 
@@ -51,6 +53,7 @@ public class DisplayQuestion extends AppCompatActivity {
         Button nextBtn = (Button)findViewById(R.id.next_btn);
         Button backBtn = (Button)findViewById(R.id.back_btn);
         ImageButton deleteBtn = (ImageButton)findViewById(R.id.delete_btn);
+        ImageButton updateBtn = (ImageButton)findViewById(R.id.update_btn);
 
         flipBtn.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -70,6 +73,18 @@ public class DisplayQuestion extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 questionView.setText(displayQuestionTextIterator.getPrevQuestion());
+            }
+        });
+
+        updateBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(getApplicationContext() , UpdateQuestion.class);
+                intent.putExtra("question" , displayQuestionTextIterator.getCurrQuestionStr());
+                intent.putExtra("answer" , displayQuestionTextIterator.getCurrAnswerStr());
+                intent.putExtra("currIndex", displayQuestionTextIterator.getCurrIndex());
+                intent.putExtra("size", displayQuestionTextIterator.getNumQuestions());
+                startActivity(intent);
             }
         });
 

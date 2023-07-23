@@ -48,7 +48,6 @@ public class UpdateQuestion extends AppCompatActivity {
 
                 Question updated = handler.createQuestion(newQuestion, newAnswer);
                 if (updated != null) {
-                   handler.getQuestions();
                     boolean deleted = handler.deleteQuestion(currIndex, size + 1);
                     if(deleted) {
                         Toast.makeText(getApplicationContext(), "Question updated", Toast.LENGTH_SHORT).show();
@@ -56,7 +55,6 @@ public class UpdateQuestion extends AppCompatActivity {
                     else {
                         Toast.makeText(getApplicationContext(), "There was an issue updating your question. Please try again later.", Toast.LENGTH_SHORT).show();
                      }
-                    Toast.makeText(getApplicationContext(), "Question updated", Toast.LENGTH_SHORT).show();
                     Intent intent = new Intent(getApplicationContext(), DisplayQuestion.class);
                     startActivity(intent);
                 } else {
