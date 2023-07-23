@@ -21,8 +21,24 @@ public class DisplayQuestionTextIterator extends ViewModel {
         currIndex = 0;
     }
 
-    private String getQuestion() {
-        return questionList.get(currIndex).getQuestion();
+    private Question getCurrQuestion() {
+        return questionList.get(currIndex);
+    }
+
+    public String getCurrQuestionStr() {
+        return getCurrQuestion().getQuestion();
+    }
+
+    public String getCurrAnswerStr() {
+        return getCurrQuestion().getAnswer();
+    }
+
+    public int getCurrIndex(){
+        return currIndex;
+    }
+
+    public int getNumQuestions() {
+        return questionList.size();
     }
 
     public String flipDisplay(){
