@@ -12,13 +12,15 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import comp3350.studyplus.R;
 import comp3350.studyplus.logic.CourseHandler;
+import comp3350.studyplus.logic.ICourseHandler;
+import comp3350.studyplus.logic.IQuestionHandler;
 import comp3350.studyplus.logic.QuestionHandler;
 import comp3350.studyplus.objects.Question;
 import comp3350.studyplus.objects.QuestionTag;
 
 public class AddQuestion extends AppCompatActivity {
-    private QuestionHandler questionHandler;
-    private CourseHandler courseHandler;
+    private IQuestionHandler questionHandler;
+    private ICourseHandler courseHandler;
     Context context;
     Button createQuestionButton;
 

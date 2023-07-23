@@ -9,6 +9,5 @@ public interface IQuizHandler {
     int getCurrentQuestionIndex();
     boolean getNextQuestion();
     int getFinalScore();
-
     boolean validateAnswer(String userAnswer);
 }

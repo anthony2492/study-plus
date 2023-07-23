@@ -43,6 +43,11 @@ public class QuestionHandler implements IQuestionHandler {
         return false;
     }
 
+    @Override
+    public List<Question> getQuestionsByTag(QuestionTag questionTag) {
+        return questionPersistence.getQuestionsByTag(questionTag);
+    }
+
     public void deleteAllQuestionsByTag(QuestionTag questionTag) {
         questionPersistence.deleteAllQuestionsByTag(questionTag);
     }
@@ -69,8 +74,4 @@ public class QuestionHandler implements IQuestionHandler {
         return s.length() <= 250;
     }
 
-    public List<Question> getQuestionByTag(QuestionTag targetTag) {
-
-        return questionPersistence.getQuestionsByTag(targetTag);
-    }
 }
