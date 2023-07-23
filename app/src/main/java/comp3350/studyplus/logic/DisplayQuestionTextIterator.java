@@ -13,10 +13,12 @@ public class DisplayQuestionTextIterator extends ViewModel {
     private List<Question> questionList;
     private int currIndex;
     private boolean displayQuestion;
+    QuestionTag questionTag;
 
     public DisplayQuestionTextIterator(QuestionTag tag) {
         questionHandler = new QuestionHandler();
-        questionList = questionHandler.getQuestionsByTag(tag);
+        questionTag = tag;
+        questionList = questionHandler.getQuestionsByTag(questionTag);
         displayQuestion = true;
         currIndex = 0;
     }
@@ -93,6 +95,7 @@ public class DisplayQuestionTextIterator extends ViewModel {
     }
 
     public boolean deleteCurrentQuestion() {
-        return questionHandler.deleteQuestion(currIndex, questionList.size());
+        boolean result = questionHandler.deleteQuestion(currIndex, questionList.size());
+        return result;
     }
 }

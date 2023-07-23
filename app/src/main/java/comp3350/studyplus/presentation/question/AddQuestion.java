@@ -61,6 +61,7 @@ public class AddQuestion extends AppCompatActivity {
                 if (newQuestion != null) {
                     questionHandler.addQuestionTag(newQuestion, courseTag);
                     Intent intent = new Intent(getApplicationContext(), DisplayQuestion.class);
+                    intent.putExtra("courseId", courseId);
                     startActivity(intent);
                     Toast.makeText(getApplicationContext(), "New question added.", Toast.LENGTH_SHORT).show();
                 } else {

@@ -13,7 +13,6 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import comp3350.studyplus.R;
@@ -21,8 +20,6 @@ import comp3350.studyplus.logic.CourseHandler;
 import comp3350.studyplus.logic.DisplayQuestionTextIterator;
 import comp3350.studyplus.logic.ICourseHandler;
 import comp3350.studyplus.objects.QuestionTag;
-import comp3350.studyplus.presentation.course.AddCourse;
-import comp3350.studyplus.presentation.course.UpdateCourse;
 
 public class DisplayQuestion extends AppCompatActivity {
 
@@ -40,6 +37,7 @@ public class DisplayQuestion extends AppCompatActivity {
         courseHandler = new CourseHandler();
 
         String courseId = intent.getStringExtra("courseId");
+
         QuestionTag courseTag = courseHandler.getCourse(courseId).getQuestionTag();
 
         DisplayQuestionTextIterator displayQuestionTextIterator = new DisplayQuestionTextIterator(courseTag);
@@ -95,7 +93,7 @@ public class DisplayQuestion extends AppCompatActivity {
             //From: https://stackoverflow.com/questions/2478517/how-to-display-a-yes-no-dialog-box-on-android
             @Override
             public void onClick(View v) {
-                AlertDialog.Builder deleteConfirmation = new AlertDialog.Builder(context);
+                AlertDialog.Builder deleteConfirmation = new AlertDialog.Builder(DisplayQuestion.this);
                 deleteConfirmation.setMessage("Are you sure you want to delete this cue card?");
                 deleteConfirmation.setNegativeButton("No", new DialogInterface.OnClickListener() {
                     @Override
@@ -108,9 +106,9 @@ public class DisplayQuestion extends AppCompatActivity {
                     @Override
                     public void onClick(DialogInterface dialog, int which) {
                         if (!displayQuestionTextIterator.deleteCurrentQuestion()) {
-                            Toast.makeText(context, "No Cue Cards to Delete!", Toast.LENGTH_LONG).show();
+                            Toast.makeText(DisplayQuestion.this, "No Cue Cards to Delete!", Toast.LENGTH_LONG).show();
                         }
-                        displayQuestionTextIterator.getPrevQuestion();
+                        questionView.setText(displayQuestionTextIterator.getPrevQuestion());
                     }
                 });
                 deleteConfirmation.show();
@@ -121,7 +119,7 @@ public class DisplayQuestion extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 Intent intent = new Intent(getApplicationContext(), AddQuestion.class);
-                intent.putExtra("courseId" , courseId);
+                intent.putExtra("courseId", courseId);
                 startActivity(intent);
             }
         });

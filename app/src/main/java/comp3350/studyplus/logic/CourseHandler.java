@@ -14,7 +14,7 @@ public class CourseHandler implements ICourseHandler {
 
     public CourseHandler() {
         this.coursePersistence = Services.getCoursePersistence();
-        courses = null;
+        courses = getCourses();
     }
 
     public CourseHandler(final ICoursePersistence coursePersistence) {
@@ -27,7 +27,7 @@ public class CourseHandler implements ICourseHandler {
     }
 
     public Course getCourse(String courseId) {
-
+        courses = getCourses();
         Course course = null;
         boolean found = false;
 

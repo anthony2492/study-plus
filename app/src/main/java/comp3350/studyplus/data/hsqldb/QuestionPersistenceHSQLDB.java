@@ -102,6 +102,8 @@ public class QuestionPersistenceHSQLDB implements IQuestionPersistence {
             statement.executeUpdate();
             statement.close();
 
+            deleteQuestionTag(questionId);
+
             for (Question question : questionList) {
                 if (question.getQuestionId().equals(questionId)) {
                     questionList.remove(question);
@@ -140,52 +142,9 @@ public class QuestionPersistenceHSQLDB implements IQuestionPersistence {
     }
 
     @Override
-    public void deleteAllQuestionsByTag(QuestionTag questionTag) {
-        int questionTagId = questionTag.getTagId();
-
-        try (final Connection connection = connect()) {
-            final PreparedStatement statement = connection.prepareStatement(
-                    "DELETE FROM QUESTION_TAGS JOIN QUESTIONS " +
-                            "ON QUESTIONS.QUESTIONID = QUESTION_TAGS.QUESTIONID " +
-                            "WHERE TAGID = ?"
-            );
-            statement.setInt(1, questionTagId);
-
-            statement.executeUpdate();
-            statement.close();
-
-        } catch (final SQLException e) {
-            Log.e("Connect SQL", e.getMessage() + e.getSQLState());
-            e.printStackTrace();
-        }
-    }
-
-    @Override
-    public void deleteQuestionTag(Question question, QuestionTag questionTag) {
-        int questionTagId = questionTag.getTagId();
-        String questionId = question.getQuestionId().toString();
-
-        try (final Connection connection = connect()) {
-            final PreparedStatement statement = connection.prepareStatement(
-                    "DELETE FROM QUESTION_TAGS WHERE QUESTIONID = ? AND TAGID = ?"
-            );
-            statement.setString(1, questionId);
-            statement.setInt(2, questionTagId);
-
-            statement.executeUpdate();
-            statement.close();
-
-        } catch (final SQLException e) {
-            Log.e("Connect SQL", e.getMessage() + e.getSQLState());
-            e.printStackTrace();
-        }
-    }
-
-    @Override
     public List<Question> getQuestionsByTag(QuestionTag targetTag) {
         List<Question> questions = new ArrayList<>();
         int tagId = targetTag.getTagId();
-        System.out.println(tagId);
 
         try (final Connection connection = connect()) {
 
@@ -201,7 +160,6 @@ public class QuestionPersistenceHSQLDB implements IQuestionPersistence {
 
             while (resultSet.next()) {
                 final Question question = fromResultSet(resultSet);
-                System.out.println(question.getQuestionId().toString());
                 questions.add(question);
             }
 
@@ -214,5 +172,21 @@ public class QuestionPersistenceHSQLDB implements IQuestionPersistence {
         }
 
         return questions;
+    }
+
+    private void deleteQuestionTag(UUID questionId) {
+        try (final Connection connection = connect()) {
+            final PreparedStatement statement = connection.prepareStatement(
+                    "DELETE FROM QUESTION_TAGS WHERE QUESTION_TAGS.QUESTIONID = ?"
+            );
+            statement.setString(1, questionId.toString());
+
+            statement.executeUpdate();
+            statement.close();
+
+        } catch (final SQLException e) {
+            Log.e("Connect SQL", e.getMessage() + e.getSQLState());
+            e.printStackTrace();
+        }
     }
 }

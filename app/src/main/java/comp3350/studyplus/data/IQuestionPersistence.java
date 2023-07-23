@@ -11,11 +11,7 @@ public interface IQuestionPersistence {
 
     void deleteQuestionById(UUID questionId);
 
-    void deleteAllQuestionsByTag(QuestionTag questionTag);
-
     QuestionTag addQuestionTag(Question question, QuestionTag questionTag);
-
-    void deleteQuestionTag(Question question, QuestionTag questionTag);
 
     List<Question> getQuestionsByTag(QuestionTag targetTag);
 }
