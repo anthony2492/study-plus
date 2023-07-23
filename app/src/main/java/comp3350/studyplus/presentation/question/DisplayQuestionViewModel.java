@@ -47,15 +47,31 @@ public class DisplayQuestionViewModel extends ViewModel {
         setText(displayQuestion);
     }
 
+    public int getCurrIndex() {
+        return currIndex;
+    }
+
+    public int getNumQuestions() {
+        return questionList.size();
+    }
+
+    public String getCurrQuestion() {
+        return questionList.get(currIndex).getQuestion();
+    }
+
+    public String getCurrAnswer() {
+        return questionList.get(currIndex).getAnswer();
+    }
+
     private void setText(boolean displayQuestion) {
         if (questionList.size() == 0) {
             mText.setValue("Please add questions!");
         }
         else if (displayQuestion) {
-            mText.setValue(questionList.get(currIndex).getQuestion());
+            mText.setValue(getCurrQuestion());
         }
         else {
-            mText.setValue(questionList.get(currIndex).getAnswer());
+            mText.setValue(getCurrAnswer());
         }
     }
 
