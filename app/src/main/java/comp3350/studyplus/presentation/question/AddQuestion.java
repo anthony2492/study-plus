@@ -1,41 +1,46 @@
 package comp3350.studyplus.presentation.question;
 
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
-import android.text.method.ScrollingMovementMethod;
-import android.view.LayoutInflater;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
 
-import androidx.annotation.NonNull;
-import androidx.fragment.app.Fragment;
+import androidx.appcompat.app.AppCompatActivity;
 
 import comp3350.studyplus.R;
-import comp3350.studyplus.MainActivity;
-import comp3350.studyplus.databinding.AddQuestionBinding;
+import comp3350.studyplus.logic.CourseHandler;
 import comp3350.studyplus.logic.QuestionHandler;
-import comp3350.studyplus.logic.IQuestionHandler;
+import comp3350.studyplus.objects.Question;
+import comp3350.studyplus.objects.QuestionTag;
 
+public class AddQuestion extends AppCompatActivity {
+    private QuestionHandler questionHandler;
+    private CourseHandler courseHandler;
+    Context context;
+    Button createQuestionButton;
 
-public class AddQuestionFragment extends Fragment {
-    private AddQuestionBinding binding;
-    private IQuestionHandler questionHandler;
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
 
-    public View onCreateView(@NonNull LayoutInflater inflater,
-                             ViewGroup container, Bundle savedInstanceState) {
-        binding = AddQuestionBinding.inflate(inflater, container, false);
-        View root = binding.getRoot();
+        setContentView(R.layout.activity_add_question);
+
+        Intent intent = getIntent();
 
         // Connects to the logic layer and get the next available question id number
         questionHandler = new QuestionHandler();
+        courseHandler = new CourseHandler();
+
+        String courseId= intent.getStringExtra("courseId");
+        QuestionTag courseTag = courseHandler.getCourse(courseId).getQuestionTag();
 
         // get the fields and button ready
-        EditText inputQuestion = root.findViewById(R.id.add_question_field);
-        EditText inputAnswer = root.findViewById(R.id.add_answer_field);
-        Button createQuestionButton = root.findViewById(R.id.button_question_submit);
+        EditText inputQuestion = findViewById(R.id.add_question_field);
+        EditText inputAnswer = findViewById(R.id.add_answer_field);
+        Button createQuestionButton = findViewById(R.id.button_question_submit);
 
         // when user clicks submit
         createQuestionButton.setOnClickListener(new View.OnClickListener() {
@@ -45,25 +50,17 @@ public class AddQuestionFragment extends Fragment {
                 String answer = inputAnswer.getText().toString();
 
                 // true if question created and added to db
-                boolean questionSuccess = questionHandler.createQuestion(question, answer);
+                Question newQuestion = questionHandler.createQuestion(question, answer);
 
-                if (questionSuccess) {
-                    Intent intent = new Intent(getContext(), MainActivity.class);
-                    startActivity(intent);
-                    Toast.makeText(getContext(), "New question added.", Toast.LENGTH_SHORT).show();
+                if (newQuestion != null) {
+                    questionHandler.addQuestionTag(newQuestion, courseTag);
+                    Intent intent = new Intent(getApplicationContext(), DisplayQuestion.class);
+                     startActivity(intent);
+                    Toast.makeText(getApplicationContext(), "New question added.", Toast.LENGTH_SHORT).show();
                 } else {
-                    Toast.makeText(getContext(), "New question cannot be added. \nBoth fields must contain text and have 250 characters or less.", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(getApplicationContext(), "New question cannot be added. \nBoth fields must contain text and have 250 characters or less.", Toast.LENGTH_SHORT).show();
                 }
             }
         });
-        return root;
     }
-
-
-    @Override
-    public void onDestroyView() {
-        super.onDestroyView();
-        binding = null;
-    }
-
 }

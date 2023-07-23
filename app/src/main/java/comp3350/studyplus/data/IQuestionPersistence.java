@@ -17,4 +17,5 @@ public interface IQuestionPersistence {
 
     void deleteQuestionTag(Question question, QuestionTag questionTag);
 
+    List<Question> getQuestionsByTag(QuestionTag targetTag);
 }

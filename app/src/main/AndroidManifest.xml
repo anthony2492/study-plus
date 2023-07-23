@@ -23,15 +23,6 @@
         </activity>
 
         <activity
-            android:name=".presentation.course.SingleCourse"
-            android:exported="false">
-            <intent-filter>
-                <action android:name="android.intent.action.updateCourse" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-        </activity>
-
-        <activity
             android:name=".presentation.course.UpdateCourse"
             android:exported="false">
             <intent-filter>
@@ -45,6 +36,15 @@
             android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.addCourse" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".presentation.question.DisplayQuestion"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.DisplayQuestion" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
