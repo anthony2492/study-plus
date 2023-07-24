@@ -14,7 +14,7 @@ import comp3350.studyplus.objects.QuestionTag;
 
 public class CourseHandlerTest {
 
-    private static CourseHandler handler;
+    private static ICourseHandler handler;
 
     @BeforeClass
     public static void start() {System.out.println("\nStarting tests for CourseHandler"); }

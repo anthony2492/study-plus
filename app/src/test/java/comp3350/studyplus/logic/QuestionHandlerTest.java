@@ -7,12 +7,15 @@ import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.Test;
 import static org.junit.Assert.*;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
+import java.util.ArrayList;
 import java.util.List;
 
+import comp3350.studyplus.data.IQuestionPersistence;
 import comp3350.studyplus.data.stubs.QuestionPersistenceStub;
 import comp3350.studyplus.objects.Question;
-import comp3350.studyplus.application.Services;
 import comp3350.studyplus.objects.QuestionTag;
 
 
@@ -22,7 +25,7 @@ import comp3350.studyplus.objects.QuestionTag;
 public class QuestionHandlerTest {
 
     private final int NUM_QUESTIONS = 3;
-    private static QuestionHandler handler;
+    private static IQuestionHandler handler;
 
     /**
      * Inform that the unit test suite is starting
@@ -199,7 +202,13 @@ public class QuestionHandlerTest {
         System.out.println("Testing getQuestionTag");
 
         QuestionTag tag = new QuestionTag("ANYTHING");
-        QuestionTag newTag = handler.addQuestionTag(new Question("dummy", "dummy"), tag);
+        Question newQuestion = new Question("dummy", "dummy");
+
+        IQuestionPersistence mockPersistence = mock(IQuestionPersistence.class);
+        IQuestionHandler questionHandler = new QuestionHandler(mockPersistence);
+        when(mockPersistence.addQuestionTag(newQuestion, tag)).thenReturn(tag);
+
+        QuestionTag newTag = questionHandler.addQuestionTag(newQuestion, tag);
         assertNotNull(newTag);
         assertEquals(tag.getTagId(), newTag.getTagId());
 
@@ -211,7 +220,17 @@ public class QuestionHandlerTest {
         System.out.println("Testing getQuestionsByTag");
 
         QuestionTag tag = new QuestionTag(1, "ANYTHING");
-        assertNotNull(handler.getQuestionsByTag(tag));
+        List<Question> questions = new ArrayList<>();
+        questions.add(new Question("1", "2"));
+        questions.add(new Question("3", "4"));
+        questions.add(new Question("5", "6"));
+
+        IQuestionPersistence mockPersistence = mock(IQuestionPersistence.class);
+        IQuestionHandler questionHandler = new QuestionHandler(mockPersistence);
+
+        when(mockPersistence.getQuestionsByTag(tag)).thenReturn(questions);
+
+        assertNotNull(questionHandler.getQuestionsByTag(tag));
 
         System.out.println("Finished testing getQuestionsByTag");
     }
