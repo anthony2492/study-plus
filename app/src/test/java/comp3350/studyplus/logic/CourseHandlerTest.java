@@ -86,12 +86,13 @@ public class CourseHandlerTest {
     public void testIfOtherCourseExists_TrueSameCourseIdAsOtherCourse() {
         System.out.println("Testing ifOtherCourseExists - True Same Course Id As Existing Course");
 
-        Course courseOne = new Course("TEST6000", "NewTestingCourse");
-        Course courseTwo = new Course("TEST6000", "NewTestingCourse");
+        Course oldCourse = new Course("TEST6000", "NewTestingCourse");
+        handler.addCourse(oldCourse);
+        Course newCourse = new Course("COMP3350", "NewTestingCourse");
 
-        assertTrue(handler.ifOtherCourseIdExists(courseOne, courseTwo));
+        assertTrue(handler.ifNewCourseIdExists(oldCourse, newCourse));
 
-        System.out.println("Testing ifOtherCourseExists - True Same Course Id As Existing Course");
+        System.out.println("Finished Testing ifOtherCourseExists - True Same Course Id As Existing Course");
     }
 
     @Test
@@ -102,10 +103,24 @@ public class CourseHandlerTest {
         handler.addCourse(oldCourse);
         Course newCourse = new Course("TEST7001", "OldTestingCourse");
 
-        assertFalse(handler.ifOtherCourseIdExists(oldCourse, newCourse));
+        assertFalse(handler.ifNewCourseIdExists(oldCourse, newCourse));
 
-        System.out.println("Testing ifOtherCourseExists - False Different Course Id");
+        System.out.println("Finished Testing ifOtherCourseExists - False Different Course Id");
     }
+
+    @Test
+    public void testIfOtherCourseExists_FalseSameCourseId() {
+        System.out.println("Testing ifOtherCourseExists - False Same Course Id");
+
+        Course oldCourse = new Course("TEST7000", "OldTestingCourse");
+        handler.addCourse(oldCourse);
+        Course newCourse = new Course("TEST7000", "NewTestingCourse");
+
+        assertFalse(handler.ifNewCourseIdExists(oldCourse, newCourse));
+
+        System.out.println("Finished Testing ifOtherCourseExists - False Same Course Id");
+    }
+
 
     @Test
     public void testCreateCourse_Success() {
