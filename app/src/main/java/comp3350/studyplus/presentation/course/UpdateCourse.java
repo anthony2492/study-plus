@@ -52,7 +52,7 @@ public class UpdateCourse extends AppCompatActivity {
 
                 Course newCourse = courseHandler.createCourse(newCourseId, newCourseName, oldCourseTag);
                 if (newCourse != null) {
-                    if(!courseHandler.ifOtherCourseIdExists(oldCourse, newCourse)) {
+                    if(!courseHandler.ifNewCourseIdExists(oldCourse, newCourse)) {
                         courseHandler.updateCourse(oldCourse, newCourse);
                         Intent intent = new Intent(getApplicationContext(), MainActivity.class);
                         startActivity(intent);

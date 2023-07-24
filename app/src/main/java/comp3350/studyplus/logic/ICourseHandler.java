@@ -22,5 +22,5 @@ public interface ICourseHandler {
 
     boolean ifCourseExists(Course newCourse);
 
-    boolean ifOtherCourseIdExists(Course oldCourse, Course newCourse);
+    boolean ifNewCourseIdExists(Course oldCourse, Course newCourse);
 }

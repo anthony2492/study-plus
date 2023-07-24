@@ -94,18 +94,14 @@ public class CourseHandler implements ICourseHandler {
     }
 
     public boolean ifCourseExists(Course newCourse) {
-        if(getCourse(newCourse.getCourseId()) != null) {
-            return true;
-        } else {
-            return false;
-        }
+        return getCourse(newCourse.getCourseId()) != null;
     }
-    public boolean ifOtherCourseIdExists(Course oldCourse, Course newCourse) {
-        if(!(oldCourse.getCourseId().equals(newCourse.getCourseId())) && getCourse(newCourse.getCourseId()) != null) {
-            return true;
-        }
-        else {
-            return false;
-        }
+
+
+    public boolean ifNewCourseIdExists(Course oldCourse, Course newCourse) {
+            return oldCourse != null
+                    && newCourse != null
+                    && (!(oldCourse.getCourseId().equals(newCourse.getCourseId()))
+                    && getCourse(newCourse.getCourseId()) != null);
     }
 }

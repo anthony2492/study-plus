@@ -100,6 +100,16 @@ public class QuizHandlerTest {
         System.out.println("Finished testing getNextQuestion");
     }
 
+    @Test
+    public void testGetTotalQuestions() {
+        // T E S T   C O V E R A G E
+        System.out.println("Testing getTotalQuestions");
+
+        assertNotNull(quizHandler.getTotalQuestion());
+
+        System.out.println("Finished testing getTotalQuestions");
+    }
+
     @AfterClass
     public static void finish() { System.out.println("Finished tests for QuizHandler");
     }
