@@ -29,7 +29,7 @@ import comp3350.studyplus.util.TestUtils;
  */
 public class QuestionHandlerIT {
 
-    private static QuestionHandler handler;
+    private static IQuestionHandler handler;
 
     private File tempDb;
 

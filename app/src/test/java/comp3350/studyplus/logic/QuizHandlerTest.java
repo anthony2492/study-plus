@@ -19,7 +19,7 @@ import comp3350.studyplus.data.stubs.QuestionPersistenceStub;
 import comp3350.studyplus.objects.Question;
 
 public class QuizHandlerTest {
-    public static QuizHandler quizHandler;
+    public static IQuizHandler quizHandler;
 
     @BeforeClass
     public static void start() {

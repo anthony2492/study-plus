@@ -19,7 +19,7 @@ import comp3350.studyplus.objects.QuestionTag;
 import comp3350.studyplus.util.TestUtils;
 
 public class CourseHandlerIT {
-    private static CourseHandler handler;
+    private static ICourseHandler handler;
 
     private File tempDb;
 
