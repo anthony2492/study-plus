@@ -30,14 +30,4 @@ public class QuestionTag {
         return tagName;
     }
 
-    public boolean equals(Object obj) {
-        boolean result = false;
-
-        if (obj instanceof comp3350.studyplus.objects.QuestionTag) {
-            comp3350.studyplus.objects.QuestionTag questionTag = (comp3350.studyplus.objects.QuestionTag) obj;
-            result = this.getTagName().equals(questionTag.getTagName());
-        }
-
-        return result;
-    }
 }
