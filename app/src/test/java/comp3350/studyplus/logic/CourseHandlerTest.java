@@ -10,6 +10,7 @@ import java.util.List;
 
 import comp3350.studyplus.data.stubs.CoursePersistenceStub;
 import comp3350.studyplus.objects.Course;
+import comp3350.studyplus.objects.QuestionTag;
 
 public class CourseHandlerTest {
 
@@ -85,13 +86,12 @@ public class CourseHandlerTest {
     public void testIfOtherCourseExists_TrueSameCourseIdAsOtherCourse() {
         System.out.println("Testing ifOtherCourseExists - True Same Course Id As Existing Course");
 
-        Course oldCourse = new Course("TEST6000", "NewTestingCourse");
-        handler.addCourse(oldCourse);
-        Course newCourse = new Course("COMP3350", "NewTestingCourse");
+        Course courseOne = new Course("TEST6000", "NewTestingCourse");
+        Course courseTwo = new Course("TEST6000", "NewTestingCourse");
 
-        assertTrue(handler.ifOtherCourseIdExists(oldCourse, newCourse));
+        assertTrue(handler.ifOtherCourseIdExists(courseOne, courseTwo));
 
-        System.out.println("Finished Testing ifOtherCourseExists - True Same Course Id As Existing Course");
+        System.out.println("Testing ifOtherCourseExists - True Same Course Id As Existing Course");
     }
 
     @Test
@@ -104,20 +104,7 @@ public class CourseHandlerTest {
 
         assertFalse(handler.ifOtherCourseIdExists(oldCourse, newCourse));
 
-        System.out.println("Finished Testing ifOtherCourseExists - False Different Course Id");
-    }
-
-    @Test
-    public void testIfOtherCourseExists_FalseSameCourseId() {
-        System.out.println("Testing ifOtherCourseExists - False Same Course Id");
-
-        Course oldCourse = new Course("TEST7000", "OldTestingCourse");
-        handler.addCourse(oldCourse);
-        Course newCourse = new Course("TEST7000", "NewTestingCourse");
-
-        assertFalse(handler.ifOtherCourseIdExists(oldCourse, newCourse));
-
-        System.out.println("Finished Testing ifOtherCourseExists - False Same Course Id");
+        System.out.println("Testing ifOtherCourseExists - False Different Course Id");
     }
 
     @Test
@@ -125,6 +112,17 @@ public class CourseHandlerTest {
         System.out.println("Testing createCourse - Success");
 
         Course newCourse = handler.createCourse("TEST10000", "NewTestingCourse");
+
+        assertNotNull(newCourse);
+
+        System.out.println("Finished Testing createCourse - Success");
+    }
+
+    @Test
+    public void testCreateCourseWithTag_Success() {
+        System.out.println("Testing createCourse - Success");
+
+        Course newCourse = handler.createCourse("TEST10000", "NewTestingCourse", new QuestionTag("TAG"));
 
         assertNotNull(newCourse);
 

@@ -49,12 +49,12 @@ public class QuestionPersistenceStub implements IQuestionPersistence {
 
     @Override
     public QuestionTag addQuestionTag(Question question, QuestionTag questionTag) {
-        return null;
+        return questionTag;
     }
 
     @Override
     public List<Question> getQuestionsByTag(QuestionTag targetTag) {
-        return null;
+        return questionList;
     }
 
 }
