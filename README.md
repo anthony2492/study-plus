@@ -1,6 +1,6 @@
 # StudyPlus
 
-## PURPOSE
+## Purpose
 
 The purpose of StudyPlus is to be engaging and enjoyable for students and self-learners. It has been designed to enhance the learning experience by providing them resources to improve their understanding and knowledge retention of topics/courses they are studying. This is done through tools such as practice assessments and cue cards. 
 
