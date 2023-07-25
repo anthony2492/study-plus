@@ -17,7 +17,7 @@ We made a **prudent** and **deliberate** decision to have add question a selecta
 ## What technical debt did you leave?
 What one item would you like to fix, and can’t? Anything you write will not be marked negatively. Classify this debt.
 
-The ability to add more tags to further categorize and organize the questions added. This will help users to separate their questions by terms, weeks, etc. We made the prudent and deliberate decision to leave this as debt due to time constraints and the complexity of adding tags while connecting the courses and questions feature. We wanted users to still be able to organize their questions by material at the very least.
+The ability to add more tags to further categorize and organize the questions added. This will help users to separate their questions by terms, weeks, etc. We made the prudent and deliberate decision to leave this as debt due to time constraints and the complexity of adding tags while connecting the courses and questions feature. We wanted users to still be able to organize their questions by courses at the very least.
 
 ## Discuss a Feature or User Story that was cut/re-prioritized
 When did you change the priority of a Feature or User Story? Why was it re-prioritized? Provide a link to the Feature or User Story. This can be from any iteration.
