@@ -12,7 +12,10 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.UUID;
 
+import comp3350.studyplus.application.Services;
+import comp3350.studyplus.data.IQuestionPersistence;
 import comp3350.studyplus.objects.Course;
 import comp3350.studyplus.data.ICoursePersistence;
 import comp3350.studyplus.objects.QuestionTag;
@@ -147,36 +150,32 @@ public class CoursePersistenceHSQLDB implements ICoursePersistence {
 
     private void deleteAllQuestionsByTag(QuestionTag questionTag) {
         int questionTagId = questionTag.getTagId();
+        String tagIdStr = ""+questionTagId;
 
         try (final Connection connection = connect()) {
-            final Statement statement = connection.createStatement();
-            final ResultSet resultSet = statement.executeQuery(
-                    "SELECT * FROM QUESTIONS " +
-                            "INNER JOIN QUESTION_TAGS " +
-                            "ON QUESTIONS.QUESTIONID = QUESTION_TAGS.QUESTIONID " +
-                            String.format("WHERE QUESTION_TAGS.TAGID = %d", questionTagId)
+            final Statement selectStatement = connection.createStatement();
+            final ResultSet resultSet = selectStatement.executeQuery(
+                    "SELECT * FROM QUESTION_TAGS " +
+                    "WHERE QUESTION_TAGS.TAGID = " + tagIdStr
             );
+
+            IQuestionPersistence questionPersistence = Services.getQuestionPersistence();
 
             while (resultSet.next()) {
                 final String questionId = fromResultSetQuestions(resultSet);
-                final PreparedStatement statement2 = connection.prepareStatement(
-                        "DELETE QUESTIONS WHERE QUESTIONID = ?"
-                );
-                statement2.setString(1, questionId);
-
-                statement2.executeUpdate();
-                statement2.close();
+                // get the Question DB to delete the question so it updates its own list
+                questionPersistence.deleteQuestionById(UUID.fromString(questionId));
             }
             resultSet.close();
-            statement.close();
+            selectStatement.close();
 
-            final PreparedStatement statement3 = connection.prepareStatement(
+            final PreparedStatement deleteStatement = connection.prepareStatement(
                     "DELETE FROM QUESTION_TAGS WHERE TAGID = ?"
             );
-            statement3.setInt(1, questionTagId);
+            deleteStatement.setInt(1, questionTagId);
 
-            statement3.executeUpdate();
-            statement3.close();
+            deleteStatement.executeUpdate();
+            deleteStatement.close();
 
         } catch (final SQLException e) {
             Log.e("Connect SQL", e.getMessage() + e.getSQLState());
