@@ -36,13 +36,8 @@ Please follow the link below to view how StudyPlus works:
 - [Coding Standards](/docs/CodingStandard.md)
 
 ## Authors
-
-Muhammad Ibrahim
-
-Kenny Li
-
-Shanaya McMillan
-
-Anthony Persaud
-
-Henry Wong
+- Muhammad Ibrahim
+- Kenny Li
+- Shanaya McMillan
+- Anthony Persaud
+- Henry Wong
