@@ -32,7 +32,7 @@ public class QuizHandlerTest {
         questionList.add(new Question("Question1", "Answer1"));
         questionList.add(new Question("Question2", "Answer2"));
         questionList.add(new Question("Question3", "Answer3"));
-        quizHandler = new QuizHandler(questionList);
+        quizHandler = new QuizHandler(questionList, 3);
     }
 
     @Test
