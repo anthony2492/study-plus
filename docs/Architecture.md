@@ -4,9 +4,9 @@
 
 ## Architecture Diagram
 
-**Iteration 2 Architecture Diagram**
+**Iteration 3 Architecture Diagram**
 
-![architecture2](Architecture2.png)
+![architecture3](Architecture3.png)
 
 ## Application Layer
 **MainActivity**
@@ -19,13 +19,10 @@
 **CourseFragment**
 - This file is the landing screen when the app is loaded. It will hold the courses for the user.
 
-**CueCardFragment**
-- This file is the view for viewing cue cards.
+**DisplayQuestion**
+- This file is to view questions. It is accessible through courses.
 
-**AddQuestionFragment**
-- This file is the view for a form to add questions.
-
-**QuizGameFragment**
+**QuizGame**
 - This file is the view for the quiz game.
 
 ## Logic Layer
@@ -37,6 +34,9 @@
 
 **QuizHandler**
 - The logic for how the quiz game functions.
+
+**DisplayQuestionTextIterator**
+- Handles the logic on how courses are displayed on the presentation layer.
 
 ## Data (Persistence) Layer
 **IQuestionPersistence**
@@ -61,8 +61,15 @@
 **Course**
 - The object that contains courses.
 
+**QuestionTag**
+- The object that gives a course a certain tag.
+
 # History
 ## Architecture
 **Iteration 1 Architecture Diagram**
 
 ![architecture](Architecture.png)
+
+**Iteration 2 Architecture Diagram**
+
+![architecture2](Architecture2.png)
