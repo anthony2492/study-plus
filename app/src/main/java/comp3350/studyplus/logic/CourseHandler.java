@@ -5,15 +5,16 @@ import java.util.List;
 import comp3350.studyplus.application.Services;
 import comp3350.studyplus.objects.Course;
 import comp3350.studyplus.data.ICoursePersistence;
+import comp3350.studyplus.objects.QuestionTag;
 
-public class CourseHandler {
+public class CourseHandler implements ICourseHandler {
     private static final int MAX_LEN_INPUT = 100;
     private ICoursePersistence coursePersistence;
     private List<Course> courses;
 
     public CourseHandler() {
         this.coursePersistence = Services.getCoursePersistence();
-        courses = null;
+        courses = getCourses();
     }
 
     public CourseHandler(final ICoursePersistence coursePersistence) {
@@ -26,7 +27,7 @@ public class CourseHandler {
     }
 
     public Course getCourse(String courseId) {
-
+        courses = getCourses();
         Course course = null;
         boolean found = false;
 
@@ -44,6 +45,17 @@ public class CourseHandler {
         }
 
         return course;
+    }
+
+    public Course createCourse(String courseId, String courseName, QuestionTag tag) {
+        Course newCourse = null;
+
+        String cleanCourseId = cleanStr(courseId).toUpperCase();
+        String cleanCourseName = cleanStr(courseName);
+        if (validateStr(cleanCourseId) && validateStr(cleanCourseName)) {
+            newCourse = new Course(cleanCourseId, cleanCourseName, tag);
+        }
+        return newCourse;
     }
 
     public Course createCourse(String courseId, String courseName) {
@@ -82,18 +94,14 @@ public class CourseHandler {
     }
 
     public boolean ifCourseExists(Course newCourse) {
-        if(getCourse(newCourse.getCourseId()) != null) {
-            return true;
-        } else {
-            return false;
-        }
+        return getCourse(newCourse.getCourseId()) != null;
     }
-    public boolean ifOtherCourseIdExists(Course oldCourse, Course newCourse) {
-        if(!(oldCourse.getCourseId().equals(newCourse.getCourseId())) && getCourse(newCourse.getCourseId()) != null) {
-            return true;
-        }
-        else {
-            return false;
-        }
+
+
+    public boolean ifNewCourseIdExists(Course oldCourse, Course newCourse) {
+            return oldCourse != null
+                    && newCourse != null
+                    && (!(oldCourse.getCourseId().equals(newCourse.getCourseId()))
+                    && getCourse(newCourse.getCourseId()) != null);
     }
 }

@@ -1,15 +1,13 @@
 package comp3350.studyplus.presentation.quiz_game;
 
-import android.os.CountDownTimer;
-
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
-import java.util.concurrent.TimeUnit;
-
 import comp3350.studyplus.logic.QuestionHandler;
 import comp3350.studyplus.logic.QuizHandler;
+import comp3350.studyplus.logic.IQuizHandler;
+
 
 public class QuizGameViewModel extends ViewModel {
 
@@ -17,7 +15,7 @@ public class QuizGameViewModel extends ViewModel {
     private final MutableLiveData<String> questionText;
     private final MutableLiveData<String> totalQuestion;
     private final MutableLiveData<String> totalCorrect;
-    private QuizHandler quizHandler;
+    private IQuizHandler quizHandler;
     private boolean lastResult;
 
     public QuizGameViewModel() {
@@ -29,7 +27,7 @@ public class QuizGameViewModel extends ViewModel {
         nextQuestion();
     }
 
-    public QuizHandler getQuizHandler() {
+    public IQuizHandler getQuizHandler() {
         return quizHandler;
     }
 
@@ -64,10 +62,6 @@ public class QuizGameViewModel extends ViewModel {
     }
 
     public boolean nextQuestion() {
-        if(lastResult == false) {
-            //Show Answer
-        }
-
         boolean hasNextQuestion = quizHandler.getNextQuestion();
         if(hasNextQuestion) {
             setTotalQuestion();
@@ -79,7 +73,7 @@ public class QuizGameViewModel extends ViewModel {
 
     public String getAnswerMessage(String userAnswer) {
         lastResult = quizHandler.validateAnswer(userAnswer);
-        if(lastResult == true) {
+        if(lastResult) {
             return "Correct!";
         }
         return "Incorrect";

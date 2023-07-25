@@ -10,10 +10,11 @@ import java.util.List;
 
 import comp3350.studyplus.data.stubs.CoursePersistenceStub;
 import comp3350.studyplus.objects.Course;
+import comp3350.studyplus.objects.QuestionTag;
 
 public class CourseHandlerTest {
 
-    private static CourseHandler handler;
+    private static ICourseHandler handler;
 
     @BeforeClass
     public static void start() {System.out.println("\nStarting tests for CourseHandler"); }
@@ -89,7 +90,7 @@ public class CourseHandlerTest {
         handler.addCourse(oldCourse);
         Course newCourse = new Course("COMP3350", "NewTestingCourse");
 
-        assertTrue(handler.ifOtherCourseIdExists(oldCourse, newCourse));
+        assertTrue(handler.ifNewCourseIdExists(oldCourse, newCourse));
 
         System.out.println("Finished Testing ifOtherCourseExists - True Same Course Id As Existing Course");
     }
@@ -102,7 +103,7 @@ public class CourseHandlerTest {
         handler.addCourse(oldCourse);
         Course newCourse = new Course("TEST7001", "OldTestingCourse");
 
-        assertFalse(handler.ifOtherCourseIdExists(oldCourse, newCourse));
+        assertFalse(handler.ifNewCourseIdExists(oldCourse, newCourse));
 
         System.out.println("Finished Testing ifOtherCourseExists - False Different Course Id");
     }
@@ -115,16 +116,28 @@ public class CourseHandlerTest {
         handler.addCourse(oldCourse);
         Course newCourse = new Course("TEST7000", "NewTestingCourse");
 
-        assertFalse(handler.ifOtherCourseIdExists(oldCourse, newCourse));
+        assertFalse(handler.ifNewCourseIdExists(oldCourse, newCourse));
 
         System.out.println("Finished Testing ifOtherCourseExists - False Same Course Id");
     }
+
 
     @Test
     public void testCreateCourse_Success() {
         System.out.println("Testing createCourse - Success");
 
         Course newCourse = handler.createCourse("TEST10000", "NewTestingCourse");
+
+        assertNotNull(newCourse);
+
+        System.out.println("Finished Testing createCourse - Success");
+    }
+
+    @Test
+    public void testCreateCourseWithTag_Success() {
+        System.out.println("Testing createCourse - Success");
+
+        Course newCourse = handler.createCourse("TEST10000", "NewTestingCourse", new QuestionTag("TAG"));
 
         assertNotNull(newCourse);
 

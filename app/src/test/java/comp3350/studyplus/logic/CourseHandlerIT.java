@@ -15,10 +15,11 @@ import java.util.List;
 import comp3350.studyplus.data.ICoursePersistence;
 import comp3350.studyplus.data.hsqldb.CoursePersistenceHSQLDB;
 import comp3350.studyplus.objects.Course;
+import comp3350.studyplus.objects.QuestionTag;
 import comp3350.studyplus.util.TestUtils;
 
 public class CourseHandlerIT {
-    private static CourseHandler handler;
+    private static ICourseHandler handler;
 
     private File tempDb;
 
@@ -36,6 +37,9 @@ public class CourseHandlerIT {
     @Test
     public void testGetCourse_Success() {
         System.out.println("Testing getCourse - Success");
+
+        Course course = new Course("COMP3010", "Distributed Computing");
+        handler.addCourse(course);
 
         Course actualCourse = handler.getCourse("COMP3010");
 
@@ -91,42 +95,44 @@ public class CourseHandlerIT {
     }
 
     @Test
-    public void testIfOtherCourseExists_TrueSameCourseIdAsOtherCourse() {
-        System.out.println("Testing ifOtherCourseExists - True Same Course Id As Existing Course");
+    public void testIfNewCourseExists_TrueSameCourseIdAsOtherCourse() {
+        System.out.println("Testing IfNewCourseExists - True Same Course Id As Existing Course");
 
-        Course courseOne = new Course("TEST6000", "NewTestingCourse");
-        Course courseTwo = new Course("COMP3350", "NewTestingCourse");
+        Course existingCourse = new Course("TEST6000", "NewTestingCourse");
+        handler.addCourse(existingCourse);
+        Course course = new Course("COMP3350", "NewTestingCourse");
 
-        assertTrue(handler.ifOtherCourseIdExists(courseOne, courseTwo));
+        assertTrue(handler.ifNewCourseIdExists(course, existingCourse));
 
-        System.out.println("Testing ifOtherCourseExists - True Same Course Id As Existing Course");
+        System.out.println("Finished Testing IfNewCourseExists - True Same Course Id As Existing Course");
     }
 
     @Test
-    public void testIfOtherCourseExists_FalseDifferentCourseId() {
-        System.out.println("Testing ifOtherCourseExists - False Different Course Id");
+    public void testIfNewCourseExists_FalseDifferentCourseId() {
+        System.out.println("Testing IfNewCourseExists - False Different Course Id");
 
         Course oldCourse = new Course("TEST7000", "OldTestingCourse");
         handler.addCourse(oldCourse);
         Course newCourse = new Course("TEST7001", "OldTestingCourse");
 
-        assertFalse(handler.ifOtherCourseIdExists(oldCourse, newCourse));
+        assertFalse(handler.ifNewCourseIdExists(oldCourse, newCourse));
 
-        System.out.println("Testing ifOtherCourseExists - False Different Course Id");
+        System.out.println("Finished Testing IfNewCourseExists - False Different Course Id");
     }
 
     @Test
-    public void testIfOtherCourseExists_FalseSameCourseId() {
-        System.out.println("Testing ifOtherCourseExists - False Same Course Id");
+    public void testIfNewCourseExists_FalseSameCourseId() {
+        System.out.println("Testing IfNewCourseExists - False Same Course Id");
 
         Course oldCourse = new Course("TEST7000", "OldTestingCourse");
         handler.addCourse(oldCourse);
         Course newCourse = new Course("TEST7000", "NewTestingCourse");
 
-        assertFalse(handler.ifOtherCourseIdExists(oldCourse, newCourse));
+        assertFalse(handler.ifNewCourseIdExists(oldCourse, newCourse));
 
-        System.out.println("Testing ifOtherCourseExists - False Same Course Id");
+        System.out.println("Finished Testing IfNewCourseExists - False Same Course Id");
     }
+
 
     @Test
     public void testCreateCourse_Success() {
@@ -137,6 +143,17 @@ public class CourseHandlerIT {
         assertNotNull(newCourse);
 
         System.out.println("Testing createCourse - Success");
+    }
+
+    @Test
+    public void testCreateCourseWithTag_Success() {
+        System.out.println("Testing createCourse - Success");
+
+        Course newCourse = handler.createCourse("TEST10000", "NewTestingCourse", new QuestionTag("TAG"));
+
+        assertNotNull(newCourse);
+
+        System.out.println("Finished Testing createCourse - Success");
     }
 
     @Test

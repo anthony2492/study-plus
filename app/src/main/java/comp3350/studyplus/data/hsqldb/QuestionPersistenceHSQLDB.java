@@ -15,6 +15,7 @@ import java.sql.Statement;
 
 import comp3350.studyplus.data.IQuestionPersistence;
 import comp3350.studyplus.objects.Question;
+import comp3350.studyplus.objects.QuestionTag;
 
 public class QuestionPersistenceHSQLDB implements IQuestionPersistence {
 
@@ -101,12 +102,87 @@ public class QuestionPersistenceHSQLDB implements IQuestionPersistence {
             statement.executeUpdate();
             statement.close();
 
+            deleteQuestionTag(questionId);
+
             for (Question question : questionList) {
                 if (question.getQuestionId().equals(questionId)) {
                     questionList.remove(question);
                     break;
                 }
             }
+
+        } catch (final SQLException e) {
+            Log.e("Connect SQL", e.getMessage() + e.getSQLState());
+            e.printStackTrace();
+        }
+    }
+
+    @Override
+    public QuestionTag addQuestionTag(Question question, QuestionTag questionTag) {
+        int questionTagId = questionTag.getTagId();
+        String questionId = question.getQuestionId().toString();
+
+        try (final Connection connection = connect()) {
+            final PreparedStatement statement = connection.prepareStatement(
+                    "INSERT INTO QUESTION_TAGS VALUES(?, ?)"
+            );
+            statement.setString(1, questionId);
+            statement.setInt(2, questionTagId);
+
+            statement.executeUpdate();
+            statement.close();
+
+            return questionTag;
+
+        } catch (final SQLException e) {
+            Log.e("Connect SQL", e.getMessage() + e.getSQLState());
+            e.printStackTrace();
+        }
+        return null;
+    }
+
+    @Override
+    public List<Question> getQuestionsByTag(QuestionTag targetTag) {
+        List<Question> questions = new ArrayList<>();
+        int tagId = targetTag.getTagId();
+
+        try (final Connection connection = connect()) {
+
+            final PreparedStatement statement = connection.prepareStatement(
+                    "SELECT * FROM QUESTIONS " +
+                            "JOIN QUESTION_TAGS ON QUESTIONS.QUESTIONID = QUESTION_TAGS.QUESTIONID " +
+                            "WHERE TAGID = ?"
+            );
+
+            statement.setInt(1, tagId);
+
+            ResultSet resultSet = statement.executeQuery();
+
+            while (resultSet.next()) {
+                final Question question = fromResultSet(resultSet);
+                questions.add(question);
+            }
+
+            resultSet.close();
+            statement.close();
+
+        } catch (final SQLException e) {
+            Log.e("Connect SQL", e.getMessage() + e.getSQLState());
+            e.printStackTrace();
+        }
+
+        return questions;
+    }
+
+    private void deleteQuestionTag(UUID questionId) {
+        try (final Connection connection = connect()) {
+            final PreparedStatement statement = connection.prepareStatement(
+                    "DELETE FROM QUESTION_TAGS WHERE QUESTION_TAGS.QUESTIONID = ?"
+            );
+            statement.setString(1, questionId.toString());
+
+            statement.executeUpdate();
+            statement.close();
 
         } catch (final SQLException e) {
             Log.e("Connect SQL", e.getMessage() + e.getSQLState());

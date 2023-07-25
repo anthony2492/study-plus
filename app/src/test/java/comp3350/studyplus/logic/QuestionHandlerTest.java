@@ -7,12 +7,16 @@ import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.Test;
 import static org.junit.Assert.*;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
+import java.util.ArrayList;
 import java.util.List;
 
+import comp3350.studyplus.data.IQuestionPersistence;
 import comp3350.studyplus.data.stubs.QuestionPersistenceStub;
 import comp3350.studyplus.objects.Question;
-import comp3350.studyplus.application.Services;
+import comp3350.studyplus.objects.QuestionTag;
 
 
 /**
@@ -21,7 +25,7 @@ import comp3350.studyplus.application.Services;
 public class QuestionHandlerTest {
 
     private final int NUM_QUESTIONS = 3;
-    private static QuestionHandler handler;
+    private static IQuestionHandler handler;
 
     /**
      * Inform that the unit test suite is starting
@@ -68,7 +72,7 @@ public class QuestionHandlerTest {
         List<Question> questionList = handler.getQuestions();
         int expectedListSize = questionList.size() + 1;
 
-        assertTrue(handler.createQuestion("What is the 3rd planet from the sun?", "Earth"));
+        assertNotNull(handler.createQuestion("What is the 3rd planet from the sun?", "Earth"));
         assertEquals(expectedListSize, questionList.size());
 
         System.out.println("Finished testing createQuestion - Success");
@@ -82,7 +86,7 @@ public class QuestionHandlerTest {
         int expectedListSize = questionList.size() + 1;
 
         //exactly 250 characters
-        assertTrue(handler.createQuestion("1                                                                                                                                                                                                                                                        1",
+        assertNotNull(handler.createQuestion("1                                                                                                                                                                                                                                                        1",
                 "1                                                                                                                                                                                                                                                        1"));
         assertEquals(expectedListSize, questionList.size());
 
@@ -99,9 +103,9 @@ public class QuestionHandlerTest {
         List<Question> questionList = handler.getQuestions();
         int listSizeBeforeCreateQuestion = questionList.size();
 
-        assertFalse(handler.createQuestion("", "1"));
-        assertFalse(handler.createQuestion("1", ""));
-        assertFalse(handler.createQuestion("", ""));
+        assertNull(handler.createQuestion("", "1"));
+        assertNull(handler.createQuestion("1", ""));
+        assertNull(handler.createQuestion("", ""));
         assertEquals(listSizeBeforeCreateQuestion, questionList.size());
 
         System.out.println("Finished testing createQuestion - Failure (Empty string");
@@ -114,9 +118,9 @@ public class QuestionHandlerTest {
         List<Question> questionList = handler.getQuestions();
         int listSizeBeforeCreateQuestion = questionList.size();
 
-        assertFalse(handler.createQuestion("   ", "1"));
-        assertFalse(handler.createQuestion("1", "   "));
-        assertFalse(handler.createQuestion("        ", "          "));
+        assertNull(handler.createQuestion("   ", "1"));
+        assertNull(handler.createQuestion("1", "   "));
+        assertNull(handler.createQuestion("        ", "          "));
         assertEquals(listSizeBeforeCreateQuestion, questionList.size());
 
         System.out.println("Finished testing createQuestion - Failure (Whitespace");
@@ -130,11 +134,11 @@ public class QuestionHandlerTest {
         int listSizeBeforeCreateQuestion = questionList.size();
 
         //some story generated from chatgpt
-        assertFalse(handler.createQuestion("1",
+        assertNull(handler.createQuestion("1",
                 "Once upon a time, a shy mouse named Mia discovered a hidden treasure map. With courage in her heart, she embarked on a daring adventure, facing fearsome creatures and treacherous paths. In the end, she found the treasure, proving that even the smallest can achieve greatness."));
-        assertFalse(handler.createQuestion("Once upon a time, a shy mouse named Mia discovered a hidden treasure map. With courage in her heart, she embarked on a daring adventure, facing fearsome creatures and treacherous paths. In the end, she found the treasure, proving that even the smallest can achieve greatness.",
+        assertNull(handler.createQuestion("Once upon a time, a shy mouse named Mia discovered a hidden treasure map. With courage in her heart, she embarked on a daring adventure, facing fearsome creatures and treacherous paths. In the end, she found the treasure, proving that even the smallest can achieve greatness.",
                 "1"));
-        assertFalse(handler.createQuestion("Once upon a time, a shy mouse named Mia discovered a hidden treasure map. With courage in her heart, she embarked on a daring adventure, facing fearsome creatures and treacherous paths. In the end, she found the treasure, proving that even the smallest can achieve greatness.",
+        assertNull(handler.createQuestion("Once upon a time, a shy mouse named Mia discovered a hidden treasure map. With courage in her heart, she embarked on a daring adventure, facing fearsome creatures and treacherous paths. In the end, she found the treasure, proving that even the smallest can achieve greatness.",
                 "1"));
         assertEquals(listSizeBeforeCreateQuestion, questionList.size());
 
@@ -177,19 +181,58 @@ public class QuestionHandlerTest {
         assertEquals(expectedListSize, questionList.size());
 
         //Invalid index out of bound
-        assertFalse(handler.deleteQuestion(3, questionList.size()));
+        assertFalse(handler.deleteQuestion(Integer.MAX_VALUE, questionList.size()));
         assertEquals(expectedListSize, questionList.size());
 
         //Remove rest of questions
-        assertTrue(handler.deleteQuestion(0, questionList.size()));
-        assertTrue(handler.deleteQuestion(0, questionList.size()));
-        assertTrue(handler.deleteQuestion(0, questionList.size()));
+        int listSize = questionList.size();
+        for (int i = 0; i < listSize; i++) {
+            handler.deleteQuestion(0, questionList.size());
+        }
 
         //Delete works with empty list
         assertFalse(handler.deleteQuestion(0, questionList.size()));
         assertEquals(0,questionList.size());
 
         System.out.println("Finished testing deleteQuestion - Failure");
+    }
+
+    @Test
+    public void testGetQuestionTag() {
+        System.out.println("Testing getQuestionTag");
+
+        QuestionTag tag = new QuestionTag("ANYTHING");
+        Question newQuestion = new Question("dummy", "dummy");
+
+        IQuestionPersistence mockPersistence = mock(IQuestionPersistence.class);
+        IQuestionHandler questionHandler = new QuestionHandler(mockPersistence);
+        when(mockPersistence.addQuestionTag(newQuestion, tag)).thenReturn(tag);
+
+        QuestionTag newTag = questionHandler.addQuestionTag(newQuestion, tag);
+        assertNotNull(newTag);
+        assertEquals(tag.getTagId(), newTag.getTagId());
+
+        System.out.println("Finished testing getQuestionTag");
+    }
+
+    @Test
+    public void testGetQuestionsByTag() {
+        System.out.println("Testing getQuestionsByTag");
+
+        QuestionTag tag = new QuestionTag(1, "ANYTHING");
+        List<Question> questions = new ArrayList<>();
+        questions.add(new Question("1", "2"));
+        questions.add(new Question("3", "4"));
+        questions.add(new Question("5", "6"));
+
+        IQuestionPersistence mockPersistence = mock(IQuestionPersistence.class);
+        IQuestionHandler questionHandler = new QuestionHandler(mockPersistence);
+
+        when(mockPersistence.getQuestionsByTag(tag)).thenReturn(questions);
+
+        assertNotNull(questionHandler.getQuestionsByTag(tag));
+
+        System.out.println("Finished testing getQuestionsByTag");
     }
 
     /**

@@ -1,0 +1,101 @@
+package comp3350.studyplus.logic;
+
+import androidx.lifecycle.ViewModel;
+
+import java.util.List;
+
+import comp3350.studyplus.objects.Question;
+import comp3350.studyplus.objects.QuestionTag;
+
+public class DisplayQuestionTextIterator extends ViewModel {
+
+    private IQuestionHandler questionHandler;
+    private List<Question> questionList;
+    private int currIndex;
+    private boolean displayQuestion;
+    QuestionTag questionTag;
+
+    public DisplayQuestionTextIterator(QuestionTag tag) {
+        questionHandler = new QuestionHandler();
+        questionTag = tag;
+        questionList = questionHandler.getQuestionsByTag(questionTag);
+        displayQuestion = true;
+        currIndex = 0;
+    }
+
+    private Question getCurrQuestion() {
+        return questionList.get(currIndex);
+    }
+
+    public String getCurrQuestionStr() {
+        return getCurrQuestion().getQuestion();
+    }
+
+    public String getCurrAnswerStr() {
+        return getCurrQuestion().getAnswer();
+    }
+
+    public int getCurrIndex(){
+        return currIndex;
+    }
+
+    public int getNumQuestions() {
+        return questionList.size();
+    }
+
+    public String flipDisplay(){
+
+        displayQuestion = !displayQuestion;
+
+        String result = setText();
+        return result;
+    }
+
+    public String setText() {
+        String result;
+        if (questionList.size() == 0) {
+            result = "Please add questions!";
+        }
+        else if (displayQuestion) {
+            result = questionList.get(currIndex).getQuestion();
+        }
+        else {
+            result = questionList.get(currIndex).getAnswer();
+        }
+
+        return result;
+    }
+
+    public List<Question> getQuestionList() { return questionList; }
+
+    public String getNextQuestion() {
+        if (currIndex < questionList.size()-1) {
+            currIndex++;
+        }
+        else {
+            currIndex = 0;
+        }
+
+        displayQuestion = true;
+        String result = setText();
+        return result;
+    }
+
+    public String getPrevQuestion() {
+        if (currIndex == 0) {
+            currIndex = questionList.size()-1;
+        }
+        else {
+            currIndex--;
+        }
+
+        displayQuestion = true;
+        String result = setText();
+        return result;
+    }
+
+    public boolean deleteCurrentQuestion() {
+        boolean result = questionHandler.deleteQuestion(currIndex, questionList.size());
+        return result;
+    }
+}
