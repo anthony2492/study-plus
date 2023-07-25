@@ -11,8 +11,8 @@ public class QuizHandler implements IQuizHandler {
     private int currentQuestionIndex;
     private int correctAnswers;
 
-    public QuizHandler(List<Question> questionList) {
-        totalQuestion = questionList.size();
+    public QuizHandler(List<Question> questionList, int totalQuestionsSelected) {
+        totalQuestion = totalQuestionsSelected;
         questionListCopy = new ArrayList<Question>();
         for (int i = 0; i < questionList.size(); i++) {
             questionListCopy.add(questionList.get(i));
@@ -44,7 +44,7 @@ public class QuizHandler implements IQuizHandler {
     }
 
     public boolean getNextQuestion() {
-        if(questionListCopy.size() == 0) {
+        if(currentQuestionIndex + 1 > totalQuestion) {
             currentQuestion = null;
             return false;
         }

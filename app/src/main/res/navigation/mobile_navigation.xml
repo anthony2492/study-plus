@@ -12,8 +12,8 @@
         tools:layout="@layout/fragment_course" />
 
     <fragment
-        android:id="@+id/nav_quiz_game"
-        android:name="comp3350.studyplus.presentation.quiz_game.QuizGameFragment"
+        android:id="@+id/nav_quiz_setting"
+        android:name="comp3350.studyplus.presentation.quiz_game.StartQuizFragment"
         android:label="@string/menu_quiz_game"
-        tools:layout="@layout/fragment_quiz_game" />
+        tools:layout="@layout/fragment_start_quiz_game" />
 </navigation>

@@ -7,8 +7,10 @@
         android:title="@string/menu_courses"/>
 
     <item
-        android:id="@+id/nav_quiz_game"
+        android:id="@+id/nav_quiz_setting"
         android:icon="@drawable/quiz_game_24"
         android:title="@string/menu_quiz_game" />
+
+
 
 </menu>
