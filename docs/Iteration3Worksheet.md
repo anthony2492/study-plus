@@ -17,15 +17,12 @@ We made a **prudent** and **deliberate** decision to have add question a selecta
 ## What technical debt did you leave?
 What one item would you like to fix, and can’t? Anything you write will not be marked negatively. Classify this debt.
 
+The ability to add more tags to further categorize and organize the questions added. This will help users to separate their questions by terms, weeks, etc. This is prudent and deliberate.
 
 ## Discuss a Feature or User Story that was cut/re-prioritized
 When did you change the priority of a Feature or User Story? Why was it re-prioritized? Provide a link to the Feature or User Story. This can be from any iteration.
 
-
-
 A feature that we decided to cut was the [Profile](https://code.cs.umanitoba.ca/3350-summer2023/teameleven-11/-/issues/3) feature. We made this decision because the current application is for a single user. We still feel as if [Progress Reports](https://code.cs.umanitoba.ca/3350-summer2023/teameleven-11/-/issues/7) can be a valuable feature by itself and did not need to be directly linked to Profiles. We initially aimed to have this feature complete but did not have our quiz game ready for statistic tracking. We will still not able to get to this feature this iteration as there are still other work that needs to be done such as acceptance tests and completing tag feature.
-
-
 
 
 ## Acceptance test/end-to-end
