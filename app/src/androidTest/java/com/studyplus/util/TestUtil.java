@@ -3,29 +3,35 @@ package com.studyplus.util;
 import java.util.List;
 
 import comp3350.studyplus.logic.CourseHandler;
+import comp3350.studyplus.logic.ICourseHandler;
+import comp3350.studyplus.logic.IQuestionHandler;
 import comp3350.studyplus.logic.QuestionHandler;
 import comp3350.studyplus.objects.Course;
 import comp3350.studyplus.objects.Question;
+import comp3350.studyplus.objects.QuestionTag;
 
 public class TestUtil {
     private QuestionHandler questionHandler;
     private CourseHandler courseHandler;
+
 
     public TestUtil(){
         courseHandler = new CourseHandler();
         questionHandler = new QuestionHandler();
     }
 
-    public Question getQuestionByPos(int index) {
-        return questionHandler.getQuestions().get(index);
+    public Question getQuestionByPos(int index, Course course) {
+        return questionHandler.getQuestionsByTag(course.getQuestionTag()).get(index);
     }
 
     public Course getCourseByPos(int index) {
         return courseHandler.getCourses().get(index);
     }
 
-    public void insertQuestion(String question, String answer) {
-        questionHandler.createQuestion(question, answer);
+    public void insertQuestion(String question, String answer, Course course) {
+        QuestionTag questionTag = courseHandler.getCourse(course.getCourseId()).getQuestionTag();
+        Question newQuestion = questionHandler.createQuestion(question, answer);
+        questionHandler.addQuestionTag(newQuestion, questionTag);
     }
 
     public int totalQuestion(){
@@ -67,6 +73,21 @@ public class TestUtil {
 
     public void addCourse(Course newCourse) {
         courseHandler.addCourse(newCourse);
+    }
+
+    public List<Question> getQuestionsByTag(QuestionTag questionTag) {
+        return questionHandler.getQuestionsByTag(questionTag);
+    }
+
+    public int getQuestionIndexFromCourse(Question question, Course course) {
+        List<Question> courseQuestion = questionHandler.getQuestionsByTag(course.getQuestionTag());
+        for(int i = 0; i < courseQuestion.size(); i++) {
+            if (courseQuestion.get(i).getQuestion().equals(question.getQuestion())
+                    && courseQuestion.get(i).getAnswer().equals(question.getAnswer())) {
+                return i;
+            }
+        }
+        return 0;
     }
 
 }

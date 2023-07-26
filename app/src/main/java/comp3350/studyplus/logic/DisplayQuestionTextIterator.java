@@ -95,7 +95,18 @@ public class DisplayQuestionTextIterator extends ViewModel {
     }
 
     public boolean deleteCurrentQuestion() {
-        boolean result = questionHandler.deleteQuestion(currIndex, questionList.size());
-        return result;
+        if(questionList.size() > 0) {
+            return questionHandler.deleteQuestion(indexToQuestionListIndex(currIndex), questionList.size());
+        }
+        return false;
+    }
+    public int indexToQuestionListIndex(int index) {
+        List<Question> allQuestions = questionHandler.getQuestions();
+        for(int i = 0; i < allQuestions.size(); i ++) {
+            if(questionList.get(index).getQuestionId().equals(allQuestions.get(i).getQuestionId())) {
+                return i;
+            }
+        }
+        return -1;
     }
 }

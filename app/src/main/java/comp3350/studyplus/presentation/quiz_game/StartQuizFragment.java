@@ -2,6 +2,7 @@ package comp3350.studyplus.presentation.quiz_game;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -39,8 +40,15 @@ public class StartQuizFragment extends Fragment {
         binding.startButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                int totalQuestionsSelected = Integer.parseInt(inputTotalQuestion.getText().toString());
-                int secondPerQuestion = Integer.parseInt(inputTimePerQuestion.getText().toString());
+                int totalQuestionsSelected = 0;
+                int secondPerQuestion = 0;
+
+                if(!TextUtils.isEmpty(inputTotalQuestion.getText().toString())) {
+                    totalQuestionsSelected = Integer.parseInt(inputTotalQuestion.getText().toString());
+                }
+                if(!TextUtils.isEmpty(inputTimePerQuestion.getText().toString())) {
+                    secondPerQuestion = Integer.parseInt(inputTimePerQuestion.getText().toString());
+                }
 
                 if(secondPerQuestion > 0 && totalQuestionsSelected <= questionHandler.getQuestions().size()) {
                     Intent intent = new Intent(getContext(), QuizGame.class);

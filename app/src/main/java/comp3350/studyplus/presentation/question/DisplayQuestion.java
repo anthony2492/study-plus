@@ -15,6 +15,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
+import comp3350.studyplus.MainActivity;
 import comp3350.studyplus.R;
 import comp3350.studyplus.logic.CourseHandler;
 import comp3350.studyplus.logic.DisplayQuestionTextIterator;
@@ -43,7 +44,7 @@ public class DisplayQuestion extends AppCompatActivity {
         DisplayQuestionTextIterator displayQuestionTextIterator = new DisplayQuestionTextIterator(courseTag);
 
         final TextView courseView = findViewById(R.id.title_course);
-        courseView.setText(courseId);
+        courseView.setText(courseHandler.getCourse(courseId).getCourseName());
 
         final TextView questionView = findViewById(R.id.cue_card_text);
 
@@ -83,8 +84,9 @@ public class DisplayQuestion extends AppCompatActivity {
                 Intent intent = new Intent(getApplicationContext() , UpdateQuestion.class);
                 intent.putExtra("question" , displayQuestionTextIterator.getCurrQuestionStr());
                 intent.putExtra("answer" , displayQuestionTextIterator.getCurrAnswerStr());
-                intent.putExtra("currIndex", displayQuestionTextIterator.getCurrIndex());
+                intent.putExtra("currIndex",  displayQuestionTextIterator.indexToQuestionListIndex(displayQuestionTextIterator.getCurrIndex()));
                 intent.putExtra("size", displayQuestionTextIterator.getNumQuestions());
+                intent.putExtra("courseId", courseId);
                 startActivity(intent);
             }
         });
@@ -108,7 +110,9 @@ public class DisplayQuestion extends AppCompatActivity {
                         if (!displayQuestionTextIterator.deleteCurrentQuestion()) {
                             Toast.makeText(DisplayQuestion.this, "No Cue Cards to Delete!", Toast.LENGTH_LONG).show();
                         }
-                        questionView.setText(displayQuestionTextIterator.getPrevQuestion());
+                        //questionView.setText(displayQuestionTextIterator.getPrevQuestion());
+                        Intent intent = new Intent(getApplicationContext(), MainActivity.class);
+                        startActivity(intent);
                     }
                 });
                 deleteConfirmation.show();

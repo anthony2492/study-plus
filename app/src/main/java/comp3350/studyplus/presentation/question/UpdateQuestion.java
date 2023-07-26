@@ -9,7 +9,10 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import comp3350.studyplus.MainActivity;
 import comp3350.studyplus.R;
+import comp3350.studyplus.logic.CourseHandler;
+import comp3350.studyplus.logic.ICourseHandler;
 import comp3350.studyplus.logic.IQuestionHandler;
 import comp3350.studyplus.logic.QuestionHandler;
 import comp3350.studyplus.objects.Question;
@@ -17,12 +20,14 @@ import comp3350.studyplus.objects.Question;
 public class UpdateQuestion extends AppCompatActivity {
 
     private IQuestionHandler handler;
+    private ICourseHandler courseHandler;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
         handler = new QuestionHandler();
+        courseHandler = new CourseHandler();
 
         setContentView(R.layout.activity_update_question);
 
@@ -35,6 +40,7 @@ public class UpdateQuestion extends AppCompatActivity {
         String answerStr = intent.getStringExtra("answer");
         int currIndex = intent.getIntExtra("currIndex", -1);
         int size = intent.getIntExtra("size", -1);
+        String courseID = intent.getStringExtra("courseId");
 
         question.setText(questionStr);
         answer.setText(answerStr);
@@ -50,12 +56,13 @@ public class UpdateQuestion extends AppCompatActivity {
                 if (updated != null) {
                     boolean deleted = handler.deleteQuestion(currIndex, size + 1);
                     if(deleted) {
+                        handler.addQuestionTag(updated, courseHandler.getCourse(courseID).getQuestionTag());
                         Toast.makeText(getApplicationContext(), "Question updated", Toast.LENGTH_SHORT).show();
                     }
                     else {
                         Toast.makeText(getApplicationContext(), "There was an issue updating your question. Please try again later.", Toast.LENGTH_SHORT).show();
                      }
-                    Intent intent = new Intent(getApplicationContext(), DisplayQuestion.class);
+                    Intent intent = new Intent(getApplicationContext(), MainActivity.class);
                     startActivity(intent);
                 } else {
                     Toast.makeText(getApplicationContext(), "New question cannot be updated. \nBoth fields must contain text and have 250 characters or less.", Toast.LENGTH_SHORT).show();
