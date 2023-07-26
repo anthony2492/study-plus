@@ -17,8 +17,6 @@ import java.util.List;
 
 import comp3350.studyplus.MainActivity;
 import comp3350.studyplus.R;
-import comp3350.studyplus.logic.IQuestionHandler;
-import comp3350.studyplus.logic.QuestionHandler;
 import comp3350.studyplus.objects.Course;
 import comp3350.studyplus.logic.ICourseHandler;
 import comp3350.studyplus.logic.CourseHandler;
@@ -27,7 +25,6 @@ import comp3350.studyplus.presentation.question.DisplayQuestion;
 public class CourseAdapter extends RecyclerView.Adapter<CourseAdapter.ViewHolder> {
 
     private ICourseHandler courseHandler;
-    private IQuestionHandler questionHandler;
     private List<Course> courses;
     Context context;
 
@@ -47,7 +44,6 @@ public class CourseAdapter extends RecyclerView.Adapter<CourseAdapter.ViewHolder
             delCourseBtn = itemView.findViewById(R.id.delete_course_btn);
 
             courseHandler = new CourseHandler();
-            questionHandler = new QuestionHandler();
 
             parent.setOnClickListener(new View.OnClickListener() {
                 @Override
