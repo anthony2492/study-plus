@@ -7,13 +7,19 @@
 .bg-primary {
 	background: #5f3096 !important;
 	color: #fff;
-	background-image: url(../images/lofiban.png)
 }
 
 section.bg-secondary {
 	background-color: #d1d1d1 !important
 }
 
+img {
+    padding: 0;
+    display: block;
+    margin: 0 auto;
+    max-height: 100%;
+    max-width: 100%;
+}
 
 p {
 	font-size: 16px;
@@ -69,7 +75,8 @@ section.bg-secondary {
 /* banner */
 #banner-container {
 	background-color: #5f3096;
-	background-image: url(../images/lofiban.png) !important;
+	background-image: url(../images/featurebg.png) !important;
+	background-size: 100%;
 	color: white !important;
 	padding-top: 80px;
 	padding-bottom: 80px;
@@ -107,11 +114,17 @@ p {
 #features {
 	padding-top: 80px;
 	padding-bottom: 80px;
+
+
+
 }
+
 
 #features h1 {
 	padding-bottom: 70px;
 }
+
+
 
 #feature-row h3,
 p {
@@ -154,26 +167,6 @@ p {
 	text-align: center;
 }
 
-section.cta {
-	position: relative;
-	padding: 100px 0;
-	background-image: url(../images/lofiban.png);
-	background-position: center;
-	background-size: cover
-}
-
-section.cta .cta-content {
-	position: relative;
-	z-index: 1
-}
-
-section.cta .cta-content h2 {
-	font-size: 50px;
-	max-width: 450px;
-	margin-top: 0;
-	margin-bottom: 25px;
-	color: #000000
-}
 
 /* postmordem */
 #postmordem {
