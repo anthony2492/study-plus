@@ -16,18 +16,17 @@ import comp3350.studyplus.logic.ICourseHandler;
 import comp3350.studyplus.logic.IQuestionHandler;
 import comp3350.studyplus.logic.QuestionHandler;
 import comp3350.studyplus.objects.Question;
+import comp3350.studyplus.objects.QuestionTag;
 
 public class UpdateQuestion extends AppCompatActivity {
 
     private IQuestionHandler handler;
-    private ICourseHandler courseHandler;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
         handler = new QuestionHandler();
-        courseHandler = new CourseHandler();
 
         setContentView(R.layout.activity_update_question);
 
@@ -40,7 +39,8 @@ public class UpdateQuestion extends AppCompatActivity {
         String answerStr = intent.getStringExtra("answer");
         int currIndex = intent.getIntExtra("currIndex", -1);
         int size = intent.getIntExtra("size", -1);
-        String courseID = intent.getStringExtra("courseId");
+        int tagId = intent.getIntExtra("tagId", -1);
+        String tagName = intent.getStringExtra("tagName");
 
         question.setText(questionStr);
         answer.setText(answerStr);
@@ -56,7 +56,7 @@ public class UpdateQuestion extends AppCompatActivity {
                 if (updated != null) {
                     boolean deleted = handler.deleteQuestion(currIndex, size + 1);
                     if(deleted) {
-                        handler.addQuestionTag(updated, courseHandler.getCourse(courseID).getQuestionTag());
+                        handler.addQuestionTag(updated, new QuestionTag(tagId, tagName));
                         Toast.makeText(getApplicationContext(), "Question updated", Toast.LENGTH_SHORT).show();
                     }
                     else {

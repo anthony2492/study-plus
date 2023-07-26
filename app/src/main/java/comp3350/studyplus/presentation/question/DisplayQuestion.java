@@ -86,7 +86,8 @@ public class DisplayQuestion extends AppCompatActivity {
                 intent.putExtra("answer" , displayQuestionTextIterator.getCurrAnswerStr());
                 intent.putExtra("currIndex",  displayQuestionTextIterator.indexToQuestionListIndex(displayQuestionTextIterator.getCurrIndex()));
                 intent.putExtra("size", displayQuestionTextIterator.getNumQuestions());
-                intent.putExtra("courseId", courseId);
+                intent.putExtra("tagId", courseTag.getTagId());
+                intent.putExtra("tagName", courseTag.getTagName());
                 startActivity(intent);
             }
         });
