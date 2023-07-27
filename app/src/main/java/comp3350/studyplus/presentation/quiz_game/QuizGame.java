@@ -13,11 +13,15 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import java.util.List;
+
 import comp3350.studyplus.MainActivity;
 import comp3350.studyplus.R;
+import comp3350.studyplus.logic.IQuestionHandler;
 import comp3350.studyplus.logic.QuestionHandler;
 import comp3350.studyplus.logic.QuizHandler;
 import comp3350.studyplus.logic.IQuizHandler;
+import comp3350.studyplus.objects.Question;
 
 
 public class QuizGame extends AppCompatActivity {
@@ -33,12 +37,16 @@ public class QuizGame extends AppCompatActivity {
     private int secPerQuestion;
     private int totalQuestionsSelected;
     private IQuizHandler quizHandler;
+    private IQuestionHandler questionHandler;
     private boolean lastResult;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.quiz_game);
+
+        questionHandler = new QuestionHandler();
+        List<Question> questionList = questionHandler.getQuestions();
 
         inputAnswer = (EditText) findViewById(R.id.input_answer);
         cueCard = (TextView) findViewById(R.id.cue_card);
@@ -51,7 +59,7 @@ public class QuizGame extends AppCompatActivity {
         secPerQuestion = intent.getIntExtra("secondPerQuestion", 0);
         totalQuestionsSelected = intent.getIntExtra("totalQuestionsSelected", 0);
 
-        quizHandler = new QuizHandler(new QuestionHandler().getQuestions(), totalQuestionsSelected);
+        quizHandler = new QuizHandler(questionList, totalQuestionsSelected);
         lastResult = true;
         nextQuestion();
 
