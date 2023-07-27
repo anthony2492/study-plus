@@ -54,7 +54,6 @@ public class UpdateQuestion extends AppCompatActivity {
                 Question updatedQuestion = handler.updateQuestion(questionId, newQuestionStr, newAnswerStr);
                 if (updatedQuestion != null) {
                     Toast.makeText(getApplicationContext(), "Question updated", Toast.LENGTH_SHORT).show();
-                    System.out.println("FdfdsFSDFDS");
                     Intent intent = new Intent(getApplicationContext(), DisplayQuestion.class);
                     intent.putExtra("courseId" , courseId);
                     intent.putExtra("courseName" , courseName);
