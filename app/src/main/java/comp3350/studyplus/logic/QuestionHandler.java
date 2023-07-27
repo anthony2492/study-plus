@@ -35,6 +35,15 @@ public class QuestionHandler implements IQuestionHandler {
         return newQuestion;
     }
 
+    public Question updateQuestion(String questionId, String question, String answer) {
+        Question newQuestion = null;
+        if (validateQuestionInputs(question, answer)) {
+            newQuestion = new Question(questionId, question.trim(), answer.trim());
+            questionPersistence.updateQuestion(newQuestion);
+        }
+        return newQuestion;
+    }
+
     public boolean deleteQuestion(int currIndex, int size) {
         if (size > 0 && currIndex < questions.size() && currIndex >= 0) {
             questionPersistence.deleteQuestionById(questions.get(currIndex).getQuestionId());

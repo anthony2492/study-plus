@@ -38,6 +38,11 @@ public class QuestionPersistenceStub implements IQuestionPersistence {
     }
 
     @Override
+    public Question updateQuestion(Question updatedQuestion) {
+        return updatedQuestion;
+    }
+
+    @Override
     public void deleteQuestionById(UUID questionId) {
         for (int i = 0; i < questionList.size(); i ++) {
             if (questionList.get(i).getQuestionId().equals(questionId)) {
