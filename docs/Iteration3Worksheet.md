@@ -28,15 +28,12 @@ The ability to add more tags to further categorize and organize the questions ad
 A feature that we decided to cut was the [Profile](https://code.cs.umanitoba.ca/3350-summer2023/teameleven-11/-/issues/3) feature. We made this decision because the current application is for a single user. We still feel as if [Progress Reports](https://code.cs.umanitoba.ca/3350-summer2023/teameleven-11/-/issues/7) can be a valuable feature by itself and did not need to be directly linked to Profiles. We initially aimed to have this feature complete but did not have our quiz game ready for statistic tracking. We will still not able to get to this feature this iteration as there are still other work that needs to be done such as acceptance tests and completing tag feature.
 
 ## Acceptance test/end-to-end
-Write a discussion about an end-to-end test that you wrote. What did you test, how did you set up the test so it was not flaky? Provide a link to that test.
+**Create Cue Card System test**
 
-TODO:
+After adding cue card, the test checks the courses tab to confirm the addition of the cue card. The test checks to verify the question and answer is displayed correctly. The flaky portion about the system test is that we need a fresh installation of the application in order for it to all pass. If the current state of the application does not have any courses, we would not be able to test the addition, deletion, and modification of questions since we cannot predict the ordering of how our system tests are ran.
 
 ## Acceptance test, untestable
-What challenges did you face when creating acceptance tests? What was difficult or impossible to test?
-
-TODO
-
+One of the challenges when creating the acceptance tests was the ability to test correct answer inputs. This is due to the non-deterministic nature of the quiz game. The ordering of our quiz is random every time the a new quiz is ran. Given the time constraints, we were not able to write a proper test to make our quiz deterministic in nature.
 
 ## Velocity/teamwork
 Our iteration 1 time estimates were a lot higher than the actual time spent. Compared to iteration 2, we found that we were able to better estimate how much time was spent on our development tasks as the difference between estimate and actual hours was smaller. Iteration 1 had some [blockers](https://code.cs.umanitoba.ca/3350-summer2023/teameleven-11/-/merge_requests/10) where we needed some basic ground work for others to get started that took a lot longer than expected to set up. As we began to build the program, the architecture of the application began to come together we were able to leverage what we learned in the earlier iterations and were able to estimate how long a task would take better.
