@@ -201,7 +201,7 @@ public class QuestionHandlerTest {
     public void testGetQuestionTag() {
         System.out.println("Testing getQuestionTag");
 
-        QuestionTag tag = new QuestionTag("ANYTHING");
+        QuestionTag tag = new QuestionTag("COURSE","ANYTHING");
         Question newQuestion = new Question("dummy", "dummy");
 
         IQuestionPersistence mockPersistence = mock(IQuestionPersistence.class);
@@ -219,7 +219,7 @@ public class QuestionHandlerTest {
     public void testGetQuestionsByTag() {
         System.out.println("Testing getQuestionsByTag");
 
-        QuestionTag tag = new QuestionTag(1, "ANYTHING");
+        QuestionTag tag = new QuestionTag("COURSE", "ANYTHING");
         List<Question> questions = new ArrayList<>();
         questions.add(new Question("1", "2"));
         questions.add(new Question("3", "4"));

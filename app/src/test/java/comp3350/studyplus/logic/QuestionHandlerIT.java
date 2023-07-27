@@ -181,22 +181,10 @@ public class QuestionHandlerIT {
     }
 
     @Test
-    public void testGetQuestionTag() {
-        System.out.println("Testing getQuestionTag");
-
-        QuestionTag tag = new QuestionTag("ANYTHING");
-        QuestionTag newTag = handler.addQuestionTag(new Question("dummy", "dummy"), tag);
-        assertNotNull(newTag);
-        assertEquals(tag.getTagId(), newTag.getTagId());
-
-        System.out.println("Finished testing getQuestionTag");
-    }
-
-    @Test
     public void testGetQuestionsByTag() {
         System.out.println("Testing getQuestionsByTag");
 
-        QuestionTag tag = new QuestionTag(1, "ANYTHING");
+        QuestionTag tag = new QuestionTag("BIO1010", "ANYTHING");
         assertNotNull(handler.getQuestionsByTag(tag));
 
         System.out.println("Finished testing getQuestionsByTag");

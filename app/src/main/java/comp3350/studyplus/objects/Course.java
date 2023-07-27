@@ -10,7 +10,7 @@ public class Course {
     public Course(final String newId, final String newCourseName) {
         courseId = newId;
         courseName = newCourseName;
-        questionTag = new QuestionTag(newId);
+        questionTag = new QuestionTag(newId, newCourseName);
     }
 
     public Course(final String newId, final String newCourseName, QuestionTag newTag) {

@@ -137,7 +137,7 @@ public class CourseHandlerTest {
     public void testCreateCourseWithTag_Success() {
         System.out.println("Testing createCourse - Success");
 
-        Course newCourse = handler.createCourse("TEST10000", "NewTestingCourse", new QuestionTag("TAG"));
+        Course newCourse = handler.createCourse("TEST10000", "NewTestingCourse", new QuestionTag("COURSE","TAG"));
 
         assertNotNull(newCourse);
 
