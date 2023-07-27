@@ -1,4 +1,4 @@
-package com.studyplus;
+package comp3350.studyplus;
 
 
 import static androidx.test.espresso.Espresso.onView;
@@ -22,7 +22,7 @@ import androidx.test.ext.junit.rules.ActivityScenarioRule;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.filters.LargeTest;
 
-import com.studyplus.util.TestUtil;
+import comp3350.studyplus.util.TestUtil;
 
 import org.hamcrest.Matcher;
 import org.junit.Assert;
@@ -33,8 +33,6 @@ import org.junit.runner.RunWith;
 
 import java.util.List;
 
-import comp3350.studyplus.MainActivity;
-import comp3350.studyplus.R;
 import comp3350.studyplus.objects.Course;
 import comp3350.studyplus.objects.Question;
 

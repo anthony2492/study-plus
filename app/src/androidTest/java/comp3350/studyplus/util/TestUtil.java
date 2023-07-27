@@ -1,4 +1,4 @@
-package com.studyplus.util;
+package comp3350.studyplus.util;
 
 import java.util.List;
 
