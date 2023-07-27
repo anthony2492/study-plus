@@ -87,11 +87,14 @@ public class DisplayQuestion extends AppCompatActivity {
 
                 String currQuestion = displayQuestionTextIterator.getCurrQuestionStr();
                 String currAnswer = displayQuestionTextIterator.getCurrAnswerStr();
+                String currQuestionId = displayQuestionTextIterator.getCurrQuestionId().toString();
                 if(currAnswer != null && currQuestion != null) {
                     Intent intent = new Intent(getApplicationContext() , UpdateQuestion.class);
                     intent.putExtra("question" , currQuestion);
                     intent.putExtra("answer" , currAnswer);
+                    intent.putExtra("questionId", currQuestionId);
                     intent.putExtra("courseId" , courseId);
+                    intent.putExtra("courseName" , courseName);
                     startActivity(intent);
                 }
                 else {
@@ -134,7 +137,8 @@ public class DisplayQuestion extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 Intent intent = new Intent(getApplicationContext(), AddQuestion.class);
-                intent.putExtra("courseId", courseId);
+                intent.putExtra("courseId" , courseId);
+                intent.putExtra("courseName" , courseName);
                 startActivity(intent);
             }
         });
