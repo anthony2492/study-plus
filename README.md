@@ -11,8 +11,9 @@ Then simply install the app on your android device
 
 Please follow the link below to view how StudyPlus works:
 
+
 ## Website
-- [Website](TODO)
+- [Website](/site/index.html)
 
 ## Vision Statement
 - Our [Vision Statement](/docs/VisionStatement.md).
@@ -27,7 +28,7 @@ Please follow the link below to view how StudyPlus works:
 - [Iteration 3 Worksheet](/docs/Iteration3Worksheet.md)
 
 ## Project Retrospective
-- [Retrospective](/docs/Retrospective.md)
+- [Retrospective](/docs/RETROSPECTIVE.md)
 
 ## Architecture
 - Our current [Architecture](/docs/Architecture.md) diagram.
