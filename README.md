@@ -6,12 +6,12 @@ The purpose of StudyPlus is to be engaging and enjoyable for students and self-l
 
 ## Running StudyPlus
 
-To run our app, download the Iteration3.apk file link:
+To run our app, download the Iteration3.apk file link: [Iteration 3](https://code.cs.umanitoba.ca/3350-summer2023/teameleven-11/-/releases/3.0.0)
 
 Then simply install the app on your android device
 
 ## Website
-- [Website](/site/index.html)
+- [Website](/site/)
 
 ## Vision Statement
 - Our [Vision Statement](/docs/VisionStatement.md).
