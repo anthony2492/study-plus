@@ -67,8 +67,6 @@ public class CoursesTest {
         onView(withId(R.id.add_course_btn)).perform(click());
 
         //Check that new course is in list and clicks it
-        onView(ViewMatchers.withId(R.id.course_list)).perform(RecyclerViewActions.scrollTo(
-                hasDescendant(withText(courseCode))));
         onView(ViewMatchers.withId(R.id.course_list))
                 .perform(RecyclerViewActions.actionOnItemAtPosition(testUtil.getIndexByCourseCode(courseCode), click()));
         onView(withId(R.id.title_course)).check(matches(withText(courseName)));
@@ -99,13 +97,10 @@ public class CoursesTest {
                     public void perform(UiController uiController, View view) {
                         view.findViewById(R.id.update_course_btn).performClick();
                     }}));
-        onView(withId(R.id.update_course_id_field)).perform(clearText(), typeText(courseCode));
         onView(withId(R.id.update_course_name_field)).perform(clearText(),typeText(courseName));
         onView(withId(R.id.update_course_btn)).perform(click());
 
         //Checks that new name is displayed
-        onView(ViewMatchers.withId(R.id.course_list)).perform(RecyclerViewActions.scrollTo(
-                hasDescendant(withText(courseCode))));
         onView(ViewMatchers.withId(R.id.course_list))
                 .perform(RecyclerViewActions.actionOnItemAtPosition(testUtil.getIndexByCourseCode(courseCode),
                         click()));
