@@ -33,3 +33,4 @@ For future iterations we would like to :
   - Filter and Search for items by tag
 - Polish the following features:
   - Quiz Game
+    - Being able to add/delete different quizzes
