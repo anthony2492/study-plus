@@ -9,25 +9,20 @@ spent a lot of time cleaning up some of our technical debt, writing unit, integr
 tests for our application.
 
 ## Features Finished:
-- Question Tags
 - Question Organization
+- Timer
+- Quiz Game
 
-## Features Started but Not Finished:
+## Features in Progress:
 - *None*
 
-## Discarded Feature
-- Profile
-- Timer
-
 ## User Stories Finished:
-- Display Quiz
 - Edit Question
-- Create Question Tag Database
-- Create Question Tag Handler
 - Add Tags to Question
 - View Questions by Tag
+- Display Menu Before Quiz
 
-## User Stories Started but Not Finished:
+## User Stories in Progress:
 - *None*
 
 ### Architecture Document
@@ -37,6 +32,6 @@ We updated our [Architecture](Architecture.md) document.
 For future iterations we would like to :
 - Implement the following features:
   - Progress report
-  - Filter and Search for items
+  - Filter and Search for items by tag
 - Polish the following features:
   - Quiz Game
