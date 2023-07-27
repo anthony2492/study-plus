@@ -81,7 +81,7 @@ section.bg-secondary {
 }
 
 #banner-row img {
-	max-width: 70%;
+	max-width: 50%;
 	height: auto;
 	display: block;
 	padding-left: 30px;
@@ -89,7 +89,6 @@ section.bg-secondary {
 
 #banner-row h3,
 p {
-
 	padding-left: 20px;
 	padding-top: 20px;
 	text-align: center;
