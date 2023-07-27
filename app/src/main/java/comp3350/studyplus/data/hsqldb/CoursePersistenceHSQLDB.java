@@ -153,11 +153,13 @@ public class CoursePersistenceHSQLDB implements ICoursePersistence {
         String tagIdStr = ""+questionTagId;
 
         try (final Connection connection = connect()) {
-            final Statement selectStatement = connection.createStatement();
-            final ResultSet resultSet = selectStatement.executeQuery(
+            final PreparedStatement selectStatement = connection.prepareStatement(
                     "SELECT * FROM QUESTION_TAGS " +
-                    "WHERE QUESTION_TAGS.TAGID = " + tagIdStr
+                    "WHERE QUESTION_TAGS.TAGID = ?"
             );
+            selectStatement.setString(1, tagIdStr);
+
+            final ResultSet resultSet = selectStatement.executeQuery();
 
             IQuestionPersistence questionPersistence = Services.getQuestionPersistence();
 
