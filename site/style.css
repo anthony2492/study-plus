@@ -22,10 +22,10 @@ img {
 }
 
 p {
-	font-size: 16px;
+	font-size: 20px;
 	opacity: .8;
 	line-height: 1.7;
-	margin-bottom: 20px
+	margin: 40px
 }
 
 section {
@@ -101,11 +101,11 @@ p {
 	border: none;
 	margin-left: 20px;
 	margin-top: 20px;
-
 }
 
 #banner-col {
 	padding-left: 20px;
+	margin: auto;
 }
 
 /* feature */
