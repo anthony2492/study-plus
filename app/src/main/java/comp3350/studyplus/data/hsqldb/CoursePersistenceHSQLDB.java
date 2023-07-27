@@ -149,7 +149,7 @@ public class CoursePersistenceHSQLDB implements ICoursePersistence {
     }
 
     private void deleteAllQuestionsByTag(QuestionTag questionTag) {
-        int questionTagId = questionTag.getTagId();
+        String questionTagId = questionTag.getTagId();
         String tagIdStr = ""+questionTagId;
 
         try (final Connection connection = connect()) {
@@ -174,7 +174,7 @@ public class CoursePersistenceHSQLDB implements ICoursePersistence {
             final PreparedStatement deleteStatement = connection.prepareStatement(
                     "DELETE FROM QUESTION_TAGS WHERE TAGID = ?"
             );
-            deleteStatement.setInt(1, questionTagId);
+            deleteStatement.setString(1, questionTagId);
 
             deleteStatement.executeUpdate();
             deleteStatement.close();

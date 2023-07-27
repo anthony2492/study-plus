@@ -119,7 +119,7 @@ public class QuestionPersistenceHSQLDB implements IQuestionPersistence {
 
     @Override
     public QuestionTag addQuestionTag(Question question, QuestionTag questionTag) {
-        int questionTagId = questionTag.getTagId();
+        String questionTagId = questionTag.getTagId();
         String questionId = question.getQuestionId().toString();
 
         try (final Connection connection = connect()) {
@@ -127,7 +127,7 @@ public class QuestionPersistenceHSQLDB implements IQuestionPersistence {
                     "INSERT INTO QUESTION_TAGS VALUES(?, ?)"
             );
             statement.setString(1, questionId);
-            statement.setInt(2, questionTagId);
+            statement.setString(2, questionTagId);
 
             statement.executeUpdate();
             statement.close();
@@ -144,7 +144,7 @@ public class QuestionPersistenceHSQLDB implements IQuestionPersistence {
     @Override
     public List<Question> getQuestionsByTag(QuestionTag targetTag) {
         List<Question> questions = new ArrayList<>();
-        int tagId = targetTag.getTagId();
+        String tagId = targetTag.getTagId();
 
         try (final Connection connection = connect()) {
 
@@ -154,7 +154,7 @@ public class QuestionPersistenceHSQLDB implements IQuestionPersistence {
                             "WHERE TAGID = ?"
             );
 
-            statement.setInt(1, tagId);
+            statement.setString(1, tagId);
 
             ResultSet resultSet = statement.executeQuery();
 
