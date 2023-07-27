@@ -25,7 +25,7 @@ public class DisplayQuestionTextIterator extends ViewModel {
     }
 
     private Question getCurrQuestion() {
-        if(questionList.size() != 0) {
+        if(questionList.size() > 0) {
             return questionList.get(currIndex);
         }
         return null;
@@ -116,5 +116,9 @@ public class DisplayQuestionTextIterator extends ViewModel {
             }
         }
         return -1;
+    }
+
+    public boolean isEmpty() {
+        return questionList.isEmpty();
     }
 }
