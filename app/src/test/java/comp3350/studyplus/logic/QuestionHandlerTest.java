@@ -236,6 +236,85 @@ public class QuestionHandlerTest {
     }
 
     /**
+     * Test the successful updateQuestion method
+     */
+    @Test
+    public void testUpdateQuestion_Success() {
+        System.out.println("Testing updateQuestion - Success");
+
+        List<Question> questionList = handler.getQuestions();
+        String questionId = questionList.get(0).getQuestionId().toString();
+
+        assertNotNull(handler.updateQuestion(questionId, "What is the 3rd planet from the sun?", "Earth"));
+
+        System.out.println("Finished testing updateQuestion - Success");
+    }
+
+    @Test
+    public void testUpdateQuestion_SuccessWithMaxCharacters() {
+        System.out.println("Testing updateQuestion - Success");
+
+        List<Question> questionList = handler.getQuestions();
+        String questionId = questionList.get(0).getQuestionId().toString();
+
+        //exactly 250 characters
+        assertNotNull(handler.updateQuestion(questionId,"1                                                                                                                                                                                                                                                        1",
+                "1                                                                                                                                                                                                                                                        1"));
+
+        System.out.println("Finished testing updateQuestion - Success");
+    }
+
+    /**
+     * Test the failure updateQuestion method
+     */
+    @Test
+    public void testUpdateQuestion_FailureEmptyString() {
+        System.out.println("Testing updateQuestion - Failure (Empty string)");
+
+        List<Question> questionList = handler.getQuestions();
+        String questionId = questionList.get(0).getQuestionId().toString();
+
+        assertNull(handler.updateQuestion(questionId, "", "1"));
+        assertNull(handler.updateQuestion(questionId, "1", ""));
+        assertNull(handler.updateQuestion(questionId, "", ""));
+
+        System.out.println("Finished testing updateQuestion - Failure (Empty string");
+    }
+
+    @Test
+    public void testUpdateQuestion_FailureWhitespace() {
+        System.out.println("Testing updateQuestion - Failure (Whitespace)");
+
+        List<Question> questionList = handler.getQuestions();
+        String questionId = questionList.get(0).getQuestionId().toString();
+
+        assertNull(handler.updateQuestion(questionId, "   ", "1"));
+        assertNull(handler.updateQuestion(questionId, "1", "   "));
+        assertNull(handler.updateQuestion(questionId, "        ", "          "));
+
+        System.out.println("Finished testing updateQuestion - Failure (Whitespace");
+    }
+
+    @Test
+    public void testUpdateQuestion_FailureWithMoreThanMaxCharacters() {
+        System.out.println("Testing UpdateQuestion - Failure (Max Characters)");
+
+        List<Question> questionList = handler.getQuestions();
+        String questionId = questionList.get(0).getQuestionId().toString();
+
+        //some story generated from chatgpt
+        assertNull(handler.updateQuestion(questionId, "1",
+                "Once upon a time, a shy mouse named Mia discovered a hidden treasure map. With courage in her heart, she embarked on a daring adventure, facing fearsome creatures and treacherous paths. In the end, she found the treasure, proving that even the smallest can achieve greatness."));
+        assertNull(handler.updateQuestion(questionId, "Once upon a time, a shy mouse named Mia discovered a hidden treasure map. With courage in her heart, she embarked on a daring adventure, facing fearsome creatures and treacherous paths. In the end, she found the treasure, proving that even the smallest can achieve greatness.",
+                "1"));
+        assertNull(handler.updateQuestion(questionId, "Once upon a time, a shy mouse named Mia discovered a hidden treasure map. With courage in her heart, she embarked on a daring adventure, facing fearsome creatures and treacherous paths. In the end, she found the treasure, proving that even the smallest can achieve greatness.",
+                "1"));
+
+        System.out.println("Finished testing updateQuestion - Failure (Max Characters)");
+    }
+
+
+    /**
      * Inform that the test has finished
      */
     @AfterClass

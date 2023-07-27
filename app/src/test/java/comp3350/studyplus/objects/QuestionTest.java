@@ -28,22 +28,22 @@ public class QuestionTest {
      */
     @Test
     public void testInstantiateQuestion() {
-        UUID questionOneId = UUID.randomUUID();
+        String questionOneId = UUID.randomUUID().toString();
         Question questionOne = new Question(questionOneId, "What is the powerhouse " +
                 "of the cell?", "Mitochondria");
-        UUID questionTwoId = UUID.randomUUID();
+        String questionTwoId = UUID.randomUUID().toString();
         Question questionTwo = new Question(questionTwoId, "", "");
 
         //assertions - regular case
         assertNotNull(questionOne);
-        assertEquals(questionOneId, questionOne.getQuestionId());
+        assertEquals(questionOneId, questionOne.getQuestionId().toString());
         assertEquals("What is the powerhouse of the cell?",
                 questionOne.getQuestion());
         assertEquals("Mitochondria", questionOne.getAnswer());
 
         //assertions - edge case
         assertNotNull(questionTwo);
-        assertEquals(questionTwoId, questionTwo.getQuestionId());
+        assertEquals(questionTwoId, questionTwo.getQuestionId().toString());
         assertEquals("", questionTwo.getQuestion());
         assertEquals("", questionTwo.getAnswer());
 
