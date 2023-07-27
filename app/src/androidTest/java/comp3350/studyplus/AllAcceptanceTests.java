@@ -1,4 +1,4 @@
-package com.studyplus;
+package comp3350.studyplus;
 
 
 import androidx.test.filters.LargeTest;
