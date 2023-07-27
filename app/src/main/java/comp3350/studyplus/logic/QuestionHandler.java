@@ -4,16 +4,17 @@ import comp3350.studyplus.application.Services;
 import comp3350.studyplus.data.IQuestionPersistence;
 import comp3350.studyplus.objects.Course;
 import comp3350.studyplus.objects.Question;
+import comp3350.studyplus.objects.QuestionTag;
 
 import java.util.*;
 
-public class QuestionHandler {
+public class QuestionHandler implements IQuestionHandler {
     private IQuestionPersistence questionPersistence;
     private List<Question> questions;
 
     public QuestionHandler() {
         questionPersistence = Services.getQuestionPersistence();
-        questions = null;
+        questions = getQuestions();
     }
 
     public QuestionHandler(IQuestionPersistence questionPersistence) {
@@ -25,13 +26,22 @@ public class QuestionHandler {
         return questions;
     }
 
-    public boolean createQuestion(String question, String answer) {
+    public Question createQuestion(String question, String answer) {
+        Question newQuestion = null;
         if (validateQuestionInputs(question, answer)) {
-            Question q = new Question(question.trim(), answer.trim());
-            questionPersistence.addQuestion(q);
-            return true;
+            newQuestion = new Question(question.trim(), answer.trim());
+            questionPersistence.addQuestion(newQuestion);
         }
-        return false;
+        return newQuestion;
+    }
+
+    public Question updateQuestion(String questionId, String question, String answer) {
+        Question newQuestion = null;
+        if (validateQuestionInputs(question, answer)) {
+            newQuestion = new Question(questionId, question.trim(), answer.trim());
+            questionPersistence.updateQuestion(newQuestion);
+        }
+        return newQuestion;
     }
 
     public boolean deleteQuestion(int currIndex, int size) {
@@ -40,6 +50,16 @@ public class QuestionHandler {
             return true;
         }
         return false;
+    }
+
+    @Override
+    public List<Question> getQuestionsByTag(QuestionTag questionTag) {
+        return questionPersistence.getQuestionsByTag(questionTag);
+    }
+
+    public QuestionTag addQuestionTag(Question question, QuestionTag questionTag) {
+        QuestionTag newTag = questionPersistence.addQuestionTag(question, questionTag);
+        return newTag;
     }
 
     private boolean validateQuestionInputs(String question, String answer) {
@@ -55,7 +75,11 @@ public class QuestionHandler {
         return s.length() <= 250;
     }
 
-    public List<Question> getCourseQuestions(Course course) {
+    public Question getQuestionByIndex(int index) {
+        if (index >= 0 && index < questions.size()) {
+            return questions.get(index);
+        }
         return null;
     }
+
 }

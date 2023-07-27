@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -12,11 +13,14 @@ import androidx.appcompat.app.AppCompatActivity;
 import comp3350.studyplus.MainActivity;
 import comp3350.studyplus.R;
 import comp3350.studyplus.logic.CourseHandler;
+import comp3350.studyplus.logic.ICourseHandler;
 import comp3350.studyplus.objects.Course;
+import comp3350.studyplus.objects.QuestionTag;
+
 
 public class UpdateCourse extends AppCompatActivity {
 
-    private CourseHandler courseHandler;
+    private ICourseHandler courseHandler;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -28,13 +32,13 @@ public class UpdateCourse extends AppCompatActivity {
 
         Intent intent = getIntent();
 
-        EditText courseId = findViewById(R.id.update_course_id_field);
         EditText courseName = findViewById(R.id.update_course_name_field);
+        TextView title = findViewById(R.id.update_course_title);
 
         String courseIdStr= intent.getStringExtra("courseId");
         String courseNameStr= intent.getStringExtra("courseName");
 
-        courseId.setText(courseIdStr);
+        title.setText("Updating Course: " + courseIdStr);
         courseName.setText(courseNameStr);
 
         Course oldCourse = courseHandler.getCourse(courseIdStr);
@@ -43,12 +47,12 @@ public class UpdateCourse extends AppCompatActivity {
         updateCourseBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                String newCourseId = courseId.getText().toString();
                 String newCourseName = courseName.getText().toString();
+                QuestionTag oldCourseTag = oldCourse.getQuestionTag();
 
-                Course newCourse = courseHandler.createCourse(newCourseId, newCourseName);
+                Course newCourse = courseHandler.createCourse(courseIdStr, newCourseName, oldCourseTag);
                 if (newCourse != null) {
-                    if(!courseHandler.ifOtherCourseIdExists(oldCourse, newCourse)) {
+                    if(!courseHandler.ifNewCourseIdExists(oldCourse, newCourse)) {
                         courseHandler.updateCourse(oldCourse, newCourse);
                         Intent intent = new Intent(getApplicationContext(), MainActivity.class);
                         startActivity(intent);

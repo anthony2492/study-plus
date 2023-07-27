@@ -4,6 +4,7 @@ import java.util.*;
 
 import comp3350.studyplus.objects.Question;
 import comp3350.studyplus.data.IQuestionPersistence;
+import comp3350.studyplus.objects.QuestionTag;
 
 public class QuestionPersistenceStub implements IQuestionPersistence {
     private List<Question> questionList;
@@ -24,7 +25,6 @@ public class QuestionPersistenceStub implements IQuestionPersistence {
         return questionList;
     }
 
-
     @Override
     public Question addQuestion(Question question) {
         int prevSize = questionList.size();
@@ -37,6 +37,10 @@ public class QuestionPersistenceStub implements IQuestionPersistence {
         return question;
     }
 
+    @Override
+    public Question updateQuestion(Question updatedQuestion) {
+        return updatedQuestion;
+    }
 
     @Override
     public void deleteQuestionById(UUID questionId) {
@@ -47,5 +51,13 @@ public class QuestionPersistenceStub implements IQuestionPersistence {
             }
         }
     }
+
+    // need this method due to interface - mocks in unit test
+    @Override
+    public QuestionTag addQuestionTag(Question question, QuestionTag questionTag) { return questionTag; }
+
+    // need this method due to interface - mocks in unit test
+    @Override
+    public List<Question> getQuestionsByTag(QuestionTag targetTag) { return questionList; }
 
 }

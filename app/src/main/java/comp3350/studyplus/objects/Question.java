@@ -6,8 +6,8 @@ public class Question {
     private String answer;
     private UUID questionID;
 
-    public Question(UUID questionId, String newQuestion, String newAns) {
-        this.questionID = questionId;
+    public Question(String questionId, String newQuestion, String newAns) {
+        this.questionID = UUID.fromString(questionId);
         this.question = newQuestion;
         this.answer = newAns;
     }
@@ -29,5 +29,4 @@ public class Question {
     public String getQuestion() {
         return this.question;
     }
-
 }

@@ -28,29 +28,11 @@
         android:visibility="visible"/>
 
     <EditText
-        android:id="@+id/update_course_id_field"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="45dp"
-        android:layout_marginTop="156dp"
-        android:layout_marginEnd="45dp"
-        android:layout_weight="1"
-        android:ems="10"
-        android:hint="@string/content_course_id"
-        android:importantForAutofill="no"
-        android:inputType="text"
-        android:minHeight="48dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        tools:ignore="VisualLintTextFieldSize" />
-
-    <EditText
         android:id="@+id/update_course_name_field"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="45dp"
-        android:layout_marginTop="84dp"
+        android:layout_marginTop="156dp"
         android:layout_marginEnd="45dp"
         android:layout_weight="1"
         android:ems="10"
@@ -60,7 +42,7 @@
         android:minHeight="48dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/update_course_id_field"
+        app:layout_constraintTop_toTopOf="parent"
         tools:ignore="VisualLintTextFieldSize" />
 
     <Button
@@ -74,6 +56,7 @@
         android:layout_marginEnd="48dp"
         android:layout_marginBottom="64dp"
         android:text="@string/button_submit"
+        android:textSize="20sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

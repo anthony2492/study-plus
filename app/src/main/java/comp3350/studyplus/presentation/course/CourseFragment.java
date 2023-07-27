@@ -18,12 +18,13 @@ import java.util.List;
 
 import comp3350.studyplus.databinding.FragmentCourseBinding;
 import comp3350.studyplus.logic.CourseHandler;
+import comp3350.studyplus.logic.ICourseHandler;
 import comp3350.studyplus.objects.Course;
 
 public class CourseFragment extends Fragment {
 
     private FragmentCourseBinding binding;
-    private CourseHandler courseHandler;
+    private ICourseHandler courseHandler;
     private FloatingActionButton addCourseBtn;
 
     public View onCreateView(@NonNull LayoutInflater inflater,
@@ -38,7 +39,7 @@ public class CourseFragment extends Fragment {
         final RecyclerView recyclerViewCourse = binding.courseList;
         CourseAdapter adapter = new CourseAdapter(courses, getContext());
         addCourseBtn = binding.floatingAddCourseBtn;
-        binding.floatingAddCourseBtn.setOnClickListener(new View.OnClickListener() {
+        addCourseBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 Intent intent = new Intent(getContext(), AddCourse.class);

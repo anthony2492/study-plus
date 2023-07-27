@@ -18,13 +18,13 @@ import java.util.List;
 import comp3350.studyplus.MainActivity;
 import comp3350.studyplus.R;
 import comp3350.studyplus.objects.Course;
+import comp3350.studyplus.logic.ICourseHandler;
 import comp3350.studyplus.logic.CourseHandler;
-import comp3350.studyplus.presentation.question.AddQuestionFragment;
-import comp3350.studyplus.presentation.question.DisplayQuestionFragment;
+import comp3350.studyplus.presentation.question.DisplayQuestion;
 
 public class CourseAdapter extends RecyclerView.Adapter<CourseAdapter.ViewHolder> {
 
-    private CourseHandler courseHandler;
+    private ICourseHandler courseHandler;
     private List<Course> courses;
     Context context;
 
@@ -49,7 +49,7 @@ public class CourseAdapter extends RecyclerView.Adapter<CourseAdapter.ViewHolder
                 @Override
                 public void onClick(View view) {
                     int pos = getAdapterPosition();
-                    Intent intent = new Intent(context, SingleCourse.class);
+                    Intent intent = new Intent(context, DisplayQuestion.class);
                     intent.putExtra("courseId" , courses.get(pos).getCourseId());
                     intent.putExtra("courseName" , courses.get(pos).getCourseName());
                     context.startActivity(intent);
@@ -71,8 +71,7 @@ public class CourseAdapter extends RecyclerView.Adapter<CourseAdapter.ViewHolder
                 @Override
                 public void onClick(View view) {
                     int pos = getAdapterPosition();
-                    Course course = new Course((courses.get(pos).getCourseId()), courses.get(pos).getCourseName());
-                    courseHandler.deleteCourse(course);
+                    courseHandler.deleteCourse(courses.get(pos));
                     Intent intent = new Intent(context, MainActivity.class);
                     context.startActivity(intent);
                     Toast.makeText(context, "Course deleted successfully", Toast.LENGTH_SHORT).show();

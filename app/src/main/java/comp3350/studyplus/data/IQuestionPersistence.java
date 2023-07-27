@@ -9,7 +9,11 @@ public interface IQuestionPersistence {
 
     Question addQuestion(Question question);
 
+    Question updateQuestion(Question updateQuestion);
 
     void deleteQuestionById(UUID questionId);
 
+    QuestionTag addQuestionTag(Question question, QuestionTag questionTag);
+
+    List<Question> getQuestionsByTag(QuestionTag targetTag);
 }

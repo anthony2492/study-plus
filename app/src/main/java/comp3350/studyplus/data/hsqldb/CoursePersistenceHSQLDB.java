@@ -1,7 +1,9 @@
 package comp3350.studyplus.data.hsqldb;
 
 import java.util.ArrayList;
+
 import android.util.Log;
+
 import java.util.List;
 
 import java.sql.Connection;
@@ -10,9 +12,13 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.UUID;
 
+import comp3350.studyplus.application.Services;
+import comp3350.studyplus.data.IQuestionPersistence;
 import comp3350.studyplus.objects.Course;
 import comp3350.studyplus.data.ICoursePersistence;
+import comp3350.studyplus.objects.QuestionTag;
 
 public class CoursePersistenceHSQLDB implements ICoursePersistence {
 
@@ -34,6 +40,10 @@ public class CoursePersistenceHSQLDB implements ICoursePersistence {
         String courseName = rs.getString("COURSENAME");
 
         return new Course(courseId, courseName);
+    }
+
+    private String fromResultSetQuestions(final ResultSet rs) throws SQLException {
+        return rs.getString("QUESTIONID");
     }
 
     private void loadCourses() {
@@ -113,7 +123,6 @@ public class CoursePersistenceHSQLDB implements ICoursePersistence {
 
     @Override
     public void deleteCourse(Course currentCourse) {
-
         String courseId = currentCourse.getCourseId();
         try (final Connection connection = connect()) {
             final PreparedStatement statement = connection.prepareStatement(
@@ -124,12 +133,51 @@ public class CoursePersistenceHSQLDB implements ICoursePersistence {
             statement.executeUpdate();
             statement.close();
 
+            deleteAllQuestionsByTag(currentCourse.getQuestionTag());
+
             for (Course course : courseList) {
                 if (course.getCourseId().equals(courseId)) {
                     courseList.remove(course);
                     break;
                 }
             }
+
+        } catch (final SQLException e) {
+            Log.e("Connect SQL", e.getMessage() + e.getSQLState());
+            e.printStackTrace();
+        }
+    }
+
+    private void deleteAllQuestionsByTag(QuestionTag questionTag) {
+        String questionTagId = questionTag.getTagId();
+        String tagIdStr = ""+questionTagId;
+
+        try (final Connection connection = connect()) {
+            final PreparedStatement selectStatement = connection.prepareStatement(
+                    "SELECT * FROM QUESTION_TAGS " +
+                    "WHERE QUESTION_TAGS.TAGID = ?"
+            );
+            selectStatement.setString(1, tagIdStr);
+
+            final ResultSet resultSet = selectStatement.executeQuery();
+
+            IQuestionPersistence questionPersistence = Services.getQuestionPersistence();
+
+            while (resultSet.next()) {
+                final String questionId = fromResultSetQuestions(resultSet);
+                // get the Question DB to delete the question so it updates its own list
+                questionPersistence.deleteQuestionById(UUID.fromString(questionId));
+            }
+            resultSet.close();
+            selectStatement.close();
+
+            final PreparedStatement deleteStatement = connection.prepareStatement(
+                    "DELETE FROM QUESTION_TAGS WHERE TAGID = ?"
+            );
+            deleteStatement.setString(1, questionTagId);
+
+            deleteStatement.executeUpdate();
+            deleteStatement.close();
 
         } catch (final SQLException e) {
             Log.e("Connect SQL", e.getMessage() + e.getSQLState());

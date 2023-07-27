@@ -23,15 +23,6 @@
         </activity>
 
         <activity
-            android:name=".presentation.course.SingleCourse"
-            android:exported="false">
-            <intent-filter>
-                <action android:name="android.intent.action.updateCourse" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-        </activity>
-
-        <activity
             android:name=".presentation.course.UpdateCourse"
             android:exported="false">
             <intent-filter>
@@ -48,5 +39,42 @@
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".presentation.question.DisplayQuestion"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.DisplayQuestion" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".presentation.question.UpdateQuestion"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.updateQuestion" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".presentation.question.AddQuestion"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.addQuestion" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".presentation.quiz_game.QuizGame"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.addQuestion" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
     </application>
 </manifest>
