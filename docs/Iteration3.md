@@ -21,7 +21,8 @@ tests for our application.
 - Display Menu Before Quiz
 
 ## User Stories in Progress:
-- *None*
+- Add Quiz
+- Delete Quiz
 
 ### Architecture Document
 We updated our [Architecture](Architecture.md) document.
