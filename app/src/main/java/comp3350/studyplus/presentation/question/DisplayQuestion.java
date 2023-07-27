@@ -98,7 +98,7 @@ public class DisplayQuestion extends AppCompatActivity {
                     startActivity(intent);
                 }
                 else {
-                    Toast.makeText(getApplicationContext(), "No Cue Cards to Edit!", Toast.LENGTH_LONG).show();
+                    Toast.makeText(DisplayQuestion.this, "No Cue Cards to Edit!", Toast.LENGTH_LONG).show();
                 }
 
             }
