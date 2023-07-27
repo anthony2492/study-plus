@@ -9,7 +9,9 @@ import org.junit.runners.Suite;
 @LargeTest
 @RunWith(Suite.class)
 @Suite.SuiteClasses({
-        StudyPlusTest.class
+        QuizTest.class,
+        QuestionsTest.class,
+        CoursesTest.class
 })
 
 public class AllAcceptanceTests {

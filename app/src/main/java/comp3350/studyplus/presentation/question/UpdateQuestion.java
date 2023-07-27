@@ -10,6 +10,7 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import comp3350.studyplus.MainActivity;
 import comp3350.studyplus.R;
 import comp3350.studyplus.logic.IQuestionHandler;
 import comp3350.studyplus.logic.QuestionHandler;
@@ -34,6 +35,7 @@ public class UpdateQuestion extends AppCompatActivity {
         EditText answer = findViewById(R.id.update_answer_field);
 
         String courseId = intent.getStringExtra("courseId");
+        String courseName = intent.getStringExtra("courseName");
         String questionStr = intent.getStringExtra("question");
         String answerStr = intent.getStringExtra("answer");
         String questionId = intent.getStringExtra("questionId");
@@ -52,8 +54,10 @@ public class UpdateQuestion extends AppCompatActivity {
                 Question updatedQuestion = handler.updateQuestion(questionId, newQuestionStr, newAnswerStr);
                 if (updatedQuestion != null) {
                     Toast.makeText(getApplicationContext(), "Question updated", Toast.LENGTH_SHORT).show();
+                    System.out.println("FdfdsFSDFDS");
                     Intent intent = new Intent(getApplicationContext(), DisplayQuestion.class);
-                    intent.putExtra("courseId", courseId);
+                    intent.putExtra("courseId" , courseId);
+                    intent.putExtra("courseName" , courseName);
                     startActivity(intent);
                 } else {
                     Toast.makeText(getApplicationContext(), "New question cannot be updated. \nBoth fields must contain text and have 250 characters or less.", Toast.LENGTH_SHORT).show();
