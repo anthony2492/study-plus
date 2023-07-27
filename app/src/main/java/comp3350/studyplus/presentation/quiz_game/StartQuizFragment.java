@@ -56,8 +56,13 @@ public class StartQuizFragment extends Fragment {
                     intent.putExtra("totalQuestionsSelected" , totalQuestionsSelected);
                     startActivity(intent);
                 } else if (questionHandler.getQuestionByIndex(totalQuestionsSelected-1) == null) {
-                    Toast.makeText(getContext(), "Max " + questionHandler.getQuestions().size() + " Questions Allowed"
-                            , Toast.LENGTH_SHORT).show();
+                    if(questionHandler.getQuestions().size() == 0) {
+                        Toast.makeText(getContext(), "Add Some Questions!", Toast.LENGTH_SHORT).show();
+                    }
+                    else {
+                        Toast.makeText(getContext(), "Max " + questionHandler.getQuestions().size() + " Questions Allowed"
+                                , Toast.LENGTH_SHORT).show();
+                    }
                 } else if (secondPerQuestion <= 0) {
                     Toast.makeText(getContext(), "Choose Positive Time.",Toast.LENGTH_SHORT).show();
                 }
