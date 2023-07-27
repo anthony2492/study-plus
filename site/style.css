@@ -69,9 +69,6 @@ section.bg-secondary {
 	color: white !important;
 }
 
-
-
-
 /* banner */
 #banner-container {
 	background-color: #5f3096;
@@ -92,6 +89,7 @@ section.bg-secondary {
 
 #banner-row h3,
 p {
+
 	padding-left: 20px;
 	padding-top: 20px;
 	text-align: center;
@@ -114,17 +112,12 @@ p {
 #features {
 	padding-top: 80px;
 	padding-bottom: 80px;
-
-
-
 }
 
 
 #features h1 {
 	padding-bottom: 70px;
 }
-
-
 
 #feature-row h3,
 p {
@@ -168,28 +161,28 @@ p {
 }
 
 
-/* postmordem */
-#postmordem {
+/* postmortem */
+#postmortem {
 	padding-top: 60px;
 	padding-bottom: 60px;
 }
 
-#postmordem h1 {
+#postmortem h1 {
 	padding-bottom: 70px;
 }
 
-#postmordem-row h3,
+#postmortem-row h3,
 p {
 	padding-left: 20px;
 	padding-top: 20px;
 	text-align: center;
 }
 
-#postmordem-col2 ul {
+#postmortem-col2 ul {
 	padding-top: 90px;
 }
 
-#postmordem-col2 ul li {
+#postmortem-col2 ul li {
 	padding-top: 15px;
 }
 
