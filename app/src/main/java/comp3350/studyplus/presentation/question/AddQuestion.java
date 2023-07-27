@@ -38,6 +38,7 @@ public class AddQuestion extends AppCompatActivity {
         courseHandler = new CourseHandler();
 
         String courseId = intent.getStringExtra("courseId");
+        String courseName = intent.getStringExtra("courseName");
         QuestionTag courseTag = courseHandler.getCourse(courseId).getQuestionTag();
 
         // get the fields and button ready
@@ -61,7 +62,8 @@ public class AddQuestion extends AppCompatActivity {
                 if (newQuestion != null) {
                     questionHandler.addQuestionTag(newQuestion, courseTag);
                     Intent intent = new Intent(getApplicationContext(), DisplayQuestion.class);
-                    intent.putExtra("courseId", courseId);
+                    intent.putExtra("courseId" , courseId);
+                    intent.putExtra("courseName" , courseName);
                     startActivity(intent);
                     Toast.makeText(getApplicationContext(), "New question added.", Toast.LENGTH_SHORT).show();
                 } else {
