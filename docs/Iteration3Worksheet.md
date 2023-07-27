@@ -39,8 +39,6 @@ TODO
 
 
 ## Velocity/teamwork
-Did your estimates get better or worse through the course? Show some evidence of the estimates/actual from tasks.
-
-Our iteration 1 time estimates were a lot higher than the actual time spent. Compared to iteration 2, we found that we were able to better estimate how much time was spent on our development tasks. This was due to having a better idea of our architecture laid out.
+Our iteration 1 time estimates were a lot higher than the actual time spent. Compared to iteration 2, we found that we were able to better estimate how much time was spent on our development tasks as the difference between estimate and actual hours was smaller. Iteration 1 had some [blockers](https://code.cs.umanitoba.ca/3350-summer2023/teameleven-11/-/merge_requests/10) where we needed some basic ground work for others to get started that took a lot longer than expected to set up. As we began to build the program, the architecture of the application began to come together we were able to leverage what we learned in the earlier iterations and were able to estimate how long a task would take better.
 
 ![TeamVelocity](./TeamVelocity.png)
