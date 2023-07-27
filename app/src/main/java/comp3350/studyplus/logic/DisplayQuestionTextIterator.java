@@ -3,6 +3,7 @@ package comp3350.studyplus.logic;
 import androidx.lifecycle.ViewModel;
 
 import java.util.List;
+import java.util.UUID;
 
 import comp3350.studyplus.objects.Question;
 import comp3350.studyplus.objects.QuestionTag;
@@ -35,12 +36,8 @@ public class DisplayQuestionTextIterator extends ViewModel {
         return getCurrQuestion().getAnswer();
     }
 
-    public int getCurrIndex(){
-        return currIndex;
-    }
-
-    public int getNumQuestions() {
-        return questionList.size();
+    public UUID getCurrQuestionId() {
+        return getCurrQuestion().getQuestionId();
     }
 
     public String flipDisplay(){
