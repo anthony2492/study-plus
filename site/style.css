@@ -133,6 +133,12 @@ p {
 	padding-left: 30px;
 }
 
+#features-col4 {
+  margin: auto;
+  width: 50%;
+  padding: 10px;
+}
+
 /* vision */
 
 #vision {
