@@ -24,15 +24,26 @@ public class DisplayQuestionTextIterator extends ViewModel {
     }
 
     private Question getCurrQuestion() {
-        return questionList.get(currIndex);
+        if(questionList.size() != 0) {
+            return questionList.get(currIndex);
+        }
+        return null;
     }
 
     public String getCurrQuestionStr() {
-        return getCurrQuestion().getQuestion();
+        Question currQuestion = getCurrQuestion();
+        if(currQuestion != null) {
+            return currQuestion.getQuestion();
+        }
+        return null;
     }
 
     public String getCurrAnswerStr() {
-        return getCurrQuestion().getAnswer();
+        Question currQuestion = getCurrQuestion();
+        if(currQuestion != null) {
+            return currQuestion.getAnswer();
+        }
+        return null;
     }
 
     public int getCurrIndex(){
@@ -95,7 +106,18 @@ public class DisplayQuestionTextIterator extends ViewModel {
     }
 
     public boolean deleteCurrentQuestion() {
-        boolean result = questionHandler.deleteQuestion(currIndex, questionList.size());
-        return result;
+        if(questionList.size() > 0) {
+            return questionHandler.deleteQuestion(indexToQuestionListIndex(currIndex), questionList.size());
+        }
+        return false;
+    }
+    public int indexToQuestionListIndex(int index) {
+        List<Question> allQuestions = questionHandler.getQuestions();
+        for(int i = 0; i < allQuestions.size(); i ++) {
+            if(questionList.get(index).getQuestionId().equals(allQuestions.get(i).getQuestionId())) {
+                return i;
+            }
+        }
+        return -1;
     }
 }
