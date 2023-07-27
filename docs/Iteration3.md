@@ -8,6 +8,8 @@ to take on extra features and focus on finishing up and improving any outstandin
 spent a lot of time cleaning up some of our technical debt, writing unit, integration, and acceptance
 tests for our application.
 
+NOTE: DisplayQuestionTextIterator is a class that supports the UI of our cue card system. It has logic to iterate through the question list. It is untestable as it's only purpose is to support the UI layer and act as a getter.
+
 ## Features Finished:
 - Question Organization
 
