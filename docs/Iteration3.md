@@ -10,11 +10,9 @@ tests for our application.
 
 ## Features Finished:
 - Question Organization
-- Timer
-- Quiz Game
 
 ## Features in Progress:
-- *None*
+- Quiz Game
 
 ## User Stories Finished:
 - Edit Question
