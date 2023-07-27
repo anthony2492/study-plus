@@ -19,7 +19,7 @@ INSERT INTO QUESTIONS VALUES('1bee60f1-9d45-46e9-a25a-eaa7087fc2de', 'How many b
 INSERT INTO QUESTIONS VALUES('97041d8c-800a-4bc2-9c35-3bd54fd25962', 'Sound travels faster in air than in water: true or false?', 'false')
 INSERT INTO QUESTIONS VALUES('7b9a9972-697c-46dc-8ff0-745c98029230', 'What is the rarest blood type in humans?', 'AB Negative')
 INSERT INTO QUESTIONS VALUES('9c2b9a1d-d6c1-418a-89e3-44f8282bf4bf', 'How many states of matter are there?', '4')
-INSERT INTO QUESTIONS VALUES('34d896c6-f052-4412-9b52-de3a1cf2bac2', "Which is the main gas that makes up the Earth's atmosphere?", 'Nitrogen')
+INSERT INTO QUESTIONS VALUES('34d896c6-f052-4412-9b52-de3a1cf2bac2', "Which is the main gas that makes up the atmosphere of Earth?", 'Nitrogen')
 INSERT INTO QUESTIONS VALUES('e17d065f-3147-4bdc-8ad0-2cf2290b6592', 'What was the first vaccine to be developed against a contagious disease?', 'smallpox vaccine')
 INSERT INTO QUESTIONS VALUES('01ad1a89-bb98-400a-a0e8-ef63ca66af9e', 'What is the biggest planet in our solar system?', 'Jupiter')
 INSERT INTO QUESTIONS VALUES('75401320-f275-4c60-b117-dff923ac0a83', '7 x 7', '49')
