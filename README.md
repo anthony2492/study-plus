@@ -7,13 +7,11 @@ The purpose of StudyPlus is to be engaging and enjoyable for students and self-l
 ## Running StudyPlus
 
 To run our app, download the Iteration3.apk file link:
+
 Then simply install the app on your android device
 
-Please follow the link below to view how StudyPlus works:
-
-
 ## Website
-- [Website](/site/index.html)
+- [Website](TODO)
 
 ## Vision Statement
 - Our [Vision Statement](/docs/VisionStatement.md).
@@ -28,7 +26,7 @@ Please follow the link below to view how StudyPlus works:
 - [Iteration 3 Worksheet](/docs/Iteration3Worksheet.md)
 
 ## Project Retrospective
-- [Retrospective](/docs/RETROSPECTIVE.md)
+- [Retrospective](/docs/Retrospective.md)
 
 ## Architecture
 - Our current [Architecture](/docs/Architecture.md) diagram.
