@@ -50,12 +50,12 @@ public class StartQuizFragment extends Fragment {
                     secondPerQuestion = Integer.parseInt(inputTimePerQuestion.getText().toString());
                 }
 
-                if(secondPerQuestion > 0 && totalQuestionsSelected > 0 && questionHandler.getQuestionByIndex(totalQuestionsSelected) != null) {
+                if(secondPerQuestion > 0 && totalQuestionsSelected > 0 && questionHandler.getQuestionByIndex(totalQuestionsSelected-1) != null) {
                     Intent intent = new Intent(getContext(), QuizGame.class);
                     intent.putExtra("secondPerQuestion" , secondPerQuestion);
                     intent.putExtra("totalQuestionsSelected" , totalQuestionsSelected);
                     startActivity(intent);
-                } else if (questionHandler.getQuestionByIndex(totalQuestionsSelected) == null) {
+                } else if (questionHandler.getQuestionByIndex(totalQuestionsSelected-1) == null) {
                     Toast.makeText(getContext(), "Max " + questionHandler.getQuestions().size() + " Questions Allowed"
                             , Toast.LENGTH_SHORT).show();
                 } else if (secondPerQuestion <= 0) {
