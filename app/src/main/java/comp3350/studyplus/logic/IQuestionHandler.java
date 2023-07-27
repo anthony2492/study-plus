@@ -17,4 +17,5 @@ public interface IQuestionHandler {
     public QuestionTag addQuestionTag(Question question, QuestionTag questionTag);
 
     List<Question> getQuestionsByTag(QuestionTag questionTag);
+    public Question getQuestionByIndex(int index);
 }

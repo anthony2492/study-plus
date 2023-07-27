@@ -11,8 +11,8 @@ import comp3350.studyplus.objects.Question;
 import comp3350.studyplus.objects.QuestionTag;
 
 public class TestUtil {
-    private QuestionHandler questionHandler;
-    private CourseHandler courseHandler;
+    private IQuestionHandler questionHandler;
+    private ICourseHandler courseHandler;
 
 
     public TestUtil(){
@@ -89,5 +89,4 @@ public class TestUtil {
         }
         return 0;
     }
-
 }

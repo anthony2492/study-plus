@@ -99,6 +99,7 @@ public class StudyPlusTest {
             }
         }
 
+        //Revert back
         testUtil.deleteQuestion(testQuestion, testAnswer);
 
     }
@@ -123,9 +124,6 @@ public class StudyPlusTest {
         onView(withId(R.id.button_question_update)).perform(click());
 
         //Checks if Edited Question shows
-        onView(withId(R.id.nav_courses)).perform(click());
-        onView(ViewMatchers.withId(R.id.course_list))
-                .perform(RecyclerViewActions.actionOnItemAtPosition(index, click()));
         int questionIndex = testUtil.getQuestionIndexFromCourse(new Question(testQuestion, testAnswer), currCourse);
         List<Question> courseQuestion = testUtil.getQuestionsByTag(currCourse.getQuestionTag());
         for(int i = 0; i < courseQuestion.size(); i++) {
@@ -140,6 +138,7 @@ public class StudyPlusTest {
             }
         }
 
+        //Revert back
         testUtil.deleteQuestion(testQuestion, testAnswer);
         testUtil.insertQuestion(oldQuestion.getQuestion(), oldQuestion.getAnswer(), currCourse);
     }
@@ -156,8 +155,6 @@ public class StudyPlusTest {
                 .perform(RecyclerViewActions.actionOnItemAtPosition(index, click()));
         onView(withId(R.id.delete_btn)).perform(click());
         onView(withText("YES")).inRoot(isDialog()).check(matches(isDisplayed())).perform(click());
-        onView(ViewMatchers.withId(R.id.course_list))
-                .perform(RecyclerViewActions.actionOnItemAtPosition(index, click()));
 
         //Goes through all ensuring its deleted
         List<Question> courseQuestion = testUtil.getQuestionsByTag(currCourse.getQuestionTag());
@@ -168,6 +165,7 @@ public class StudyPlusTest {
             onView(withId(R.id.next_btn)).perform(click());
         }
 
+        //Revert back
         testUtil.insertQuestion(deleteQuestion.getQuestion(), deleteQuestion.getAnswer(), currCourse);
     }
 
@@ -229,6 +227,8 @@ public class StudyPlusTest {
         onView(ViewMatchers.withId(R.id.course_list))
                 .perform(RecyclerViewActions.actionOnItemAtPosition(testUtil.getIndexByCourseCode(courseCode), click()));
         onView(withId(R.id.title_course)).check(matches(withText(courseName)));
+
+        //Revert back
         testUtil.deleteCourse(courseCode);
     }
 
@@ -267,6 +267,8 @@ public class StudyPlusTest {
         onView(withId(R.id.title_course)).check(matches(withText(courseName)));
 
         Course newCourse = testUtil.getCourseByPos(0);
+
+        //Revert back
         testUtil.updateCourse(newCourse, oldCourse);
     }
 
@@ -283,45 +285,51 @@ public class StudyPlusTest {
         }
     }
 
-//    @Test
-//    public void testDeleteCourses() {
-//
-//        //Deletes the course
-//        int courseIndex = testUtil.totalCourse()-1;
-//        Course deletedCourse = testUtil.getCourseByPos(courseIndex);
-//        onView(withId(R.id.nav_courses)).perform(click());
-//        onView(ViewMatchers.withId(R.id.course_list))
-//                .perform(RecyclerViewActions.actionOnItemAtPosition(courseIndex,new ViewAction() {
-//                    @Override
-//                    public Matcher<View> getConstraints() {
-//                        return null;
-//                    }
-//                    @Override
-//                    public String getDescription() {
-//                        return "";
-//                    }
-//                    @Override
-//                    public void perform(UiController uiController, View view) {
-//                        view.findViewById(R.id.delete_course_btn).performClick();
-//                    }}));
-//
-//        //Checks all course ensuring its deleted
-//        for(int i = 0; i < testUtil.totalCourse(); i ++) {
-//            onView(ViewMatchers.withId(R.id.course_list))
-//                    .perform(RecyclerViewActions.actionOnItemAtPosition(i,new ViewAction() {
-//                        @Override
-//                        public Matcher<View> getConstraints() {
-//                            return null;
-//                        }
-//                        @Override
-//                        public String getDescription() {
-//                            return "";
-//                        }
-//                        @Override
-//                        public void perform(UiController uiController, View view) {
-//                            Assert.assertFalse(view.findViewById(R.id.course_list_item_name).equals(deletedCourse.getCourseId()));
-//                        }}));
-//        }
-//        testUtil.addCourse(deletedCourse);
-//    }
+    @Test
+    public void testDeleteCourses() {
+
+        //Deletes the course
+        int courseIndex = testUtil.totalCourse()-1;
+        Course deletedCourse = testUtil.getCourseByPos(courseIndex);
+        List<Question> deletedQuestion = testUtil.getQuestionsByTag(deletedCourse.getQuestionTag());
+        onView(withId(R.id.nav_courses)).perform(click());
+        onView(ViewMatchers.withId(R.id.course_list))
+                .perform(RecyclerViewActions.actionOnItemAtPosition(courseIndex,new ViewAction() {
+                    @Override
+                    public Matcher<View> getConstraints() {
+                        return null;
+                    }
+                    @Override
+                    public String getDescription() {
+                        return "";
+                    }
+                    @Override
+                    public void perform(UiController uiController, View view) {
+                        view.findViewById(R.id.delete_course_btn).performClick();
+                    }}));
+
+        //Checks all course ensuring its deleted
+        for(int i = 0; i < testUtil.totalCourse(); i ++) {
+            onView(ViewMatchers.withId(R.id.course_list))
+                    .perform(RecyclerViewActions.actionOnItemAtPosition(i,new ViewAction() {
+                        @Override
+                        public Matcher<View> getConstraints() {
+                            return null;
+                        }
+                        @Override
+                        public String getDescription() {
+                            return "";
+                        }
+                        @Override
+                        public void perform(UiController uiController, View view) {
+                            Assert.assertFalse(view.findViewById(R.id.course_list_item_name).equals(deletedCourse.getCourseId()));
+                        }}));
+        }
+
+        //Revert back
+        testUtil.addCourse(deletedCourse);
+        for(int i = 0; i < deletedQuestion.size(); i++) {
+            testUtil.insertQuestion(deletedQuestion.get(i).getQuestion(), deletedQuestion.get(i).getAnswer(), deletedCourse);
+        }
+    }
 }

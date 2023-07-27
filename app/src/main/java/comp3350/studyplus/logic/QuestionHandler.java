@@ -66,4 +66,11 @@ public class QuestionHandler implements IQuestionHandler {
         return s.length() <= 250;
     }
 
+    public Question getQuestionByIndex(int index) {
+        if (index >= 0 && index < questions.size()) {
+            return questions.get(index);
+        }
+        return null;
+    }
+
 }

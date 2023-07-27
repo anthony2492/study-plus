@@ -4,6 +4,7 @@ import android.app.AlertDialog;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.media.Image;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -38,13 +39,14 @@ public class DisplayQuestion extends AppCompatActivity {
         courseHandler = new CourseHandler();
 
         String courseId = intent.getStringExtra("courseId");
+        String courseName = intent.getStringExtra("courseName");
 
         QuestionTag courseTag = courseHandler.getCourse(courseId).getQuestionTag();
 
         DisplayQuestionTextIterator displayQuestionTextIterator = new DisplayQuestionTextIterator(courseTag);
 
         final TextView courseView = findViewById(R.id.title_course);
-        courseView.setText(courseHandler.getCourse(courseId).getCourseName());
+        courseView.setText(courseName);
 
         final TextView questionView = findViewById(R.id.cue_card_text);
 
@@ -53,6 +55,7 @@ public class DisplayQuestion extends AppCompatActivity {
         Button flipBtn = (Button)findViewById(R.id.flip_btn);
         Button nextBtn = (Button)findViewById(R.id.next_btn);
         Button backBtn = (Button)findViewById(R.id.back_btn);
+        ImageButton backToCourse = (ImageButton)findViewById(R.id.back_to_courses);
         FloatingActionButton addQuestionBtn = (FloatingActionButton)findViewById(R.id.add_question_btn);
         ImageButton deleteBtn = (ImageButton)findViewById(R.id.delete_btn);
         ImageButton updateBtn = (ImageButton)findViewById(R.id.update_btn);
@@ -81,14 +84,25 @@ public class DisplayQuestion extends AppCompatActivity {
         updateBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(getApplicationContext() , UpdateQuestion.class);
-                intent.putExtra("question" , displayQuestionTextIterator.getCurrQuestionStr());
-                intent.putExtra("answer" , displayQuestionTextIterator.getCurrAnswerStr());
-                intent.putExtra("currIndex",  displayQuestionTextIterator.indexToQuestionListIndex(displayQuestionTextIterator.getCurrIndex()));
-                intent.putExtra("size", displayQuestionTextIterator.getNumQuestions());
-                intent.putExtra("tagId", courseTag.getTagId());
-                intent.putExtra("tagName", courseTag.getTagName());
-                startActivity(intent);
+
+                String currQuestion = displayQuestionTextIterator.getCurrQuestionStr();
+                String currAnswer = displayQuestionTextIterator.getCurrAnswerStr();
+                if(currAnswer != null && currQuestion != null) {
+                    Intent intent = new Intent(getApplicationContext() , UpdateQuestion.class);
+                    intent.putExtra("question" , currQuestion);
+                    intent.putExtra("answer" , currAnswer);
+                    intent.putExtra("currIndex",  displayQuestionTextIterator.indexToQuestionListIndex(displayQuestionTextIterator.getCurrIndex()));
+                    intent.putExtra("size", displayQuestionTextIterator.getNumQuestions());
+                    intent.putExtra("tagId", courseTag.getTagId());
+                    intent.putExtra("tagName", courseTag.getTagName());
+                    intent.putExtra("courseId" , courseId);
+                    intent.putExtra("courseName" , courseName);
+                    startActivity(intent);
+                }
+                else {
+                    Toast.makeText(DisplayQuestion.this, "No Cue Cards to Edit!", Toast.LENGTH_LONG).show();
+                }
+
             }
         });
 
@@ -111,8 +125,9 @@ public class DisplayQuestion extends AppCompatActivity {
                         if (!displayQuestionTextIterator.deleteCurrentQuestion()) {
                             Toast.makeText(DisplayQuestion.this, "No Cue Cards to Delete!", Toast.LENGTH_LONG).show();
                         }
-                        //questionView.setText(displayQuestionTextIterator.getPrevQuestion());
-                        Intent intent = new Intent(getApplicationContext(), MainActivity.class);
+                        Intent intent = new Intent(getApplicationContext(), DisplayQuestion.class);
+                        intent.putExtra("courseId" , courseId);
+                        intent.putExtra("courseName" , courseName);
                         startActivity(intent);
                     }
                 });
@@ -125,6 +140,14 @@ public class DisplayQuestion extends AppCompatActivity {
             public void onClick(View view) {
                 Intent intent = new Intent(getApplicationContext(), AddQuestion.class);
                 intent.putExtra("courseId", courseId);
+                startActivity(intent);
+            }
+        });
+
+        backToCourse.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view){
+                Intent intent = new Intent(getApplicationContext(), MainActivity.class);
                 startActivity(intent);
             }
         });

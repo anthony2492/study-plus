@@ -41,6 +41,8 @@ public class UpdateQuestion extends AppCompatActivity {
         int size = intent.getIntExtra("size", -1);
         int tagId = intent.getIntExtra("tagId", -1);
         String tagName = intent.getStringExtra("tagName");
+        String courseId = intent.getStringExtra("courseId");
+        String courseName = intent.getStringExtra("courseName");
 
         question.setText(questionStr);
         answer.setText(answerStr);
@@ -62,7 +64,9 @@ public class UpdateQuestion extends AppCompatActivity {
                     else {
                         Toast.makeText(getApplicationContext(), "There was an issue updating your question. Please try again later.", Toast.LENGTH_SHORT).show();
                      }
-                    Intent intent = new Intent(getApplicationContext(), MainActivity.class);
+                    Intent intent = new Intent(getApplicationContext(), DisplayQuestion.class);
+                    intent.putExtra("courseId" , courseId);
+                    intent.putExtra("courseName" , courseName);
                     startActivity(intent);
                 } else {
                     Toast.makeText(getApplicationContext(), "New question cannot be updated. \nBoth fields must contain text and have 250 characters or less.", Toast.LENGTH_SHORT).show();

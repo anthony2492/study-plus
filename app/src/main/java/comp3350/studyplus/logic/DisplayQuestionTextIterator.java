@@ -24,15 +24,26 @@ public class DisplayQuestionTextIterator extends ViewModel {
     }
 
     private Question getCurrQuestion() {
-        return questionList.get(currIndex);
+        if(questionList.size() != 0) {
+            return questionList.get(currIndex);
+        }
+        return null;
     }
 
     public String getCurrQuestionStr() {
-        return getCurrQuestion().getQuestion();
+        Question currQuestion = getCurrQuestion();
+        if(currQuestion != null) {
+            return currQuestion.getQuestion();
+        }
+        return null;
     }
 
     public String getCurrAnswerStr() {
-        return getCurrQuestion().getAnswer();
+        Question currQuestion = getCurrQuestion();
+        if(currQuestion != null) {
+            return currQuestion.getAnswer();
+        }
+        return null;
     }
 
     public int getCurrIndex(){
