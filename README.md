@@ -11,7 +11,7 @@ To run our app, download the Iteration3.apk file link:
 Then simply install the app on your android device
 
 ## Website
-- [Website](TODO)
+- [Website](/site/index.html)
 
 ## Vision Statement
 - Our [Vision Statement](/docs/VisionStatement.md).
