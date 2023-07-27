@@ -71,8 +71,7 @@ public class CourseAdapter extends RecyclerView.Adapter<CourseAdapter.ViewHolder
                 @Override
                 public void onClick(View view) {
                     int pos = getAdapterPosition();
-                    Course course = new Course((courses.get(pos).getCourseId()), courses.get(pos).getCourseName());
-                    courseHandler.deleteCourse(course);
+                    courseHandler.deleteCourse(courses.get(pos));
                     Intent intent = new Intent(context, MainActivity.class);
                     context.startActivity(intent);
                     Toast.makeText(context, "Course deleted successfully", Toast.LENGTH_SHORT).show();

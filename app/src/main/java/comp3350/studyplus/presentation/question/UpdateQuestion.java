@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -28,14 +29,16 @@ public class UpdateQuestion extends AppCompatActivity {
 
         Intent intent = getIntent();
 
+        TextView title = findViewById(R.id.text_update_question);
         EditText question = findViewById(R.id.update_question_field);
         EditText answer = findViewById(R.id.update_answer_field);
 
+        String courseId = intent.getStringExtra("courseId");
         String questionStr = intent.getStringExtra("question");
         String answerStr = intent.getStringExtra("answer");
-        int currIndex = intent.getIntExtra("currIndex", -1);
-        int size = intent.getIntExtra("size", -1);
+        String questionId = intent.getStringExtra("questionId");
 
+        title.setText("Update Question in " + courseId);
         question.setText(questionStr);
         answer.setText(answerStr);
 
@@ -43,19 +46,14 @@ public class UpdateQuestion extends AppCompatActivity {
         updateBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                String newQuestion = question.getText().toString();
-                String newAnswer = answer.getText().toString();
+                String newQuestionStr = question.getText().toString();
+                String newAnswerStr = answer.getText().toString();
 
-                Question updated = handler.createQuestion(newQuestion, newAnswer);
-                if (updated != null) {
-                    boolean deleted = handler.deleteQuestion(currIndex, size + 1);
-                    if(deleted) {
-                        Toast.makeText(getApplicationContext(), "Question updated", Toast.LENGTH_SHORT).show();
-                    }
-                    else {
-                        Toast.makeText(getApplicationContext(), "There was an issue updating your question. Please try again later.", Toast.LENGTH_SHORT).show();
-                     }
+                Question updatedQuestion = handler.updateQuestion(questionId, newQuestionStr, newAnswerStr);
+                if (updatedQuestion != null) {
+                    Toast.makeText(getApplicationContext(), "Question updated", Toast.LENGTH_SHORT).show();
                     Intent intent = new Intent(getApplicationContext(), DisplayQuestion.class);
+                    intent.putExtra("courseId", courseId);
                     startActivity(intent);
                 } else {
                     Toast.makeText(getApplicationContext(), "New question cannot be updated. \nBoth fields must contain text and have 250 characters or less.", Toast.LENGTH_SHORT).show();

@@ -12,9 +12,12 @@ public interface IQuestionHandler {
 
     Question createQuestion(String question, String answer);
 
+    Question updateQuestion(String questionId, String question, String answer);
+
     boolean deleteQuestion(int currIndex, int size);
 
     public QuestionTag addQuestionTag(Question question, QuestionTag questionTag);
 
     List<Question> getQuestionsByTag(QuestionTag questionTag);
+    public Question getQuestionByIndex(int index);
 }

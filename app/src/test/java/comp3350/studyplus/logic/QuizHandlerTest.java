@@ -19,7 +19,7 @@ import comp3350.studyplus.data.stubs.QuestionPersistenceStub;
 import comp3350.studyplus.objects.Question;
 
 public class QuizHandlerTest {
-    public static QuizHandler quizHandler;
+    public static IQuizHandler quizHandler;
 
     @BeforeClass
     public static void start() {
@@ -32,7 +32,7 @@ public class QuizHandlerTest {
         questionList.add(new Question("Question1", "Answer1"));
         questionList.add(new Question("Question2", "Answer2"));
         questionList.add(new Question("Question3", "Answer3"));
-        quizHandler = new QuizHandler(questionList);
+        quizHandler = new QuizHandler(questionList, 3);
     }
 
     @Test

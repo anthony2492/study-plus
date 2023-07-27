@@ -38,6 +38,11 @@ public class QuestionPersistenceStub implements IQuestionPersistence {
     }
 
     @Override
+    public Question updateQuestion(Question updatedQuestion) {
+        return updatedQuestion;
+    }
+
+    @Override
     public void deleteQuestionById(UUID questionId) {
         for (int i = 0; i < questionList.size(); i ++) {
             if (questionList.get(i).getQuestionId().equals(questionId)) {
@@ -47,14 +52,12 @@ public class QuestionPersistenceStub implements IQuestionPersistence {
         }
     }
 
+    // need this method due to interface - mocks in unit test
     @Override
-    public QuestionTag addQuestionTag(Question question, QuestionTag questionTag) {
-        return questionTag;
-    }
+    public QuestionTag addQuestionTag(Question question, QuestionTag questionTag) { return questionTag; }
 
+    // need this method due to interface - mocks in unit test
     @Override
-    public List<Question> getQuestionsByTag(QuestionTag targetTag) {
-        return questionList;
-    }
+    public List<Question> getQuestionsByTag(QuestionTag targetTag) { return questionList; }
 
 }
