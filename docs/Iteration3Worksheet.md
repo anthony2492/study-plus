@@ -6,7 +6,7 @@
 
 We made a **prudent** and **deliberate** decision to continue to have our cue cards viewable on our iteration 2 release. Our intention was to make each question/cue card have courses tags and have categorized cards behind course selections. However, we did not have enough time to wire our cue cards questions with course tag for the release. We did not want to "hide" the cue cards feature from the user knowing that we will not be able to select it directly from the menu.
 
-TODO: add commit
+[Migrate - 5afa9a98](https://code.cs.umanitoba.ca/3350-summer2023/teameleven-11/-/merge_requests/79)
 
 [Cleanup - 04a191e6](https://code.cs.umanitoba.ca/3350-summer2023/teameleven-11/-/merge_requests/85)
 
