@@ -87,8 +87,8 @@ public class DisplayQuestion extends AppCompatActivity {
 
                 String currQuestion = displayQuestionTextIterator.getCurrQuestionStr();
                 String currAnswer = displayQuestionTextIterator.getCurrAnswerStr();
-                String currQuestionId = displayQuestionTextIterator.getCurrQuestionId().toString();
-                if(currAnswer != null && currQuestion != null) {
+                if(!displayQuestionTextIterator.isEmpty()) {
+                    String currQuestionId = displayQuestionTextIterator.getCurrQuestionId().toString();
                     Intent intent = new Intent(getApplicationContext() , UpdateQuestion.class);
                     intent.putExtra("question" , currQuestion);
                     intent.putExtra("answer" , currAnswer);
@@ -98,7 +98,7 @@ public class DisplayQuestion extends AppCompatActivity {
                     startActivity(intent);
                 }
                 else {
-                    Toast.makeText(DisplayQuestion.this, "No Cue Cards to Edit!", Toast.LENGTH_LONG).show();
+                    Toast.makeText(getApplicationContext(), "No Cue Cards to Edit!", Toast.LENGTH_LONG).show();
                 }
 
             }
