@@ -236,6 +236,114 @@ public class QuestionHandlerTest {
     }
 
     /**
+     * Test the successful updateQuestion method
+     */
+    @Test
+    public void testUpdateQuestion_Success() {
+        System.out.println("Testing updateQuestion - Success");
+
+        Question newQuestion = new Question("e019ba07-530f-4c73-9156-1cbe6a944310", "What is the 3rd planet from the sun?", "Earth");
+
+        IQuestionPersistence mockPersistence = mock(IQuestionPersistence.class);
+        IQuestionHandler questionHandler = new QuestionHandler(mockPersistence);
+
+        when(mockPersistence.updateQuestion(newQuestion)).thenReturn(newQuestion);
+
+        assertNotNull(questionHandler.updateQuestion("e019ba07-530f-4c73-9156-1cbe6a944310", "What is the 3rd planet from the sun?", "Earth"));
+
+        System.out.println("Finished testing updateQuestion - Success");
+    }
+
+    @Test
+    public void testUpdateQuestion_SuccessWithMaxCharacters() {
+        System.out.println("Testing updateQuestion - Success");
+
+        Question newQuestion = new Question("e019ba07-530f-4c73-9156-1cbe6a944310",
+                "1                                                                                                                                                                                                                                                        1",
+                "1                                                                                                                                                                                                                                                        1");
+
+        IQuestionPersistence mockPersistence = mock(IQuestionPersistence.class);
+        IQuestionHandler questionHandler = new QuestionHandler(mockPersistence);
+
+        when(mockPersistence.updateQuestion(newQuestion)).thenReturn(newQuestion);
+
+        assertNotNull(questionHandler.updateQuestion("e019ba07-530f-4c73-9156-1cbe6a944310", "1                                                                                                                                                                                                                                                        1",
+                "1                                                                                                                                                                                                                                                        1"));
+
+        System.out.println("Finished testing updateQuestion - Success");
+    }
+
+    /**
+     * Test the failure updateQuestion method
+     */
+    @Test
+    public void testUpdateQuestion_FailureEmptyString() {
+        System.out.println("Testing updateQuestion - Failure (Empty string)");
+
+        IQuestionPersistence mockPersistence = mock(IQuestionPersistence.class);
+        IQuestionHandler questionHandler = new QuestionHandler(mockPersistence);
+
+        Question questionOne = new Question("e019ba07-530f-4c73-9156-1cbe6a944310", "", "1");
+        when(mockPersistence.updateQuestion(questionOne)).thenReturn(questionOne);
+        assertNull(questionHandler.updateQuestion("e019ba07-530f-4c73-9156-1cbe6a944310", "", "1"));
+
+        Question questionTwo = new Question("b1225cd4-d64b-44d1-bec4-deaf62656d40", "1", "");
+        when(mockPersistence.updateQuestion(questionTwo)).thenReturn(questionTwo);
+        assertNull(questionHandler.updateQuestion("b1225cd4-d64b-44d1-bec4-deaf62656d40", "1", ""));
+
+        Question questionThree = new Question("fe1b0d67-90be-44f5-88a7-453e391af27c", "", "");
+        when(mockPersistence.updateQuestion(questionThree)).thenReturn(questionThree);
+        assertNull(questionHandler.updateQuestion("fe1b0d67-90be-44f5-88a7-453e391af27c", "1", ""));
+
+        System.out.println("Finished testing updateQuestion - Failure (Empty string)");
+    }
+
+    @Test
+    public void testUpdateQuestion_FailureWhitespace() {
+        System.out.println("Testing updateQuestion - Failure (Whitespace)");
+
+        IQuestionPersistence mockPersistence = mock(IQuestionPersistence.class);
+        IQuestionHandler questionHandler = new QuestionHandler(mockPersistence);
+
+        Question questionOne = new Question("e019ba07-530f-4c73-9156-1cbe6a944310", "   ", "1");
+        when(mockPersistence.updateQuestion(questionOne)).thenReturn(questionOne);
+        assertNull(questionHandler.updateQuestion("e019ba07-530f-4c73-9156-1cbe6a944310", "   ", "1"));
+
+        Question questionTwo = new Question("b1225cd4-d64b-44d1-bec4-deaf62656d40", "1", "   ");
+        when(mockPersistence.updateQuestion(questionTwo)).thenReturn(questionTwo);
+        assertNull(questionHandler.updateQuestion("b1225cd4-d64b-44d1-bec4-deaf62656d40", "1", "   "));
+
+        Question questionThree = new Question("fe1b0d67-90be-44f5-88a7-453e391af27c", "        ", "          ");
+        when(mockPersistence.updateQuestion(questionThree)).thenReturn(questionThree);
+        assertNull(questionHandler.updateQuestion("fe1b0d67-90be-44f5-88a7-453e391af27c", "        ", "          "));
+
+        System.out.println("Finished testing updateQuestion - Failure (Whitespace");
+    }
+
+    @Test
+    public void testUpdateQuestion_FailureWithMoreThanMaxCharacters() {
+        System.out.println("Testing UpdateQuestion - Failure (Max Characters)");
+
+        IQuestionPersistence mockPersistence = mock(IQuestionPersistence.class);
+        IQuestionHandler questionHandler = new QuestionHandler(mockPersistence);
+
+        Question questionOne = new Question("e019ba07-530f-4c73-9156-1cbe6a944310", "1",
+                "Once upon a time, a shy mouse named Mia discovered a hidden treasure map. With courage in her heart, she embarked on a daring adventure, facing fearsome creatures and treacherous paths. In the end, she found the treasure, proving that even the smallest can achieve greatness.");
+        when(mockPersistence.updateQuestion(questionOne)).thenReturn(questionOne);
+        assertNull(questionHandler.updateQuestion("e019ba07-530f-4c73-9156-1cbe6a944310", "1",
+                "Once upon a time, a shy mouse named Mia discovered a hidden treasure map. With courage in her heart, she embarked on a daring adventure, facing fearsome creatures and treacherous paths. In the end, she found the treasure, proving that even the smallest can achieve greatness."));
+
+        Question questionTwo = new Question("b1225cd4-d64b-44d1-bec4-deaf62656d40", "Once upon a time, a shy mouse named Mia discovered a hidden treasure map. With courage in her heart, she embarked on a daring adventure, facing fearsome creatures and treacherous paths. In the end, she found the treasure, proving that even the smallest can achieve greatness.",
+                "1");
+        when(mockPersistence.updateQuestion(questionTwo)).thenReturn(questionTwo);
+        assertNull(questionHandler.updateQuestion("b1225cd4-d64b-44d1-bec4-deaf62656d40", "Once upon a time, a shy mouse named Mia discovered a hidden treasure map. With courage in her heart, she embarked on a daring adventure, facing fearsome creatures and treacherous paths. In the end, she found the treasure, proving that even the smallest can achieve greatness.",
+                "1"));
+
+
+        System.out.println("Finished testing updateQuestion - Failure (Max Characters)");
+    }
+
+    /**
      * Inform that the test has finished
      */
     @AfterClass

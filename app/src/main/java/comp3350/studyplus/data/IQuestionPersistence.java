@@ -9,7 +9,7 @@ public interface IQuestionPersistence {
 
     Question addQuestion(Question question);
 
-    Question updateQuestion(Question upateQuestion);
+    Question updateQuestion(Question updateQuestion);
 
     void deleteQuestionById(UUID questionId);
 
