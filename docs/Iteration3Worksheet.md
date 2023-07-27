@@ -30,7 +30,7 @@ A feature that we decided to cut was the [Profile](https://code.cs.umanitoba.ca/
 ## Acceptance test/end-to-end
 **Create Cue Card System test**
 
-After adding cue card, the test checks the courses tab to confirm the addition of the cue card. The test checks to verify the question and answer is displayed correctly. The flaky portion about the system test is that we need a fresh installation of the application in order for it to all pass. If the current state of the application does not have any courses, we would not be able to test the addition, deletion, and modification of questions since we cannot predict the ordering of how our system tests are ran.
+After adding cue card, the test checks the courses tab to confirm the addition of the cue card. The test checks to verify that the correct question and answer is displayed correctly. The flaky portion of the test is that we need a fresh installation of the application in order for it to pass. If the current state of the application does not have any courses, we would not be able to test the addition, deletion, and modification of questions since we cannot predict the ordering of how our system tests are ran.
 
 ## Acceptance test, untestable
 One of the challenges when creating the acceptance tests was the ability to test correct answer inputs. This is due to the non-deterministic nature of the quiz game. The ordering of our quiz is random every time the a new quiz is ran. Given the time constraints, we were not able to write a proper test to make our quiz deterministic in nature.
